@@ -403,10 +403,19 @@ JS;
     if (navigator.userAgent.indexOf('TradeDeskApp') !== -1 || navigator.userAgent.indexOf('SmartSchoolApp') !== -1 || navigator.userAgent.indexOf('; wv') !== -1) return;
     if (sessionStorage.getItem('is_native_app') === '1' || localStorage.getItem('is_native_app') === '1') return;
     if (sessionStorage.getItem('ax_pwa_dismissed_' + SHORT_NAME) === '1') return;
+    if (window.__AX_DISABLE_PWA__ || window.location.search.indexOf('print') !== -1 || /receipt|invoice|statement|print|marksheet|report/i.test(window.location.pathname)) return;
     if (document.getElementById('ax-pwa-install-pill')) return;
+
+    if (!document.getElementById('ax-pwa-print-suppress')) {
+      var printCss = document.createElement('style');
+      printCss.id = 'ax-pwa-print-suppress';
+      printCss.textContent = '@media print { #ax-pwa-install-pill, #ax-pwa-modal, .ax-pwa-banner, [id*="ax-pwa"], [id*="pwa-install"] { display: none !important; visibility: hidden !important; opacity: 0 !important; } }';
+      (document.head || document.documentElement).appendChild(printCss);
+    }
 
     var pill = document.createElement('div');
     pill.id = 'ax-pwa-install-pill';
+    pill.className = 'no-print';
     pill.style.cssText =
       'position:fixed;bottom:18px;left:18px;z-index:99990;display:flex;align-items:center;gap:8px;' +
       'background:' + THEME_COLOR + ';color:#ffffff;padding:9px 14px;border-radius:999px;' +
@@ -452,14 +461,19 @@ function axInjectPwaTags(string $html, string $scriptDir, string $themeColor = '
         return $html;
     }
 
-    // Skip injection for massive reports, print pages, or non-app views to prevent PHP memory exhaustion
+    // Skip injection for massive reports, print pages, receipts, invoices or non-app views to prevent PHP memory exhaustion
     $uri = $_SERVER['REQUEST_URI'] ?? '';
     if (
         strlen($html) > 500000 ||
         stripos($uri, 'report') !== false ||
         stripos($uri, 'marksheet') !== false ||
         stripos($uri, 'students_list_report') !== false ||
-        stripos($uri, 'export') !== false
+        stripos($uri, 'export') !== false ||
+        stripos($uri, 'receipt') !== false ||
+        stripos($uri, 'fees_receipt') !== false ||
+        stripos($uri, 'invoice') !== false ||
+        stripos($uri, 'statement') !== false ||
+        stripos($uri, 'print') !== false
     ) {
         return $html;
     }
