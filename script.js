@@ -365,20 +365,16 @@ function initScrollReveal() {
   });
 }
 
-/* 6. Media Protection (Disable image & video downloading) */
+/* 6. Media & Source Inspection Protection */
 function initMediaProtection() {
-  // Prevent right-click context menu on images, videos, and media containers
+  // Prevent right-click context menu across the page (still allow inside form inputs)
   document.addEventListener('contextmenu', (e) => {
-    const isMedia = e.target.tagName === 'IMG' || 
-                    e.target.tagName === 'VIDEO' || 
-                    e.target.closest('.video-large-container') || 
-                    e.target.closest('.whole-image-wrapper') || 
-                    e.target.closest('#image-modal') ||
-                    e.target.closest('.logo-item-box');
-    if (isMedia) {
-      e.preventDefault();
-      return false;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      return true;
     }
+    e.preventDefault();
+    return false;
   });
 
   // Prevent dragging on images and videos (drag-to-save)
@@ -396,12 +392,22 @@ function initMediaProtection() {
     v.addEventListener('contextmenu', (e) => e.preventDefault());
   });
 
-  // Block Ctrl+S / Cmd+S save shortcuts
+  // Block F12, Ctrl+U (View Source), Ctrl+Shift+I/J/C (DevTools), and Ctrl+S (Save)
   document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+    const key = (e.key || '').toLowerCase();
+    const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+    if (
+      e.key === 'F12' || e.keyCode === 123 ||
+      (ctrlOrCmd && key === 'u') ||
+      (ctrlOrCmd && key === 's') ||
+      (ctrlOrCmd && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+      (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u'))
+    ) {
       e.preventDefault();
+      e.stopPropagation();
       return false;
     }
-  });
+  }, true);
 }
 
