@@ -3,6 +3,33 @@
  * Handles mobile navigation, screenshot lightbox modal, policy popups, and contact submission.
  */
 
+// Register inspect/view-source shortcut protection immediately in capture phase
+(function attachImmediateInspectGuard() {
+  window.addEventListener('contextmenu', (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return true;
+    e.preventDefault();
+    return false;
+  }, true);
+
+  window.addEventListener('keydown', (e) => {
+    const key = (e.key || '').toLowerCase();
+    const code = (e.code || '').toLowerCase();
+    const ctrlOrCmd = e.ctrlKey || e.metaKey;
+    if (
+      e.key === 'F12' || e.keyCode === 123 || code === 'f12' ||
+      (ctrlOrCmd && (key === 'u' || code === 'keyu')) ||
+      (ctrlOrCmd && (key === 's' || code === 'keys')) ||
+      (ctrlOrCmd && e.shiftKey && (key === 'i' || key === 'j' || key === 'c' || code === 'keyi' || code === 'keyj' || code === 'keyc')) ||
+      (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u'))
+    ) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+  }, true);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initImageLightbox();
