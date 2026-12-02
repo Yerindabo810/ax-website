@@ -21,9 +21,16 @@ function axHandlePwaRequest(array $config): void
     $shortName   = $config['shortName'] ?? $systemName;
     $description = $config['description'] ?? 'Enterprise Software by AX Technologies Uganda';
     $themeColor  = $config['themeColor'] ?? '#0b4fb8';
-    $bgColor     = $config['bgColor'] ?? '#ffffff';
+    $bgColor     = $config['bgColor'] ?? $config['backgroundColor'] ?? '#ffffff';
     $iconFile    = $config['iconFile'] ?? dirname(__DIR__) . '/ax-logo.png';
     $reserved    = $config['reservedSegments'] ?? [];
+    $startPath   = isset($config['startPath']) && trim((string) $config['startPath']) !== ''
+        ? ('/' . ltrim((string) $config['startPath'], '/'))
+        : '';
+    $forceUniversalStart = !empty($config['forceUniversalStart']);
+    $categories  = (!empty($config['categories']) && is_array($config['categories']))
+        ? array_values($config['categories'])
+        : [];
 
     // Redirect requests on the main marketing domain (axtechnologies.net) to dedicated system subdomains
     $pureHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
@@ -83,16 +90,18 @@ function axHandlePwaRequest(array $config): void
 
     // 2. Serve /{system}/manifest.json
     if ($lowerRel === 'manifest.json' || $lowerRel === 'manifest.webmanifest' || $lastSegment === 'manifest.json') {
-        $tenantSlug = preg_replace('/[^a-z0-9-_]/i', '', $_GET['tenant'] ?? $detectedTenant);
-        $customName = trim($_GET['name'] ?? '');
-        $customLogo = trim($_GET['logo'] ?? '');
+        $tenantSlug = $forceUniversalStart ? '' : preg_replace('/[^a-z0-9-_]/i', '', $_GET['tenant'] ?? $detectedTenant);
+        $customName = $forceUniversalStart ? '' : trim($_GET['name'] ?? '');
+        $customLogo = $forceUniversalStart ? '' : trim($_GET['logo'] ?? '');
 
         $appName = $systemName;
         $appShortName = $shortName;
         $scopeUrl = ($basePath !== '' ? $basePath : '') . '/';
-        $startUrl = $scopeUrl;
+        $startUrl = $startPath !== ''
+            ? (($basePath !== '' ? $basePath : '') . $startPath)
+            : $scopeUrl;
 
-        if ($tenantSlug !== '') {
+        if (!$forceUniversalStart && $tenantSlug !== '') {
             $prettyTenant = $customName !== '' ? $customName : ucwords(str_replace(['-', '_'], ' ', $tenantSlug));
             $appName = $prettyTenant . ' — ' . $shortName;
             $appShortName = mb_substr($prettyTenant, 0, 20);
@@ -113,6 +122,8 @@ function axHandlePwaRequest(array $config): void
             'name'             => $appName,
             'short_name'       => $appShortName,
             'description'      => $description,
+            'lang'             => 'en',
+            'dir'              => 'ltr',
             'start_url'        => $startUrl,
             'scope'            => $scopeUrl,
             'display'          => 'standalone',
@@ -120,6 +131,9 @@ function axHandlePwaRequest(array $config): void
             'background_color' => $bgColor,
             'theme_color'      => $themeColor,
             'prefer_related_applications' => false,
+            'launch_handler'   => [
+                'client_mode' => 'focus-existing',
+            ],
             'icons'            => [
                 [
                     'src'     => $icon192,
@@ -141,6 +155,9 @@ function axHandlePwaRequest(array $config): void
                 ],
             ],
         ];
+        if (!empty($categories)) {
+            $manifest['categories'] = $categories;
+        }
 
         header('Content-Type: application/manifest+json; charset=utf-8');
         header('Cache-Control: no-cache');
@@ -150,8 +167,11 @@ function axHandlePwaRequest(array $config): void
 
     // 3. Serve /{system}/sw.js
     if ($lowerRel === 'sw.js' || $lastSegment === 'sw.js') {
-        $cacheName = 'ax-pwa-' . $systemSlug . '-v3';
+        $cacheName = 'ax-pwa-' . $systemSlug . '-v4';
         $scopeUrl = ($basePath !== '' ? $basePath : '') . '/';
+        $swStartUrl = $startPath !== ''
+            ? (($basePath !== '' ? $basePath : '') . $startPath)
+            : $scopeUrl;
         header('Content-Type: application/javascript; charset=utf-8');
         header('Service-Worker-Allowed: ' . $scopeUrl);
         header('Cache-Control: no-cache');
@@ -159,13 +179,14 @@ function axHandlePwaRequest(array $config): void
         echo <<<JS
 const CACHE_NAME = '{$cacheName}';
 const SCOPE_PATH = '{$scopeUrl}';
+const START_URL = '{$swStartUrl}';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll([
-        SCOPE_PATH,
+        START_URL,
         SCOPE_PATH + 'pwa-icon-192.png',
         SCOPE_PATH + 'pwa-icon-512.png'
       ]).catch(() => {});
@@ -192,22 +213,31 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  if (url.pathname.includes('/api/') || url.pathname.includes('/sanctum/')) {
+  if (
+    url.pathname.includes('/api/') ||
+    url.pathname.includes('/sanctum/') ||
+    url.pathname.includes('/logout') ||
+    url.pathname.includes('/parent_logout') ||
+    url.pathname.includes('/password/') ||
+    url.pathname.includes('/export') ||
+    url.pathname.includes('/print') ||
+    url.pathname.includes('/receipt')
+  ) {
     return;
   }
 
-  // Handle SPA navigation requests: network first with cache fallback
+  // Handle navigation requests: network first with per-URL cache and START_URL fallback
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && res.type === 'basic') {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(SCOPE_PATH, clone)).catch(() => {});
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(SCOPE_PATH))
+        .catch(() => caches.match(req).then((cached) => cached || caches.match(START_URL)))
     );
     return;
   }
@@ -234,6 +264,7 @@ JS;
         header('Content-Type: application/javascript; charset=utf-8');
         header('Cache-Control: no-cache');
         $reservedJson = json_encode(array_values($reserved));
+        $forceUniversalJs = $forceUniversalStart ? 'true' : 'false';
 
         echo <<<JS
 (function () {
@@ -245,6 +276,7 @@ JS;
   var SHORT_NAME = '{$shortName}';
   var THEME_COLOR = '{$themeColor}';
   var RESERVED = {$reservedJson};
+  var FORCE_UNIVERSAL = {$forceUniversalJs};
 
   var isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
@@ -275,7 +307,7 @@ JS;
     return '';
   }
 
-  var tenant = detectTenantFromUrl();
+  var tenant = FORCE_UNIVERSAL ? '' : detectTenantFromUrl();
   var manifestUrl = BASE_PATH + '/manifest.json' + (tenant ? '?tenant=' + encodeURIComponent(tenant) : '');
 
   // Ensure <link rel="manifest"> and meta tags exist
@@ -454,7 +486,7 @@ JS;
 /**
  * Injects PWA manifest and mobile meta tags into the HTML <head> and install script into <body>.
  */
-function axInjectPwaTags(string $html, string $scriptDir, string $themeColor = '#0b4fb8', string $appName = 'AX App', string $tenant = ''): string
+function axInjectPwaTags(string $html, string $scriptDir, string $themeColor = '#0b4fb8', string $appName = 'AX App', string $tenant = '', bool $universalManifest = false): string
 {
     // Never inject PWA tags into partial HTML fragments, AJAX responses, or raw text strings
     if (stripos($html, '</head>') === false && stripos($html, '</body>') === false && stripos($html, '<html') === false) {
@@ -482,7 +514,7 @@ function axInjectPwaTags(string $html, string $scriptDir, string $themeColor = '
     $isSubdomain = preg_match('/^(pos|tradedesk|books|bizbooks|school|smartschool|campusdesk)\./i', $host);
     $basePath = ($isSubdomain || $scriptDir === '') ? '' : $scriptDir;
 
-    $manifestHref = ($basePath !== '' ? $basePath : '') . '/manifest.json' . ($tenant !== '' ? ('?tenant=' . urlencode($tenant)) : '');
+    $manifestHref = ($basePath !== '' ? $basePath : '') . '/manifest.json' . ((!$universalManifest && $tenant !== '') ? ('?tenant=' . urlencode($tenant)) : '');
     $icon192 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-192.png';
     $icon512 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-512.png';
     $installJs = ($basePath !== '' ? $basePath : '') . '/pwa-install.js';

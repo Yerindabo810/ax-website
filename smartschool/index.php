@@ -78,16 +78,19 @@ $reservedCentral = [
 
 require_once dirname(__DIR__) . '/pwa-helper.php';
 axHandlePwaRequest([
-    'systemSlug'       => 'smartschool',
-    'systemName'       => 'SmartSchool.ug ERP',
-    'shortName'        => 'SmartSchool',
-    'description'      => 'Complete Cloud School Management System — Admissions, Academics, Fees & UNEB Grading',
-    'themeColor'       => '#003399',
-    'backgroundColor'  => '#0b162c',
-    'iconFile'         => dirname(__DIR__) . '/logo.png',
-    'scriptDir'        => $scriptDir,
-    'relPath'          => $relPath,
-    'reservedSegments' => $reservedCentral,
+    'systemSlug'          => 'smartschool',
+    'systemName'          => 'SmartSchool.ug ERP',
+    'shortName'           => 'SmartSchool',
+    'description'         => 'Complete Cloud School Management System — Admissions, Academics, Fees & UNEB Grading',
+    'startPath'           => '/login?source=pwa',
+    'forceUniversalStart' => true,
+    'themeColor'          => '#991b1b',
+    'bgColor'             => '#1a070b',
+    'categories'          => ['education', 'productivity', 'business'],
+    'iconFile'            => dirname(__DIR__) . '/logo.png',
+    'scriptDir'           => $scriptDir,
+    'relPath'             => $relPath,
+    'reservedSegments'    => $reservedCentral,
 ]);
 
 // 1. Serve static files from SmartSchool's public/ directory if requested directly
@@ -231,7 +234,7 @@ if (!$request->ajax() && (stripos($contentType, 'text/html') !== false || $conte
         $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
         $isMobileAppRoute = (stripos($relPath, 'mobile') !== false || stripos($ua, 'SmartSchoolAndroid') !== false || stripos($ua, '; wv)') !== false);
         if (!$isMobileAppRoute) {
-            $content = axInjectPwaTags($content, $scriptDir, '#0d9488', 'SmartSchool.ug', $tenant);
+            $content = axInjectPwaTags($content, $scriptDir, '#991b1b', 'SmartSchool.ug', '', true);
         }
         $response->setContent($content);
     }
