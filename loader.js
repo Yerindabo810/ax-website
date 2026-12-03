@@ -9,8 +9,8 @@
   if (document.getElementById('ax-page-loader')) return;
 
   const startMs = Date.now();
-  const MIN_SHOW_MS = 520;
-  const MAX_SHOW_MS = 2200;
+  const MIN_SHOW_MS = 3800;
+  const MAX_SHOW_MS = 4500;
 
   const loader = document.createElement('div');
   loader.id = 'ax-page-loader';
@@ -47,7 +47,11 @@
     setTimeout(hideLoader, wait);
   };
 
-  window.addEventListener('load', scheduleHide, { once: true });
+  if (document.readyState === 'complete') {
+    scheduleHide();
+  } else {
+    window.addEventListener('load', scheduleHide, { once: true });
+  }
   setTimeout(hideLoader, MAX_SHOW_MS);
 
   // Restore cleanly if user presses Browser Back/Forward (bfcache)
