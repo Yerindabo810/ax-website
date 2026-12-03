@@ -36,6 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initLegalPopups();
   initSimpleContactForm();
   initScrollReveal();
+  initScrollParallax();
+  initCardTiltSheen();
+  initAxCustomCursor();
   initMediaProtection();
 });
 
@@ -350,15 +353,20 @@ function initScrollReveal() {
   });
 
   // 4. Section Headings & Titles
-  document.querySelectorAll('.section-title-wrap, .section-heading, .legal-container, .pricing-note-card').forEach(el => {
-    if (!el.classList.contains('reveal-on-scroll') && !el.classList.contains('reveal-zoom')) {
+  document.querySelectorAll('.section-title-wrap, .banner-title, .banner-desc').forEach(el => {
+    if (!el.classList.contains('reveal-clip-up') && !el.classList.contains('reveal-zoom')) {
+      el.classList.add('reveal-clip-up');
+    }
+  });
+  document.querySelectorAll('.section-heading, .legal-container, .pricing-note-card').forEach(el => {
+    if (!el.classList.contains('reveal-on-scroll') && !el.classList.contains('reveal-zoom') && !el.classList.contains('reveal-clip-up')) {
       el.classList.add('reveal-on-scroll');
     }
   });
 
   // 5. Gather All Reveal Targets
   const allRevealElements = document.querySelectorAll(
-    '.reveal-on-scroll, .reveal-slide-left, .reveal-slide-right, .reveal-zoom'
+    '.reveal-on-scroll, .reveal-slide-left, .reveal-slide-right, .reveal-zoom, .reveal-clip-up'
   );
 
   if (!allRevealElements.length) return;
@@ -436,5 +444,151 @@ function initMediaProtection() {
       return false;
     }
   }, true);
+}
+
+/* 7. Scroll-Linked Parallax Depth */
+function initScrollParallax() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const heroMockup = document.querySelector('.hero-mockup-container');
+  const floatingPreview = document.querySelector('.floating-mobile-preview');
+  const statsBar = document.querySelector('.stats-bar');
+  if (!heroMockup && !floatingPreview && !statsBar) return;
+
+  let ticking = false;
+  const applyParallax = () => {
+    ticking = false;
+    if (window.innerWidth < 768) {
+      if (floatingPreview) floatingPreview.style.transform = '';
+      if (heroMockup) heroMockup.style.transform = '';
+      return;
+    }
+    const y = window.scrollY || window.pageYOffset || 0;
+    const capped = Math.min(y, 900);
+
+    if (floatingPreview) {
+      const floatShift = Math.round(capped * -0.055 * 10) / 10;
+      floatingPreview.style.transform = `translate3d(0, ${floatShift}px, 0)`;
+    }
+    if (heroMockup && heroMockup.classList.contains('revealed')) {
+      const tilt = Math.max(0, 1.5 - capped * 0.004);
+      heroMockup.style.transform = `perspective(1200px) rotateX(${tilt.toFixed(2)}deg)`;
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(applyParallax);
+    }
+  }, { passive: true });
+}
+
+/* 8. Interactive Brand Sheen Following Pointer on Cards */
+function initCardTiltSheen() {
+  if (!window.matchMedia || !window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
+
+  const cards = document.querySelectorAll('.system-directory-card, .pricing-card, .whole-image-wrapper');
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      card.style.setProperty('--my', `${y.toFixed(1)}%`);
+    }, { passive: true });
+  });
+}
+
+/* 9. Custom Magnetic AX Brand Pointer (Desktop Mouse Only) */
+function initAxCustomCursor() {
+  if (
+    !window.matchMedia ||
+    !window.matchMedia('(pointer: fine) and (hover: hover)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  const dot = document.createElement('div');
+  dot.className = 'ax-cursor-dot';
+  dot.setAttribute('aria-hidden', 'true');
+
+  const ring = document.createElement('div');
+  ring.className = 'ax-cursor-ring';
+  ring.setAttribute('aria-hidden', 'true');
+
+  document.body.appendChild(ring);
+  document.body.appendChild(dot);
+  document.documentElement.classList.add('ax-custom-cursor-active');
+
+  let targetX = -100;
+  let targetY = -100;
+  let ringX = -100;
+  let ringY = -100;
+  let visible = false;
+
+  const updateCursorContext = (target) => {
+    if (!target || !target.closest) return;
+
+    const inDarkZone = !!target.closest('.page-banner, .partners-section, .site-footer');
+    ring.classList.toggle('is-dark-zone', inDarkZone);
+
+    const mediaTarget = target.closest('.open-img-modal');
+    const interactiveTarget = target.closest('a, button, [role="button"], .btn, .pricing-card, .system-directory-card');
+
+    if (mediaTarget) {
+      ring.classList.remove('is-hover');
+      ring.classList.add('is-media');
+      ring.textContent = 'VIEW';
+    } else if (interactiveTarget) {
+      ring.classList.remove('is-media');
+      ring.classList.add('is-hover');
+      ring.textContent = '';
+    } else {
+      ring.classList.remove('is-hover', 'is-media');
+      ring.textContent = '';
+    }
+  };
+
+  window.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+
+    if (!visible) {
+      visible = true;
+      ringX = targetX;
+      ringY = targetY;
+      dot.classList.add('is-visible');
+      ring.classList.add('is-visible');
+    }
+
+    updateCursorContext(e.target);
+  }, { passive: true });
+
+  window.addEventListener('mousedown', () => {
+    ring.classList.add('is-down');
+    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scale(1.4)`;
+  });
+
+  window.addEventListener('mouseup', () => {
+    ring.classList.remove('is-down');
+    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scale(1)`;
+  });
+
+  document.addEventListener('mouseleave', () => {
+    visible = false;
+    dot.classList.remove('is-visible');
+    ring.classList.remove('is-visible');
+  });
+
+  const loop = () => {
+    ringX += (targetX - ringX) * 0.18;
+    ringY += (targetY - ringY) * 0.18;
+    ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
 }
 
