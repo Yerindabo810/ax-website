@@ -2328,93 +2328,46 @@ video::-internal-media-controls-download-button {
     cursor: text !important;
   }
 
-  .ax-cursor-dot,
-  .ax-cursor-ring {
+  .ax-cursor-square {
     position: fixed;
     top: 0;
     left: 0;
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
+    margin-top: -5.5px;
+    border-radius: 2px;
+    background: #ea580c;
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 2px 8px rgba(234, 88, 12, 0.45);
     pointer-events: none;
     z-index: 2147483000;
     transform: translate3d(-100px, -100px, 0);
-    transition: opacity 0.2s ease;
     opacity: 0;
+    transition: opacity 0.15s ease, width 0.14s ease, height 0.14s ease, margin 0.14s ease, background-color 0.14s ease;
   }
 
-  .ax-cursor-dot.is-visible,
-  .ax-cursor-ring.is-visible {
+  .ax-cursor-square.is-visible {
     opacity: 1;
   }
 
-  .ax-cursor-dot {
-    width: 9px;
-    height: 9px;
-    margin-left: -4.5px;
-    margin-top: -4.5px;
-    border-radius: 50%;
-    background: #ea580c;
-    box-shadow: 0 0 10px rgba(234, 88, 12, 0.65);
-    transition: transform 0.14s ease, background-color 0.2s ease, opacity 0.2s ease;
+  .ax-cursor-square.is-hover {
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    margin-top: -7px;
+    background: #f97316;
   }
 
-  .ax-cursor-ring {
-    width: 34px;
-    height: 34px;
-    margin-left: -17px;
-    margin-top: -17px;
-    border-radius: 50%;
-    border: 2px solid rgba(15, 39, 74, 0.72);
-    background: rgba(29, 78, 216, 0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-heading);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: transparent;
-    transition:
-      width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      color 0.2s ease,
-      opacity 0.2s ease;
-  }
-
-  .ax-cursor-ring.is-dark-zone {
-    border-color: rgba(255, 255, 255, 0.85);
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .ax-cursor-ring.is-hover {
-    width: 48px;
-    height: 48px;
-    margin-left: -24px;
-    margin-top: -24px;
-    border-color: #ea580c;
-    background: rgba(234, 88, 12, 0.13);
-  }
-
-  .ax-cursor-ring.is-media {
-    width: 60px;
-    height: 60px;
-    margin-left: -30px;
-    margin-top: -30px;
-    border-color: #ea580c;
-    background: rgba(15, 39, 74, 0.9);
-    color: #ffffff;
-  }
-
-  .ax-cursor-ring.is-down {
-    transform-origin: center;
-    border-width: 3px;
+  .ax-cursor-square.is-down {
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ax-cursor-dot,
-  .ax-cursor-ring {
+  .ax-cursor-square {
     display: none !important;
   }
 }

@@ -500,7 +500,7 @@ function initCardTiltSheen() {
   });
 }
 
-/* 9. Custom Magnetic AX Brand Pointer (Desktop Mouse Only) */
+/* 9. Custom Small Orange Square Pointer (Desktop Mouse Only) */
 function initAxCustomCursor() {
   if (
     !window.matchMedia ||
@@ -510,85 +510,37 @@ function initAxCustomCursor() {
     return;
   }
 
-  const dot = document.createElement('div');
-  dot.className = 'ax-cursor-dot';
-  dot.setAttribute('aria-hidden', 'true');
+  const sq = document.createElement('div');
+  sq.className = 'ax-cursor-square';
+  sq.setAttribute('aria-hidden', 'true');
 
-  const ring = document.createElement('div');
-  ring.className = 'ax-cursor-ring';
-  ring.setAttribute('aria-hidden', 'true');
-
-  document.body.appendChild(ring);
-  document.body.appendChild(dot);
+  document.body.appendChild(sq);
   document.documentElement.classList.add('ax-custom-cursor-active');
 
-  let targetX = -100;
-  let targetY = -100;
-  let ringX = -100;
-  let ringY = -100;
   let visible = false;
 
-  const updateCursorContext = (target) => {
-    if (!target || !target.closest) return;
-
-    const inDarkZone = !!target.closest('.page-banner, .partners-section, .site-footer');
-    ring.classList.toggle('is-dark-zone', inDarkZone);
-
-    const mediaTarget = target.closest('.open-img-modal');
-    const interactiveTarget = target.closest('a, button, [role="button"], .btn, .pricing-card, .system-directory-card');
-
-    if (mediaTarget) {
-      ring.classList.remove('is-hover');
-      ring.classList.add('is-media');
-      ring.textContent = 'VIEW';
-    } else if (interactiveTarget) {
-      ring.classList.remove('is-media');
-      ring.classList.add('is-hover');
-      ring.textContent = '';
-    } else {
-      ring.classList.remove('is-hover', 'is-media');
-      ring.textContent = '';
-    }
-  };
-
   window.addEventListener('mousemove', (e) => {
-    targetX = e.clientX;
-    targetY = e.clientY;
-    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+    sq.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
 
     if (!visible) {
       visible = true;
-      ringX = targetX;
-      ringY = targetY;
-      dot.classList.add('is-visible');
-      ring.classList.add('is-visible');
+      sq.classList.add('is-visible');
     }
 
-    updateCursorContext(e.target);
+    const target = e.target;
+    const isInteractive = !!(
+      target &&
+      target.closest &&
+      target.closest('a, button, [role="button"], .btn, .open-img-modal, .pricing-card, .system-directory-card')
+    );
+    sq.classList.toggle('is-hover', isInteractive);
   }, { passive: true });
 
-  window.addEventListener('mousedown', () => {
-    ring.classList.add('is-down');
-    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scale(1.4)`;
-  });
-
-  window.addEventListener('mouseup', () => {
-    ring.classList.remove('is-down');
-    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scale(1)`;
-  });
-
+  window.addEventListener('mousedown', () => sq.classList.add('is-down'));
+  window.addEventListener('mouseup', () => sq.classList.remove('is-down'));
   document.addEventListener('mouseleave', () => {
     visible = false;
-    dot.classList.remove('is-visible');
-    ring.classList.remove('is-visible');
+    sq.classList.remove('is-visible');
   });
-
-  const loop = () => {
-    ringX += (targetX - ringX) * 0.18;
-    ringY += (targetY - ringY) * 0.18;
-    ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
 }
 
