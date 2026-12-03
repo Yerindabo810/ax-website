@@ -31,6 +31,7 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+  initPageLogoLoader();
   initMobileNav();
   initImageLightbox();
   initLegalPopups();
@@ -436,5 +437,136 @@ function initMediaProtection() {
       return false;
     }
   }, true);
+}
+
+/* 7. Branded AX Animated SVG Logo Page Loader */
+function initPageLogoLoader() {
+  if (!document.body || document.getElementById('ax-page-loader')) return;
+
+  const loader = document.createElement('div');
+  loader.id = 'ax-page-loader';
+  loader.setAttribute('aria-hidden', 'true');
+  loader.innerHTML = `
+    <div class="ax-loader-stage">
+      <div class="ax-loader-orbit-wrap">
+        <div class="ax-loader-ring ax-loader-ring-outer"></div>
+        <div class="ax-loader-ring ax-loader-ring-inner"></div>
+        <div class="ax-loader-logo-badge">
+          <svg class="ax-loader-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="AX Technologies Animated Logo">
+            <!-- Navy Stylized A -->
+            <g class="ax-svg-a">
+              <polygon points="30,306 154,70 202,70 226,120 176,120 132,206 186,206 160,248 112,248 82,306" fill="#173869" />
+              <polygon points="154,70 202,70 226,120 176,120 144,120" fill="#10294e" opacity="0.55" />
+              <polygon points="132,206 186,206 160,248 112,248" fill="#10294e" opacity="0.48" />
+            </g>
+            <!-- Orange X Cross Arms -->
+            <g class="ax-svg-x-arms">
+              <polygon points="182,132 226,132 242,166 218,204" fill="#ea580c" />
+              <polygon points="272,198 334,306 284,306 248,240" fill="#f97316" />
+              <polygon points="248,240 272,198 286,222 260,262" fill="#c2410c" opacity="0.55" />
+            </g>
+            <!-- Main Diagonal Growth Arrow -->
+            <g class="ax-svg-arrow-main">
+              <polygon points="128,306 176,306 316,114 334,130 340,68 282,84 298,100" fill="#f97316" />
+              <polygon points="152,306 176,306 316,114 306,106" fill="#ea580c" opacity="0.6" />
+            </g>
+            <!-- Secondary Upper-Right Parallel Growth Arrow -->
+            <g class="ax-svg-arrow-mini">
+              <polygon points="234,152 242,160 266,114 274,120 274,96 252,104 258,110" fill="#f97316" />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="ax-loader-brand">AX <span>TECHNOLOGIES</span></div>
+      <div class="ax-loader-bar-track">
+        <div class="ax-loader-bar-fill"></div>
+      </div>
+      <div class="ax-loader-caption">Loading page...</div>
+    </div>
+  `;
+
+  document.body.appendChild(loader);
+
+  const hideLoader = () => {
+    loader.classList.remove('is-active');
+  };
+
+  // Show briefly on arrival if transitioning between pages, then fade smoothly
+  try {
+    if (sessionStorage.getItem('ax_nav_loading') === '1') {
+      sessionStorage.removeItem('ax_nav_loading');
+      loader.classList.add('is-active');
+      requestAnimationFrame(() => {
+        setTimeout(hideLoader, 240);
+      });
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  // Always clear on browser Back/Forward cache restore
+  window.addEventListener('pageshow', hideLoader);
+  window.addEventListener('load', () => {
+    setTimeout(hideLoader, 180);
+  });
+
+  // Safety timeout so loader can never get stuck
+  let navTimer = null;
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+
+    const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+
+    const rawHref = (link.getAttribute('href') || '').trim();
+    if (
+      !rawHref ||
+      rawHref.startsWith('#') ||
+      rawHref.startsWith('mailto:') ||
+      rawHref.startsWith('tel:') ||
+      rawHref.startsWith('javascript:') ||
+      link.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    const targetAttr = (link.getAttribute('target') || '').toLowerCase();
+    if (targetAttr === '_blank') return;
+
+    // Skip direct file downloads (APK, PDF, ZIP)
+    if (/\.(apk|pdf|zip|docx?|xlsx?|png|jpe?g|mp4|webm)(\?.*)?$/i.test(rawHref)) {
+      return;
+    }
+
+    let destUrl;
+    try {
+      destUrl = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+
+    if (destUrl.origin !== window.location.origin) return;
+
+    // Same-page hash link: scroll cleanly without full-page loader
+    if (destUrl.pathname === window.location.pathname && destUrl.search === window.location.search) {
+      return;
+    }
+
+    e.preventDefault();
+    try {
+      sessionStorage.setItem('ax_nav_loading', '1');
+    } catch {
+      // ignore
+    }
+
+    loader.classList.add('is-active');
+    clearTimeout(navTimer);
+    navTimer = setTimeout(() => {
+      window.location.href = destUrl.href;
+    }, 260);
+  });
 }
 

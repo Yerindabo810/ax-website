@@ -1975,4 +1975,219 @@ video::-internal-media-controls-download-button {
   color: #991b1b;
 }
 
+/* ==========================================================================
+   AX BRANDED ANIMATED LOGO PAGE LOADER
+   ========================================================================== */
+#ax-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.28s ease;
+}
+
+#ax-page-loader.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.ax-loader-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.ax-loader-orbit-wrap {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.ax-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+
+.ax-loader-ring-outer {
+  border-top-color: var(--primary-navy);
+  border-right-color: rgba(15, 39, 74, 0.22);
+  animation: axSpinClockwise 1.25s cubic-bezier(0.6, 0.15, 0.4, 0.85) infinite;
+}
+
+.ax-loader-ring-inner {
+  inset: 9px;
+  border-bottom-color: var(--primary-orange);
+  border-left-color: rgba(234, 88, 12, 0.25);
+  animation: axSpinCounter 1.05s cubic-bezier(0.6, 0.15, 0.4, 0.85) infinite;
+}
+
+.ax-loader-logo-badge {
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(15, 39, 74, 0.12), 0 0 0 1px rgba(15, 39, 74, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+  animation: axBadgeFloat 1.8s ease-in-out infinite;
+}
+
+.ax-loader-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ax-svg-a {
+  transform-origin: center;
+  animation: axRevealA 1.6s ease-in-out infinite;
+}
+
+.ax-svg-x-arms {
+  transform-origin: center;
+  animation: axRevealX 1.6s ease-in-out infinite;
+}
+
+.ax-svg-arrow-main {
+  animation: axArrowSurge 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ax-svg-arrow-mini {
+  animation: axArrowMiniSurge 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 0.14s;
+}
+
+.ax-loader-brand {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--primary-navy);
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+.ax-loader-brand span {
+  color: var(--primary-orange);
+}
+
+.ax-loader-bar-track {
+  width: 150px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(15, 39, 74, 0.12);
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+
+.ax-loader-bar-fill {
+  width: 48%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-navy) 0%, var(--primary-orange) 100%);
+  animation: axProgressSweep 1.15s ease-in-out infinite;
+}
+
+.ax-loader-caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+@keyframes axSpinClockwise {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes axSpinCounter {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes axBadgeFloat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 12px 30px rgba(15, 39, 74, 0.12), 0 0 0 1px rgba(15, 39, 74, 0.06);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 16px 36px rgba(234, 88, 12, 0.18), 0 0 0 1px rgba(234, 88, 12, 0.16);
+  }
+}
+
+@keyframes axRevealA {
+  0%, 100% {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes axRevealX {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes axArrowSurge {
+  0%, 100% {
+    transform: translate(0, 0);
+    filter: drop-shadow(0 0 0 rgba(234, 88, 12, 0));
+  }
+  45% {
+    transform: translate(5px, -5px);
+    filter: drop-shadow(0 3px 6px rgba(234, 88, 12, 0.4));
+  }
+}
+
+@keyframes axArrowMiniSurge {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.85;
+  }
+  45% {
+    transform: translate(6px, -6px);
+    opacity: 1;
+  }
+}
+
+@keyframes axProgressSweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(230%);
+  }
+}
+
+
 
