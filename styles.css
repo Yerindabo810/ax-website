@@ -1976,20 +1976,25 @@ video::-internal-media-controls-download-button {
 }
 
 /* ==========================================================================
-   AX BRANDED ANIMATED LOGO PAGE LOADER
+   AX TECHNOLOGIES - KINETIC GEOMETRIC PRISM LOADER (NAVY & ORANGE)
+   Runs immediately on browser refresh, initial visit, and page navigation.
    ========================================================================== */
 #ax-page-loader {
   position: fixed;
   inset: 0;
-  z-index: 999999;
+  z-index: 2147483647;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%);
+  background:
+    radial-gradient(circle at 28% 25%, rgba(29, 78, 216, 0.32) 0%, transparent 52%),
+    radial-gradient(circle at 74% 76%, rgba(234, 88, 12, 0.24) 0%, transparent 52%),
+    linear-gradient(145deg, #071122 0%, #0f274a 58%, #09172e 100%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.28s ease;
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s ease;
+  font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 #ax-page-loader.is-active {
@@ -2007,185 +2012,156 @@ video::-internal-media-controls-download-button {
   padding: 2rem;
 }
 
-.ax-loader-orbit-wrap {
-  position: relative;
-  width: 128px;
-  height: 128px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.15rem;
+/* 2x2 Isometric Folding / Morphing Prism Grid */
+.ax-prism-grid {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+  transform: rotate(45deg);
+  margin-bottom: 2.1rem;
+  perspective: 400px;
 }
 
-.ax-loader-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3px solid transparent;
-}
-
-.ax-loader-ring-outer {
-  border-top-color: var(--primary-navy);
-  border-right-color: rgba(15, 39, 74, 0.22);
-  animation: axSpinClockwise 1.25s cubic-bezier(0.6, 0.15, 0.4, 0.85) infinite;
-}
-
-.ax-loader-ring-inner {
-  inset: 9px;
-  border-bottom-color: var(--primary-orange);
-  border-left-color: rgba(234, 88, 12, 0.25);
-  animation: axSpinCounter 1.05s cubic-bezier(0.6, 0.15, 0.4, 0.85) infinite;
-}
-
-.ax-loader-logo-badge {
-  width: 82px;
-  height: 82px;
-  border-radius: 22px;
-  background: #ffffff;
-  box-shadow: 0 12px 30px rgba(15, 39, 74, 0.12), 0 0 0 1px rgba(15, 39, 74, 0.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  overflow: hidden;
-  animation: axBadgeFloat 1.8s ease-in-out infinite;
-}
-
-.ax-loader-svg {
+.ax-prism-tile {
   width: 100%;
   height: 100%;
-  display: block;
-  overflow: visible;
+  border-radius: 7px;
+  position: relative;
+  transform-style: preserve-3d;
 }
 
-.ax-svg-a {
-  transform-origin: center;
-  animation: axRevealA 1.6s ease-in-out infinite;
+.ax-tile-1 {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+  animation: axTileFoldA 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-.ax-svg-x-arms {
-  transform-origin: center;
-  animation: axRevealX 1.6s ease-in-out infinite;
+.ax-tile-2 {
+  background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+  box-shadow: 0 0 22px rgba(249, 115, 22, 0.55);
+  animation: axTileFoldB 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite 0.18s;
 }
 
-.ax-svg-arrow-main {
-  animation: axArrowSurge 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.ax-tile-3 {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  box-shadow: 0 0 20px rgba(234, 88, 12, 0.5);
+  animation: axTileFoldC 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite 0.36s;
 }
 
-.ax-svg-arrow-mini {
-  animation: axArrowMiniSurge 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  animation-delay: 0.14s;
+.ax-tile-4 {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+  box-shadow: 0 0 18px rgba(30, 58, 138, 0.55);
+  animation: axTileFoldD 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite 0.54s;
 }
 
-.ax-loader-brand {
-  font-family: var(--font-heading);
-  font-size: 0.92rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: var(--primary-navy);
-  text-transform: uppercase;
-  margin-bottom: 0.55rem;
-}
-
-.ax-loader-brand span {
-  color: var(--primary-orange);
-}
-
-.ax-loader-bar-track {
-  width: 150px;
-  height: 3.5px;
-  border-radius: 999px;
-  background: rgba(15, 39, 74, 0.12);
-  overflow: hidden;
-  margin-bottom: 0.45rem;
-}
-
-.ax-loader-bar-fill {
-  width: 48%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary-navy) 0%, var(--primary-orange) 100%);
-  animation: axProgressSweep 1.15s ease-in-out infinite;
-}
-
-.ax-loader-caption {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.03em;
-}
-
-@keyframes axSpinClockwise {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes axSpinCounter {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes axBadgeFloat {
+@keyframes axTileFoldA {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 12px 30px rgba(15, 39, 74, 0.12), 0 0 0 1px rgba(15, 39, 74, 0.06);
-  }
-  50% {
-    transform: scale(1.045);
-    box-shadow: 0 16px 36px rgba(234, 88, 12, 0.18), 0 0 0 1px rgba(234, 88, 12, 0.16);
-  }
-}
-
-@keyframes axRevealA {
-  0%, 100% {
-    opacity: 0.92;
-    transform: translateY(0);
-  }
-  50% {
+    transform: translate(0, 0) scale(1) rotateX(0deg);
     opacity: 1;
-    transform: translateY(-1.5px);
-  }
-}
-
-@keyframes axRevealX {
-  0%, 100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes axArrowSurge {
-  0%, 100% {
-    transform: translate(0, 0);
-    filter: drop-shadow(0 0 0 rgba(234, 88, 12, 0));
   }
   45% {
-    transform: translate(5px, -5px);
-    filter: drop-shadow(0 3px 6px rgba(234, 88, 12, 0.4));
+    transform: translate(-5px, -5px) scale(0.76) rotateX(180deg);
+    opacity: 0.72;
+  }
+  75% {
+    transform: translate(0, 0) scale(1.06) rotateX(360deg);
+    opacity: 1;
   }
 }
 
-@keyframes axArrowMiniSurge {
+@keyframes axTileFoldB {
   0%, 100% {
-    transform: translate(0, 0);
+    transform: translate(0, 0) scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(6px, -6px) scale(0.8) rotateY(180deg);
     opacity: 0.85;
   }
-  45% {
-    transform: translate(6px, -6px);
+  75% {
+    transform: translate(0, 0) scale(1.08) rotateY(360deg);
     opacity: 1;
   }
 }
 
-@keyframes axProgressSweep {
+@keyframes axTileFoldC {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-6px, 6px) scale(0.8) rotateY(-180deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: translate(0, 0) scale(1.08) rotateY(-360deg);
+    opacity: 1;
+  }
+}
+
+@keyframes axTileFoldD {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(5px, 5px) scale(0.76) rotateX(-180deg);
+    opacity: 0.72;
+  }
+  75% {
+    transform: translate(0, 0) scale(1.06) rotateX(-360deg);
+    opacity: 1;
+  }
+}
+
+/* Brand Wordmark & Kinetic Equalizer Accent */
+.ax-loader-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.ax-loader-wordmark span {
+  color: #fb923c;
+}
+
+/* Sleek Navy-to-Orange Kinetic Beam */
+.ax-loader-beam-track {
+  width: 170px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  position: relative;
+}
+
+.ax-loader-beam-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 55%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6 0%, #ffffff 48%, #f97316 100%);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.75);
+  animation: axBeamGlide 1.1s ease-in-out infinite;
+}
+
+@keyframes axBeamGlide {
   0% {
     transform: translateX(-110%);
   }
   100% {
-    transform: translateX(230%);
+    transform: translateX(210%);
   }
 }
 
