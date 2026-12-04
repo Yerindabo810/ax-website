@@ -400,6 +400,25 @@
       font-weight: 600;
     }
 
+    @media (min-width: 992px) {
+      .dev-project-feature {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+      }
+      .dev-project-feature .dev-project-img {
+        height: auto;
+        align-self: center;
+        border-bottom: 0;
+      }
+      .dev-project-feature .dev-project-body {
+        justify-content: center;
+        padding: 2rem;
+      }
+      .dev-project-feature h3 {
+        font-size: 1.6rem;
+      }
+    }
     @media (max-width: 991px) {
       .dev-hero-grid {
         grid-template-columns: 1fr;
@@ -491,8 +510,8 @@
               <div class="dev-stat-chip">
                 <i class="fa-solid fa-layer-group"></i>
                 <div>
-                  <strong>4 Platforms</strong>
-                  <span>Web &bull; Mobile &bull; Desktop</span>
+                  <strong>Web, Mobile &amp; Desktop</strong>
+                  <span>Application development</span>
                 </div>
               </div>
             </div>
@@ -516,6 +535,61 @@
               <span>Bushenyi, Uganda &bull; Available for Projects</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="dev-section">
+      <div class="container">
+        <div class="dev-section-head">
+          <h2>Featured Systems &amp; Work</h2>
+          <p>Real-world platforms designed, built, and actively maintained under AX Technologies Uganda.</p>
+        </div>
+
+        <div class="dev-projects-grid">
+          <div class="dev-project-card dev-project-feature">
+            <img src="smartschool.ug dashboard.png" alt="SmartSchool.ug Cloud School ERP" class="dev-project-img">
+            <div class="dev-project-body">
+              <div>
+                <div class="dev-project-type">Web Application &amp; Mobile App</div>
+                <h3>SmartSchool.ug</h3>
+                <p>Complete multi-school cloud management platform for Primary &amp; Secondary schools featuring automated UNEB/CBC report cards, continuous assessment, fees &amp; Mobile Money tracking, SMS alerts, and an offline-capable staff mobile app.</p>
+              </div>
+              <a href="smartschool.html" class="btn btn-secondary btn-sm" style="align-self: flex-start;">
+                Explore SmartSchool.ug <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="dev-project-card">
+            <img src="tradedesk pos-mobile.png" alt="TradeDesk POS System" class="dev-project-img">
+            <div class="dev-project-body">
+              <div>
+                <div class="dev-project-type">Web, Mobile &amp; Desktop Application</div>
+                <h3>TradeDesk POS</h3>
+                <p>High-speed wholesale and retail point-of-sale platform available across web, desktop counters, and mobile devicesâ€”with barcode billing, live stock tracking, profit analytics, and thermal receipt printing.</p>
+              </div>
+              <a href="tradedesk.html" class="btn btn-secondary btn-sm" style="align-self: flex-start;">
+                Explore TradeDesk POS <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="dev-project-card">
+            <img src="campusdesk dashboard.png" alt="CampusDesk Institutional ERP" class="dev-project-img">
+            <div class="dev-project-body">
+              <div>
+                <div class="dev-project-type">Web Application</div>
+                <h3>CampusDesk</h3>
+                <p>Institutional management suite for secondary schools and vocational colleges covering admissions, attendance, academic transcripts, staff management, and student self-service portals.</p>
+              </div>
+              <a href="campusdesk.html" class="btn btn-secondary btn-sm" style="align-self: flex-start;">
+                Explore CampusDesk <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -582,61 +656,6 @@
               Trained as a Science and Mathematics educator at Muni University. My analytical foundation in Physics and Mathematics directly powers my problem-solving approach in software engineeringâ€”and gives me firsthand understanding of Ugandan school grading, assessment, and institutional administration.
             </p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED PROJECTS -->
-    <section class="dev-section">
-      <div class="container">
-        <div class="dev-section-head">
-          <h2>Featured Systems &amp; Work</h2>
-          <p>Real-world platforms designed, built, and actively maintained under AX Technologies Uganda.</p>
-        </div>
-
-        <div class="dev-projects-grid">
-          <div class="dev-project-card">
-            <img src="smartschool.ug dashboard.png" alt="SmartSchool.ug Cloud School ERP" class="dev-project-img">
-            <div class="dev-project-body">
-              <div>
-                <div class="dev-project-type">Web Application &amp; Mobile App</div>
-                <h3>SmartSchool.ug</h3>
-                <p>Complete multi-school cloud management platform for Primary &amp; Secondary schools featuring automated UNEB/CBC report cards, continuous assessment, fees &amp; Mobile Money tracking, SMS alerts, and an offline-capable staff mobile app.</p>
-              </div>
-              <a href="smartschool.html" class="btn btn-secondary btn-sm" style="align-self: flex-start;">
-                Explore SmartSchool.ug <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="dev-project-card">
-            <img src="tradedesk pos-mobile.png" alt="TradeDesk POS System" class="dev-project-img">
-            <div class="dev-project-body">
-              <div>
-                <div class="dev-project-type">Web, Mobile &amp; Desktop Application</div>
-                <h3>TradeDesk POS</h3>
-                <p>High-speed wholesale and retail point-of-sale platform available across web, desktop counters, and mobile devicesâ€”with barcode billing, live stock tracking, profit analytics, and thermal receipt printing.</p>
-              </div>
-              <a href="tradedesk.html" class="btn btn-secondary btn-sm" style="align-self: flex-start;">
-                Explore TradeDesk POS <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="dev-project-card">
-            <img src="campusdesk dashboard.png" alt="CampusDesk Institutional ERP" class="dev-project-img">
-            <div class="dev-project-body">
-              <div>
-                <div class="dev-project-type">Web Application</div>
-                <h3>CampusDesk</h3>
-                <p>Institutional management suite for secondary schools and vocational colleges covering admissions, attendance, academic transcripts, staff management, and student self-service portals.</p>
-              </div>
-              <a href="campusdesk.html" class="btn btn-secondary btn-sm" style="align-self: flex-start;">
-                Explore CampusDesk <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
