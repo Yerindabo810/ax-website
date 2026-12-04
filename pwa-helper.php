@@ -23,6 +23,8 @@ function axHandlePwaRequest(array $config): void
     $themeColor  = $config['themeColor'] ?? '#0b4fb8';
     $bgColor     = $config['bgColor'] ?? $config['backgroundColor'] ?? '#ffffff';
     $iconFile    = $config['iconFile'] ?? dirname(__DIR__) . '/ax-logo.png';
+    $iconVersion = $config['iconVersion'] ?? '';
+    $iconQuery = $iconVersion === '' ? '' : '?v=' . rawurlencode($iconVersion);
     $reserved    = $config['reservedSegments'] ?? [];
     $startPath   = isset($config['startPath']) && trim((string) $config['startPath']) !== ''
         ? ('/' . ltrim((string) $config['startPath'], '/'))
@@ -108,8 +110,8 @@ function axHandlePwaRequest(array $config): void
             $startUrl = ($basePath !== '' ? $basePath : '') . '/' . $tenantSlug . '/login';
         }
 
-        $icon192 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-192.png';
-        $icon512 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-512.png';
+        $icon192 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-192.png' . $iconQuery;
+        $icon512 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-512.png' . $iconQuery;
         if ($customLogo !== '' && (str_starts_with($customLogo, 'http') || str_starts_with($customLogo, '/'))) {
             $icon192 = $customLogo;
             $icon512 = $customLogo;
@@ -167,7 +169,7 @@ function axHandlePwaRequest(array $config): void
 
     // 3. Serve /{system}/sw.js
     if ($lowerRel === 'sw.js' || $lastSegment === 'sw.js') {
-        $cacheName = 'ax-pwa-' . $systemSlug . '-v4';
+        $cacheName = 'ax-pwa-' . $systemSlug . '-v4' . ($iconVersion === '' ? '' : '-' . $iconVersion);
         $scopeUrl = ($basePath !== '' ? $basePath : '') . '/';
         $swStartUrl = $startPath !== ''
             ? (($basePath !== '' ? $basePath : '') . $startPath)
@@ -187,8 +189,8 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll([
         START_URL,
-        SCOPE_PATH + 'pwa-icon-192.png',
-        SCOPE_PATH + 'pwa-icon-512.png'
+        SCOPE_PATH + 'pwa-icon-192.png{$iconQuery}',
+        SCOPE_PATH + 'pwa-icon-512.png{$iconQuery}'
       ]).catch(() => {});
     })
   );
@@ -309,6 +311,7 @@ JS;
 
   var tenant = FORCE_UNIVERSAL ? '' : detectTenantFromUrl();
   var manifestUrl = BASE_PATH + '/manifest.json' + (tenant ? '?tenant=' + encodeURIComponent(tenant) : '');
+  if ('{$iconQuery}') manifestUrl += (tenant ? '&' : '?') + 'v={$iconVersion}';
 
   // Ensure <link rel="manifest"> and meta tags exist
   var existingManifest = document.querySelector('link[rel="manifest"]');
@@ -329,7 +332,7 @@ JS;
   if (!document.querySelector('link[rel="apple-touch-icon"]')) {
     var appleIcon = document.createElement('link');
     appleIcon.rel = 'apple-touch-icon';
-    appleIcon.href = BASE_PATH + '/pwa-icon-192.png';
+    appleIcon.href = BASE_PATH + '/pwa-icon-192.png{$iconQuery}';
     document.head.appendChild(appleIcon);
   }
 
@@ -396,7 +399,7 @@ JS;
     overlay.innerHTML =
       '<div style="background:#ffffff;border-radius:16px;max-width:420px;width:100%;padding:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.35);border:1px solid #e2e8f0;">' +
         '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">' +
-          '<img src="' + BASE_PATH + '/pwa-icon.png" alt="" style="width:48px;height:48px;border-radius:10px;object-fit:contain;border:1px solid #e2e8f0;padding:4px;background:#fff;" />' +
+          '<img src="' + BASE_PATH + '/pwa-icon.png{$iconQuery}" alt="" style="width:48px;height:48px;border-radius:10px;object-fit:contain;border:1px solid #e2e8f0;padding:4px;background:#fff;" />' +
           '<div style="flex:1;min-width:0;">' +
             '<div style="font-weight:800;font-size:16px;color:#0f172a;">Install ' + appLabel + '</div>' +
             '<div style="font-size:12px;color:#64748b;">Install as a standalone desktop or mobile app</div>' +
@@ -457,7 +460,7 @@ JS;
 
     pill.innerHTML =
       '<button id="ax-pwa-install-btn" type="button" style="background:none;border:none;color:#ffffff;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13px;padding:0;">' +
-        '<img src="' + BASE_PATH + '/pwa-icon.png" alt="" style="width:22px;height:22px;border-radius:5px;background:#fff;object-fit:contain;padding:2px;" />' +
+        '<img src="' + BASE_PATH + '/pwa-icon.png{$iconQuery}" alt="" style="width:22px;height:22px;border-radius:5px;background:#fff;object-fit:contain;padding:2px;" />' +
         '<span>' + label + '</span>' +
       '</button>' +
       '<button id="ax-pwa-dismiss-btn" type="button" title="Dismiss" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;margin-left:2px;">&times;</button>';
@@ -486,7 +489,7 @@ JS;
 /**
  * Injects PWA manifest and mobile meta tags into the HTML <head> and install script into <body>.
  */
-function axInjectPwaTags(string $html, string $scriptDir, string $themeColor = '#0b4fb8', string $appName = 'AX App', string $tenant = '', bool $universalManifest = false): string
+function axInjectPwaTags(string $html, string $scriptDir, string $themeColor = '#0b4fb8', string $appName = 'AX App', string $tenant = '', bool $universalManifest = false, string $iconVersion = ''): string
 {
     // Never inject PWA tags into partial HTML fragments, AJAX responses, or raw text strings
     if (stripos($html, '</head>') === false && stripos($html, '</body>') === false && stripos($html, '<html') === false) {
@@ -514,10 +517,14 @@ function axInjectPwaTags(string $html, string $scriptDir, string $themeColor = '
     $isSubdomain = preg_match('/^(pos|tradedesk|books|bizbooks|school|smartschool|campusdesk)\./i', $host);
     $basePath = ($isSubdomain || $scriptDir === '') ? '' : $scriptDir;
 
+    $iconQuery = $iconVersion === '' ? '' : '?v=' . rawurlencode($iconVersion);
     $manifestHref = ($basePath !== '' ? $basePath : '') . '/manifest.json' . ((!$universalManifest && $tenant !== '') ? ('?tenant=' . urlencode($tenant)) : '');
-    $icon192 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-192.png';
-    $icon512 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-512.png';
-    $installJs = ($basePath !== '' ? $basePath : '') . '/pwa-install.js';
+    if ($iconQuery !== '') {
+        $manifestHref .= str_contains($manifestHref, '?') ? '&' . substr($iconQuery, 1) : $iconQuery;
+    }
+    $icon192 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-192.png' . $iconQuery;
+    $icon512 = ($basePath !== '' ? $basePath : '') . '/pwa-icon-512.png' . $iconQuery;
+    $installJs = ($basePath !== '' ? $basePath : '') . '/pwa-install.js' . $iconQuery;
 
     // Strip any existing relative or hardcoded manifest tags to avoid duplication
     $html = preg_replace('/<link\s+[^>]*rel=["\']manifest["\'][^>]*>/i', '', $html) ?? $html;

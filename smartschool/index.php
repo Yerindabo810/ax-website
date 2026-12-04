@@ -77,7 +77,9 @@ $reservedCentral = [
 ];
 
 require_once dirname(__DIR__) . '/pwa-helper.php';
+const SMARTSCHOOL_ICON_VERSION = '95cc9f9f';
 axHandlePwaRequest([
+    'iconVersion'         => SMARTSCHOOL_ICON_VERSION,
     'systemSlug'          => 'smartschool',
     'systemName'          => 'SmartSchool.ug ERP',
     'shortName'           => 'SmartSchool',
@@ -234,7 +236,7 @@ if (!$request->ajax() && (stripos($contentType, 'text/html') !== false || $conte
         $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
         $isMobileAppRoute = (stripos($relPath, 'mobile') !== false || stripos($ua, 'SmartSchoolAndroid') !== false || stripos($ua, '; wv)') !== false);
         if (!$isMobileAppRoute) {
-            $content = axInjectPwaTags($content, $scriptDir, '#991b1b', 'SmartSchool.ug', '', true);
+            $content = axInjectPwaTags($content, $scriptDir, '#991b1b', 'SmartSchool.ug', '', true, SMARTSCHOOL_ICON_VERSION);
         }
         $response->setContent($content);
     }
