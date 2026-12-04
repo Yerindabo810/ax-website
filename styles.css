@@ -357,7 +357,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: url("smartschool.ug%20dashboard.png");
+  background-image: url("images/smartschool-executive-dashboard.png");
   background-repeat: no-repeat;
   background-position: center top;
   background-size: min(1200px, 94%) auto;
@@ -539,7 +539,7 @@ body {
   position: absolute;
   bottom: -25px;
   right: -20px;
-  width: 290px;
+  width: clamp(116px, 12vw, 164px);
   background: #ffffff;
   border: 2px solid var(--border-medium);
   border-radius: var(--radius-lg);
@@ -567,9 +567,7 @@ body {
 }
 
 .floating-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
+  position: static;
   background: rgba(15, 23, 42, 0.9);
   color: #fff;
   font-size: 0.72rem;
