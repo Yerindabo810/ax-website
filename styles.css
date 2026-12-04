@@ -540,9 +540,10 @@ body {
   bottom: -25px;
   right: -20px;
   width: clamp(116px, 12vw, 164px);
-  background: #ffffff;
-  border: 2px solid var(--border-medium);
-  border-radius: var(--radius-lg);
+  background: #121418;
+  padding: 4px;
+  border: 2px solid #60646c;
+  border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
   display: none;
@@ -561,22 +562,10 @@ body {
 }
 
 .floating-mobile-preview img {
+  border-radius: 16px;
   width: 100%;
   height: auto;
   display: block;
-}
-
-.floating-badge {
-  position: static;
-  background: rgba(15, 23, 42, 0.9);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
 }
 
 /* Directory card preview banner */
