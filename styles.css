@@ -546,7 +546,7 @@ body {
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
-  display: none;
+  display: block;
   z-index: 3;
   transition: transform 0.3s ease;
 }
@@ -555,9 +555,12 @@ body {
   transform: scale(1.04) translateY(-4px);
 }
 
-@media (min-width: 900px) {
+@media (max-width: 899px) {
   .floating-mobile-preview {
     display: block;
+    width: clamp(76px, 19vw, 116px);
+    right: 0;
+    bottom: -12px;
   }
 }
 
