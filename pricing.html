@@ -28,6 +28,32 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    .campusdesk-pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.25rem auto 0;
+    }
+
+    .campusdesk-pricing-grid .pricing-card {
+      flex: 1 1 260px;
+      max-width: 350px;
+      text-align: center;
+    }
+
+    .campusdesk-pricing-grid .pricing-period {
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    .campusdesk-pricing-grid .pricing-summary {
+      border-top: 1px solid var(--border-light);
+      margin: 1rem 0 0;
+      padding-top: 1rem;
+    }
+  </style>
 </head>
 <body>
 
@@ -86,8 +112,8 @@
     <section class="section" id="smartschool-pricing" style="scroll-margin-top: 6rem;">
       <div class="container">
         
-        <h2>SmartSchool.ug Annual Plans</h2>
-        <div class="hero-buttons" style="justify-content: flex-start; margin: 1rem 0 1.5rem;">
+        <h2 style="text-align: center;">SmartSchool.ug Annual Plans</h2>
+        <div class="hero-buttons" style="justify-content: center; margin: 1rem 0 1.5rem;">
           <a href="https://school.axtechnologies.net/" class="btn btn-primary btn-sm">Open SmartSchool.ug</a>
           <a href="https://school.axtechnologies.net/register-school" class="btn btn-secondary btn-sm">Register your school on SmartSchool.ug</a>
         </div>
@@ -254,67 +280,61 @@
     </section>
     <section class="section" id="campusdesk-pricing" style="scroll-margin-top: 6rem;" aria-labelledby="campusdesk-pricing-title">
       <div class="container">
-        <h2 id="campusdesk-pricing-title">CampusDesk Pricing</h2>
-        <p>Compare the initial payment and annual renewal for the offline and online systems.</p>
+        <h2 id="campusdesk-pricing-title" style="text-align: center;">CampusDesk Pricing</h2>
+        <p style="text-align: center;">Compare the initial payment and annual renewal for the offline and online systems.</p>
 
-        <h3 style="margin-top: 2rem;">Offline System</h3>
-        <div class="pricing-table-grid" style="margin-top: 1rem;">
+        <h3 style="margin-top: 2rem; text-align: center;">Offline System</h3>
+        <div class="campusdesk-pricing-grid">
           <article class="pricing-card">
             <div>
               <h4 class="pricing-title">Basic</h4>
               <p class="pricing-capacity">Up to 500 students</p>
-              <p class="pricing-cost">UGX 500,000</p>
-              <p>Initial payment</p>
-              <p class="pricing-summary">UGX 300,000 annual renewal</p>
+              <p class="pricing-cost">UGX 500,000 <span class="pricing-period">Initial payment</span></p>
+              <p class="pricing-summary"><strong>UGX 300,000</strong> annual renewal</p>
             </div>
           </article>
-          <article class="pricing-card">
+          <article class="pricing-card featured">
             <div>
               <h4 class="pricing-title">Pro</h4>
               <p class="pricing-capacity">Up to 1,000 students</p>
-              <p class="pricing-cost">UGX 750,000</p>
-              <p>Initial payment</p>
-              <p class="pricing-summary">UGX 500,000 annual renewal</p>
+              <p class="pricing-cost">UGX 750,000 <span class="pricing-period">Initial payment</span></p>
+              <p class="pricing-summary"><strong>UGX 500,000</strong> annual renewal</p>
             </div>
           </article>
           <article class="pricing-card">
             <div>
               <h4 class="pricing-title">Enterprise</h4>
               <p class="pricing-capacity">1,500+ students</p>
-              <p class="pricing-cost">UGX 1,200,000</p>
-              <p>Initial payment</p>
-              <p class="pricing-summary">UGX 1,000,000 annual renewal</p>
+              <p class="pricing-cost">UGX 1,200,000 <span class="pricing-period">Initial payment</span></p>
+              <p class="pricing-summary"><strong>UGX 1,000,000</strong> annual renewal</p>
             </div>
           </article>
         </div>
 
-        <h3 style="margin-top: 2.5rem;">Online System</h3>
-        <div class="pricing-table-grid" style="margin-top: 1rem;">
+        <h3 style="margin-top: 2.5rem; text-align: center;">Online System</h3>
+        <div class="campusdesk-pricing-grid">
           <article class="pricing-card">
             <div>
               <h4 class="pricing-title">Basic</h4>
               <p class="pricing-capacity">Up to 500 students</p>
-              <p class="pricing-cost">UGX 750,000</p>
-              <p>Initial payment</p>
-              <p class="pricing-summary">UGX 750,000 annual renewal</p>
+              <p class="pricing-cost">UGX 750,000 <span class="pricing-period">Initial payment</span></p>
+              <p class="pricing-summary"><strong>UGX 750,000</strong> annual renewal</p>
             </div>
           </article>
-          <article class="pricing-card">
+          <article class="pricing-card featured">
             <div>
               <h4 class="pricing-title">Pro</h4>
               <p class="pricing-capacity">Up to 1,000 students</p>
-              <p class="pricing-cost">UGX 900,000</p>
-              <p>Initial payment</p>
-              <p class="pricing-summary">UGX 900,000 annual renewal</p>
+              <p class="pricing-cost">UGX 900,000 <span class="pricing-period">Initial payment</span></p>
+              <p class="pricing-summary"><strong>UGX 900,000</strong> annual renewal</p>
             </div>
           </article>
           <article class="pricing-card">
             <div>
               <h4 class="pricing-title">Enterprise</h4>
               <p class="pricing-capacity">More than 1,000 students</p>
-              <p class="pricing-cost">UGX 1,500,000</p>
-              <p>Initial payment</p>
-              <p class="pricing-summary">UGX 1,500,000 annual renewal</p>
+              <p class="pricing-cost">UGX 1,500,000 <span class="pricing-period">Initial payment</span></p>
+              <p class="pricing-summary"><strong>UGX 1,500,000</strong> annual renewal</p>
             </div>
           </article>
         </div>
@@ -328,7 +348,9 @@
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Barcode exam permits and meal cards, uniforms, and termly requirements</li>
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Automated cloud backups and 24/7 technical support</li>
         </ul>
-        <a href="https://campusdesk.axtechnologies.net/register" class="btn btn-primary">Register your school on CampusDesk</a>
+        <div class="hero-buttons" style="justify-content: center;">
+          <a href="https://campusdesk.axtechnologies.net/register" class="btn btn-primary">Register your school on CampusDesk</a>
+        </div>
       </div>
     </section>
   </main>
