@@ -77,7 +77,7 @@ $reservedCentral = [
 ];
 
 require_once dirname(__DIR__) . '/pwa-helper.php';
-const SMARTSCHOOL_ICON_VERSION = '95cc9f9f';
+const SMARTSCHOOL_ICON_VERSION = 'c0dde1dc';
 axHandlePwaRequest([
     'iconVersion'         => SMARTSCHOOL_ICON_VERSION,
     'systemSlug'          => 'smartschool',
