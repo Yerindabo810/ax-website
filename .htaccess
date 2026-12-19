@@ -53,6 +53,7 @@ DirectoryIndex index.html index.php
   # 3. PROTECT INTERNAL FOLDERS AND SENSITIVE FILES (403 Forbidden)
   # ----------------------------------------------------------------------------
   RewriteRule ^ax-systems(/.*)?$ - [F,L,NC]
+  RewriteRule ^website-src(/.*)?$ - [F,L,NC]
   RewriteRule ^vendor(/.*)?$ - [F,L,NC]
   RewriteRule ^composer\.(json|lock)$ - [F,L,NC]
   RewriteRule ^inquiries_log\.json$ - [F,L,NC]

@@ -67,15 +67,47 @@
     </image:image>
   </url>
 
-  <!-- 5. Transparent Pricing Plans -->
+  <!-- 5. Services & Partnerships -->
   <url>
-    <loc>https://axtechnologies.net/pricing.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://axtechnologies.net/services.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
-  <!-- 6. Contact Us & Request Demo -->
+  <!-- 6. About AX Technologies Uganda -->
+  <url>
+    <loc>https://axtechnologies.net/about.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- 7. Transparent Pricing Plans -->
+  <url>
+    <loc>https://axtechnologies.net/pricing.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 8. Founder & Developer Portfolio -->
+  <url>
+    <loc>https://axtechnologies.net/portfolio.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- 9. Downloads & Brochures -->
+  <url>
+    <loc>https://axtechnologies.net/downloads.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- 10. Contact Us & Request Demo -->
   <url>
     <loc>https://axtechnologies.net/contact.html</loc>
     <lastmod>2026-11-01</lastmod>

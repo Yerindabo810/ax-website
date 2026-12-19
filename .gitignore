@@ -1,6 +1,12 @@
-# Nested sub-system repositories (each has its own git repo)
+# Nested sub-system repositories & site build artifacts
 /ax-systems/
+/website-src/node_modules/
+/website-src/.astro/
+/website-src/dist/
 /upload/
+/TradeDesk Mobile/
+/SmartSchool Mobile/
+/Tradedesk-Desktop/
 
 # Video files (over GitHub recommended limits)
 *.mp4

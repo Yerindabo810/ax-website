@@ -1,0 +1,113 @@
+---
+import '@/styles/globals.css';
+import { SiteHeader } from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { LightboxModal } from '@/components/LightboxModal';
+import { ScrollProgressBar } from '@/components/MotionPrimitives';
+import { SITE_INFO } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogType?: string;
+  currentPage: string;
+  whatsappMessage?: string;
+  includeAdsense?: boolean;
+  includeTurnstile?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = 'https://axtechnologies.net/ax-logo.png',
+  ogType = 'website',
+  currentPage,
+  whatsappMessage = 'Hello AX Technologies Uganda, I would like to inquire about your software services.',
+  includeAdsense = true,
+  includeTurnstile = false,
+} = Astro.props;
+
+const canonicalUrl = `https://axtechnologies.net/${canonicalPath === 'index.html' ? '' : canonicalPath}`;
+const whatsappHref = `${SITE_INFO.whatsappBase}?text=${encodeURIComponent(whatsappMessage)}`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+
+  <meta name="description" content={description} />
+  <meta name="author" content={SITE_INFO.company} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  {includeAdsense && (
+    <>
+      <meta name="google-adsense-account" content="ca-pub-4694382159711156" />
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4694382159711156"
+        crossorigin="anonymous"
+      ></script>
+    </>
+  )}
+</head>
+<body class="min-h-screen flex flex-col">
+  <ScrollProgressBar client:load />
+  <SiteHeader client:load currentPage={currentPage} />
+
+  <main class="flex-1">
+    <slot />
+  </main>
+
+  <SiteFooter />
+  <LightboxModal client:load />
+
+  <!-- Floating WhatsApp Quick Connect -->
+  <div class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5">
+    <span class="hidden sm:inline-block opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-lg pointer-events-none">
+      Chat on WhatsApp ({SITE_INFO.primaryPhoneDisplay})
+    </span>
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+      class="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-xl shadow-emerald-900/25 transition-transform duration-200 hover:scale-105"
+    >
+      <span class="absolute inset-0 rounded-full bg-emerald-400/40 animate-ping pointer-events-none"></span>
+      <svg class="h-7 w-7 fill-current relative z-10" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.422 1.344-1.953 1.422-.5.078-1.156.109-1.875-.125-.453-.141-1.016-.344-1.734-.656-3.031-1.313-5.016-4.375-5.172-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1s.516.234.594.359c.078.125.078.734-.172 1.438z" />
+      </svg>
+    </a>
+  </div>
+
+  {includeTurnstile && (
+    <script is:inline src="cloudflare-security.php?js=1" defer></script>
+  )}
+</body>
+</html>

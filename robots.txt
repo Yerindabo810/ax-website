@@ -22,6 +22,7 @@ Allow: /campusdesk/
 
 # Protect sensitive backend code, configurations, inquiries and admin controls
 Disallow: /ax-systems/
+Disallow: /website-src/
 Disallow: /vendor/
 Disallow: /composer.json
 Disallow: /composer.lock
