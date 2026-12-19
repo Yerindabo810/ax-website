@@ -17,7 +17,6 @@ Allow: /favicon*.png
 Allow: /apple-touch-icon.png
 Allow: /ax-logo.png
 Allow: /smartschool/register
-Allow: /tradedeskpos/
 Allow: /bizbooks/
 Allow: /campusdesk/
 
@@ -32,7 +31,6 @@ Disallow: /smartschool/master-admin/
 Disallow: /smartschool/verify-2fa
 Disallow: /smartschool/api/
 Disallow: /bizbooks/api/
-Disallow: /tradedeskpos/api/
 Disallow: /campusdesk/api/
 
 # Sitemap declaration

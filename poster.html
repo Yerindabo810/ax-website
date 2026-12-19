@@ -201,7 +201,6 @@
       line-height: 1.5;
     }
 
-    /* 4-System Grid */
     .systems-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -209,6 +208,12 @@
       margin-bottom: 2rem;
       position: relative;
       z-index: 2;
+    }
+
+    @media (min-width: 769px) {
+      .systems-grid .system-card:last-child {
+        grid-column: 1 / -1;
+      }
     }
 
     .system-card {
@@ -248,11 +253,6 @@
 
     .icon-school {
       background: linear-gradient(135deg, #1e40af, #3b82f6);
-      color: #fff;
-    }
-
-    .icon-pos {
-      background: linear-gradient(135deg, #b45309, #f59e0b);
       color: #fff;
     }
 
@@ -464,12 +464,12 @@
 
     <!-- Main Headline -->
     <div class="headline-wrap">
-      <span class="top-eyebrow">Enterprise Cloud &amp; Point of Sale Software</span>
+      <span class="top-eyebrow">Enterprise Cloud &amp; Educational Software</span>
       <h1 class="main-heading">Automate Your Operations.<br><span>Eliminate Revenue Losses.</span></h1>
-      <p class="sub-heading">Tailored software built for Ugandan schools, colleges &amp; campuses, wholesale &amp; retail shops, supermarkets, and growing enterprises.</p>
+      <p class="sub-heading">Tailored software built for Ugandan schools, colleges &amp; campuses, and growing enterprises.</p>
     </div>
 
-    <!-- 4 Systems Grid -->
+    <!-- Systems Grid -->
     <div class="systems-grid">
 
       <!-- System 1: SmartSchool.ug -->
@@ -496,31 +496,7 @@
         </div>
       </div>
 
-      <!-- System 2: TradeDesk POS -->
-      <div class="system-card">
-        <div>
-          <div class="card-top">
-            <div class="card-icon icon-pos">
-              <i class="fa-solid fa-cash-register"></i>
-            </div>
-            <div>
-              <div class="card-title">TradeDesk POS</div>
-              <div class="card-subtitle">Supermarket &amp; Retail POS Suite</div>
-            </div>
-          </div>
-          <ul class="card-points">
-            <li><i class="fa-solid fa-circle-check"></i> Barcode checkout &amp; thermal receipt printing</li>
-            <li><i class="fa-solid fa-circle-check"></i> Integrated MTN MoMo &amp; Airtel Money checkout</li>
-            <li><i class="fa-solid fa-circle-check"></i> Multi-branch stock audits &amp; theft prevention</li>
-          </ul>
-        </div>
-        <div class="card-link">
-          <span>pos.axtechnologies.net</span>
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </div>
-      </div>
-
-      <!-- System 3: CampusDesk -->
+      <!-- System 2: CampusDesk -->
       <div class="system-card">
         <div>
           <div class="card-top">

@@ -38,8 +38,6 @@ function axHandlePwaRequest(array $config): void
     $pureHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
     if ($pureHost === 'axtechnologies.net' || $pureHost === 'www.axtechnologies.net') {
         $subdomainMap = [
-            'tradedeskpos' => 'pos.axtechnologies.net',
-            'pos'          => 'pos.axtechnologies.net',
             'bizbooks'     => 'books.axtechnologies.net',
             'books'        => 'books.axtechnologies.net',
             'smartschool'  => 'school.axtechnologies.net',

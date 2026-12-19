@@ -17,10 +17,6 @@
       <image:loc>https://axtechnologies.net/smartschool.ug%20dashboard.png</image:loc>
       <image:title>SmartSchool.ug ERP Dashboard</image:title>
     </image:image>
-    <image:image>
-      <image:loc>https://axtechnologies.net/tradedesk%20pos-mobile.png</image:loc>
-      <image:title>TradeDesk POS Mobile Cashier</image:title>
-    </image:image>
   </url>
 
   <!-- 2. SmartSchool.ug: School Management ERP Deep Dive -->
@@ -39,23 +35,7 @@
     </image:image>
   </url>
 
-  <!-- 3. TradeDesk POS: Wholesale & Retail Point of Sale Deep Dive -->
-  <url>
-    <loc>https://axtechnologies.net/tradedesk.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://axtechnologies.net/tradesk%20login%20desktop.png</image:loc>
-      <image:title>TradeDesk POS Desktop Dashboard</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://axtechnologies.net/tradedesk%20pos-mobile.png</image:loc>
-      <image:title>TradeDesk POS Mobile Checkout and Thermal Printing</image:title>
-    </image:image>
-  </url>
-
-  <!-- 4. CampusDesk: Secondary & Vocational School ERP Deep Dive -->
+  <!-- 3. CampusDesk: Secondary & Vocational School ERP Deep Dive -->
   <url>
     <loc>https://axtechnologies.net/campusdesk.html</loc>
     <lastmod>2026-11-08</lastmod>
