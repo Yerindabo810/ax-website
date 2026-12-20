@@ -8,7 +8,7 @@ const CAPABILITIES = [
   {
     badge: 'Web Presence',
     title: 'Websites',
-    image: 'images/uganda-school-leadership.jpg',
+    image: 'images/school-websites-showcase.jpg',
     desc: 'Fast websites for schools and organizations.',
   },
   {
@@ -20,13 +20,13 @@ const CAPABILITIES = [
   {
     badge: 'Android',
     title: 'Mobile Apps',
-    image: 'images/teacher-mobile-classroom.jpg',
+    image: 'images/android-mobile-apps.jpg',
     desc: 'Android companion apps for teachers and staff.',
   },
   {
     badge: 'Workstations',
     title: 'Desktop Software',
-    image: 'images/vocational-computer-lab.jpg',
+    image: 'campusdesk%20dashboard.png',
     desc: 'Offline school LAN systems and administration desks.',
   },
 ];
@@ -169,7 +169,7 @@ export default function Portfolio() {
                   <img
                     src={assetUrl(cap.image)}
                     alt={cap.title}
-                    className="h-36 w-full object-cover"
+                    className="aspect-video w-full object-cover object-top"
                     loading="lazy"
                   />
                   <div className="p-5">

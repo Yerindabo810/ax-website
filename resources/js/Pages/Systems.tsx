@@ -39,7 +39,7 @@ export default function Systems() {
                   <img
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool.ug Dashboard Preview"
-                    className="h-60 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                   <span className="absolute bottom-3 left-3 rounded-lg bg-slate-900/85 px-3 py-1 text-xs font-bold text-white">
                     Portal Dashboard
@@ -95,7 +95,7 @@ export default function Systems() {
                   <img
                     src={assetUrl('campusdesk%20dashboard.png')}
                     alt="CampusDesk Admin Dashboard Preview"
-                    className="h-60 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                   <span className="absolute bottom-3 left-3 rounded-lg bg-[#0f2043]/90 px-3 py-1 text-xs font-bold text-white">
                     Admin Desk
@@ -143,7 +143,7 @@ export default function Systems() {
                 <img
                   src={assetUrl('images/custom-software-devices.jpg')}
                   alt="Custom web and mobile software preview"
-                  className="h-44 w-full object-cover"
+                  className="aspect-video w-full object-cover"
                 />
               </div>
               <div className="md:col-span-8 space-y-3">

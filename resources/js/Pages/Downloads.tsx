@@ -30,13 +30,13 @@ export default function Downloads() {
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
                 <button
                   type="button"
-                  onClick={() => openAxLightbox('images/teacher-mobile-classroom.jpg', 'SmartSchool Android App in Classroom')}
+                  onClick={() => openAxLightbox('images/android-mobile-apps.jpg', 'SmartSchool Mobile Android App')}
                   className="group overflow-hidden bg-slate-100"
                 >
                   <img
-                    src={assetUrl('images/teacher-mobile-classroom.jpg')}
+                    src={assetUrl('images/android-mobile-apps.jpg')}
                     alt="SmartSchool Android App"
-                    className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </button>
                 <div className="p-6 flex-1 flex flex-col justify-between">
@@ -69,13 +69,13 @@ export default function Downloads() {
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
                 <button
                   type="button"
-                  onClick={() => openAxLightbox('images/custom-software-devices.jpg', 'AX Technologies Software Poster & Systems')}
+                  onClick={() => openAxLightbox('images/brochure-flyer-mockup.jpg', 'AX Technologies Printable Flyer & Brochure')}
                   className="group overflow-hidden bg-slate-100"
                 >
                   <img
-                    src={assetUrl('images/custom-software-devices.jpg')}
+                    src={assetUrl('images/brochure-flyer-mockup.jpg')}
                     alt="AX Technologies Company Flyer"
-                    className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </button>
                 <div className="p-6 flex-1 flex flex-col justify-between">
@@ -104,13 +104,13 @@ export default function Downloads() {
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
                 <button
                   type="button"
-                  onClick={() => openAxLightbox('images/uganda-school-leadership.jpg', 'AX Live Cloud Portals')}
+                  onClick={() => openAxLightbox('images/smartschool-executive-dashboard.png', 'AX Live Cloud Portals')}
                   className="group overflow-hidden bg-slate-100"
                 >
                   <img
-                    src={assetUrl('images/uganda-school-leadership.jpg')}
+                    src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="Quick Portal Access"
-                    className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                 </button>
                 <div className="p-6 flex-1 flex flex-col justify-between">

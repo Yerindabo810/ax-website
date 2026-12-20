@@ -96,7 +96,7 @@ export default function About() {
                 <img
                   src={assetUrl('images/uganda-school-leadership.jpg')}
                   alt="Ugandan school leadership reviewing reports on laptop"
-                  className="h-56 sm:h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
               </button>
               <button
@@ -107,7 +107,7 @@ export default function About() {
                 <img
                   src={assetUrl('images/tech-partnership-meeting.jpg')}
                   alt="Partnership briefing with school directors"
-                  className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
               </button>
               <button
@@ -118,7 +118,7 @@ export default function About() {
                 <img
                   src={assetUrl('images/vocational-computer-lab.jpg')}
                   alt="Students learning in computer lab"
-                  className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
               </button>
             </div>

@@ -19,7 +19,7 @@ const SERVICES = [
     badge: 'Android Apps',
     title: 'Android & Offline Mobile Apps',
     desc: 'Practical Android apps built for teachers and field staff—ready for low-connectivity areas.',
-    image: 'images/teacher-mobile-classroom.jpg',
+    image: 'images/android-mobile-apps.jpg',
     points: ['Official Android APK apps', 'Works smoothly on low mobile data', 'Automatic cloud sync'],
   },
   {
@@ -27,7 +27,7 @@ const SERVICES = [
     badge: 'Websites',
     title: 'School & Institutional Websites',
     desc: 'Clean, trustworthy websites designed for Ugandan schools, colleges, and organizations.',
-    image: 'images/uganda-school-leadership.jpg',
+    image: 'images/school-websites-showcase.jpg',
     points: ['Custom brand & domain setup', 'Easy admissions & inquiry pages', 'Fast loading on all phones'],
   },
   {
@@ -83,7 +83,7 @@ export default function Services() {
                     <img
                       src={assetUrl(srv.image)}
                       alt={srv.title}
-                      className="h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 rounded-full bg-slate-900/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                       {srv.badge}

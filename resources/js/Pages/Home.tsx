@@ -277,7 +277,7 @@ export default function Home() {
                     <img
                       src={assetUrl(screen.src)}
                       alt={screen.title}
-                      className="h-52 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />
                   </div>
@@ -314,7 +314,7 @@ export default function Home() {
                   <img
                     src={assetUrl('images/custom-software-devices.jpg')}
                     alt="Custom web and mobile software devices"
-                    className="h-52 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </button>
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
@@ -348,7 +348,7 @@ export default function Home() {
                   <img
                     src={assetUrl('images/tech-partnership-meeting.jpg')}
                     alt="School directors meeting with AX Technologies engineer"
-                    className="h-52 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                 </button>
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">

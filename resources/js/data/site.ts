@@ -324,21 +324,21 @@ export const GALLERY_SCREENS = [
     badge: 'Secondary & Vocational',
   },
   {
+    src: 'images/android-mobile-apps.jpg',
+    title: 'Android & Offline Companion Apps',
+    label: 'Android Companion Apps',
+    badge: 'Android APK',
+  },
+  {
+    src: 'images/school-websites-showcase.jpg',
+    title: 'Modern School & Institutional Websites',
+    label: 'School Websites',
+    badge: 'Custom Design',
+  },
+  {
     src: 'images/uganda-school-leadership.jpg',
     title: 'School Administration & Bursar Oversight',
     label: 'Bursar & Leadership',
     badge: 'Uganda Schools',
-  },
-  {
-    src: 'images/teacher-mobile-classroom.jpg',
-    title: 'SmartSchool Teacher Android App in Class',
-    label: 'Mobile Classroom App',
-    badge: 'Android APK',
-  },
-  {
-    src: 'images/vocational-computer-lab.jpg',
-    title: 'Vocational & Secondary Institute Computer Lab',
-    label: 'Vocational & Lab Training',
-    badge: 'CampusDesk',
   },
 ];

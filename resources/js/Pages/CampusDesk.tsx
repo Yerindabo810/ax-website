@@ -170,7 +170,7 @@ export default function CampusDesk() {
               onClick={() => openAxLightbox('images/uganda-school-leadership.jpg', 'CampusDesk — Bursar & School Leadership')}
               className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
             >
-              <img src={assetUrl('images/uganda-school-leadership.jpg')} alt="School Bursar and Headteacher" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <img src={assetUrl('images/uganda-school-leadership.jpg')} alt="School Bursar and Headteacher" className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
               <div className="px-4 py-3 text-xs font-bold text-slate-800">Bursar &amp; Headteacher Oversight</div>
             </button>
             <button
@@ -178,16 +178,16 @@ export default function CampusDesk() {
               onClick={() => openAxLightbox('images/vocational-computer-lab.jpg', 'CampusDesk — Vocational & Practical Training')}
               className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
             >
-              <img src={assetUrl('images/vocational-computer-lab.jpg')} alt="Vocational Computer Training Lab" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <img src={assetUrl('images/vocational-computer-lab.jpg')} alt="Vocational Computer Training Lab" className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
               <div className="px-4 py-3 text-xs font-bold text-slate-800">Secondary &amp; Vocational Labs</div>
             </button>
             <button
               type="button"
-              onClick={() => openAxLightbox('images/smartschool-mobile-preview.png?v=2', 'CampusDesk — Mobile & Portal Access')}
+              onClick={() => openAxLightbox('images/school-websites-showcase.jpg', 'CampusDesk — Dual Student & Parent Web Portals')}
               className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
             >
-              <img src={assetUrl('images/smartschool-mobile-preview.png?v=2')} alt="Mobile App & Parent Access" className="h-44 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
-              <div className="px-4 py-3 text-xs font-bold text-slate-800">Mobile &amp; Parent Portals</div>
+              <img src={assetUrl('images/school-websites-showcase.jpg')} alt="Student & Parent Web Portals" className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div className="px-4 py-3 text-xs font-bold text-slate-800">Student &amp; Parent Portals</div>
             </button>
           </div>
 

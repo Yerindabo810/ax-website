@@ -84,7 +84,7 @@ export default function SmartSchool() {
                   <img
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool.ug Dashboard"
-                    className="h-56 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
               </button>
@@ -104,7 +104,7 @@ export default function SmartSchool() {
                   <img
                     src={assetUrl('smartschoool.ug%20reports.png')}
                     alt="SmartSchool.ug CBC Report Card Engine"
-                    className="h-56 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
               </button>
@@ -113,18 +113,18 @@ export default function SmartSchool() {
             <FadeInUp delay={0.16}>
               <button
                 type="button"
-                onClick={() => openAxLightbox('images/teacher-mobile-classroom.jpg', 'SmartSchool Mobile — Teacher Classroom App')}
+                onClick={() => openAxLightbox('images/smartschool-mobile-preview.png?v=2', 'SmartSchool Mobile — Administrator & Teacher Android App')}
                 className="group w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm hover:shadow-xl transition-all"
               >
                 <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">Android Classroom App</span>
+                  <span className="font-display text-sm font-bold text-slate-900">SmartSchool Android App</span>
                   <span className="text-xs font-bold text-[#0B4FB8]">Enlarge</span>
                 </div>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-100 to-blue-50 aspect-video flex items-center justify-center p-2">
                   <img
-                    src={assetUrl('images/teacher-mobile-classroom.jpg')}
-                    alt="Teacher using SmartSchool Android app in classroom"
-                    className="h-56 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    src={assetUrl('images/smartschool-mobile-preview.png?v=2')}
+                    alt="SmartSchool Android App interface"
+                    className="h-full w-auto rounded-xl object-contain shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
               </button>
