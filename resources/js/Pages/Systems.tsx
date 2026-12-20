@@ -17,8 +17,8 @@ export default function Systems() {
           <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
             Our Software <span className="text-[#F97316]">Systems</span>
           </h1>
-          <p className="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed">
-            High-performance digital platforms engineered from scratch in Bushenyi, Uganda to automate school academics, bursar accounting, and campus administration.
+          <p className="mt-3 text-slate-200 text-base sm:text-lg">
+            School management platforms built in Bushenyi, Uganda.
           </p>
         </div>
       </section>
@@ -57,8 +57,8 @@ export default function Systems() {
                     <div className="text-sm font-semibold text-[#0B4FB8]">Primary &amp; Secondary School ERP</div>
                   </div>
                 </div>
-                <p className="text-slate-600 leading-relaxed">
-                  Uganda&rsquo;s comprehensive academic management system supporting the New Lower Secondary CBC grading engine, automated printable report cards with QR codes, bursar fee collection ledgers, and parent SMS broadcasts.
+                <p className="text-slate-600">
+                  Primary &amp; Secondary school system with UNEB CBC grading, QR report cards, fees ledgers, and parent SMS alerts.
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
                   <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Primary &amp; Secondary curricula support</li>
@@ -113,8 +113,8 @@ export default function Systems() {
                     <div className="text-sm font-semibold text-[#0B4FB8]">Secondary &amp; Vocational School ERP &amp; Portal</div>
                   </div>
                 </div>
-                <p className="text-slate-600 leading-relaxed">
-                  Comprehensive modern ERP engineered exclusively for Ugandan secondary schools and vocational training institutes. Features SchoolPay sync, CBC &amp; A-Level grading, vocational trade courses, digital schemes of work, dean passouts, sickbay, and student &amp; parent portals.
+                <p className="text-slate-600">
+                  Secondary &amp; vocational school ERP featuring SchoolPay sync, CBC &amp; A-Level grading, trades, sickbay, and parent portals.
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
                   <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> SchoolPay fees sync &amp; WhatsApp receipts</li>
@@ -138,31 +138,38 @@ export default function Systems() {
           </FadeInUp>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
-                  Custom Engineering
-                </span>
-                <h2 className="mt-3 text-xl sm:text-2xl font-extrabold text-slate-900">
-                  Need a Custom Web Platform or Mobile App?
-                </h2>
-                <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
-                  Beyond SmartSchool.ug and CampusDesk, we design and build tailored web portals, Android companion apps, and institutional websites for organizations across Uganda.
-                </p>
+            <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+              <div className="md:col-span-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                <img
+                  src={assetUrl('images/custom-software-devices.jpg')}
+                  alt="Custom web and mobile software preview"
+                  className="h-44 w-full object-cover"
+                />
               </div>
-              <div className="flex flex-wrap gap-3 shrink-0">
-                <Link
-                  href={routeUrl('/services')}
-                  className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
-                >
-                  Explore Services
-                </Link>
-                <Link
-                  href={routeUrl('/contact')}
-                  className="rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
-                >
-                  Request Custom System
-                </Link>
+              <div className="md:col-span-8 space-y-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                  Custom Software
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Need a Custom Web Portal or Android App?
+                </h2>
+                <p className="text-sm text-slate-600">
+                  We build tailored websites, Android apps, and office portals for schools and businesses across Uganda.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <Link
+                    href={routeUrl('/services')}
+                    className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
+                  >
+                    Explore Services
+                  </Link>
+                  <Link
+                    href={routeUrl('/contact')}
+                    className="rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
+                  >
+                    Request Custom System
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

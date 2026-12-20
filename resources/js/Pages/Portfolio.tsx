@@ -8,22 +8,26 @@ const CAPABILITIES = [
   {
     badge: 'Web Presence',
     title: 'Websites',
-    desc: 'Clean, responsive, fast-loading corporate, school, and business websites crafted to build trust and convert visitors into inquiries.',
+    image: 'images/uganda-school-leadership.jpg',
+    desc: 'Fast websites for schools and organizations.',
   },
   {
     badge: 'Cloud Systems',
     title: 'Web Applications',
-    desc: 'Multi-user cloud management systems, school ERPs, institutional portals, automated reporting, fee tracking, and SMS alerts.',
+    image: 'images/custom-software-devices.jpg',
+    desc: 'School ERPs, portals, report cards, and fee tracking.',
   },
   {
     badge: 'Android',
-    title: 'Mobile Applications',
-    desc: 'Practical Android and mobile companion apps built for teachers, staff, and managers—including offline support for low-connectivity areas.',
+    title: 'Mobile Apps',
+    image: 'images/teacher-mobile-classroom.jpg',
+    desc: 'Android companion apps for teachers and staff.',
   },
   {
     badge: 'Workstations',
     title: 'Desktop Software',
-    desc: 'Reliable standalone desktop applications for campus LAN terminals, administration desks, offline deployments, and thermal printing.',
+    image: 'images/vocational-computer-lab.jpg',
+    desc: 'Offline school LAN systems and administration desks.',
   },
 ];
 
@@ -153,20 +157,28 @@ export default function Portfolio() {
 
       <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">What I Build</h2>
-            <p className="mt-2 text-slate-600">End-to-end digital solutions engineered for operational reliability, speed, and ease of use.</p>
+            <p className="mt-2 text-slate-600">Websites, school systems, mobile apps, and offline desktop tools.</p>
           </div>
 
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CAPABILITIES.map((cap) => (
               <StaggerItem key={cap.title}>
-                <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6 hover:bg-white hover:shadow-md transition-all">
-                  <span className="inline-block rounded-lg bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-[#0B4FB8] mb-3">
-                    {cap.badge}
-                  </span>
-                  <h3 className="text-lg font-extrabold text-slate-900">{cap.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{cap.desc}</p>
+                <div className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md transition-all">
+                  <img
+                    src={assetUrl(cap.image)}
+                    alt={cap.title}
+                    className="h-36 w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="p-5">
+                    <span className="inline-block rounded-lg bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-[#0B4FB8] mb-2">
+                      {cap.badge}
+                    </span>
+                    <h3 className="text-base font-extrabold text-slate-900">{cap.title}</h3>
+                    <p className="mt-1 text-xs sm:text-sm text-slate-600">{cap.desc}</p>
+                  </div>
                 </div>
               </StaggerItem>
             ))}

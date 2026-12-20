@@ -18,8 +18,8 @@ export default function SmartSchool() {
           <h1 className="mt-4 text-4xl sm:text-6xl font-extrabold">
             <span className="text-blue-300">Smart</span><span className="text-orange-400">School</span><span className="text-white">.ug</span>
           </h1>
-          <p className="mt-4 text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Automated academic management, New Lower Secondary CBC grading engine, instant termly report cards with QR codes, fee collection ledgers, and parent SMS broadcasts.
+          <p className="mt-3 text-slate-200 text-base sm:text-lg max-w-xl mx-auto">
+            UNEB CBC grading, QR report cards, fees tracking, and parent SMS in one school portal.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3.5">
@@ -69,7 +69,7 @@ export default function SmartSchool() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <FadeInUp>
               <button
                 type="button"
@@ -77,14 +77,14 @@ export default function SmartSchool() {
                 className="group w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm hover:shadow-xl transition-all"
               >
                 <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">Executive Analytics &amp; Bursar Overview</span>
-                  <span className="text-xs font-bold text-[#0B4FB8]">Click to enlarge</span>
+                  <span className="font-display text-sm font-bold text-slate-900">Executive &amp; Bursar Overview</span>
+                  <span className="text-xs font-bold text-[#0B4FB8]">Enlarge</span>
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                   <img
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool.ug Dashboard"
-                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="h-56 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
               </button>
@@ -97,14 +97,34 @@ export default function SmartSchool() {
                 className="group w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm hover:shadow-xl transition-all"
               >
                 <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">CBC Termly Report Card Engine</span>
-                  <span className="text-xs font-bold text-[#0B4FB8]">Click to enlarge</span>
+                  <span className="font-display text-sm font-bold text-slate-900">CBC Report Card Engine</span>
+                  <span className="text-xs font-bold text-[#0B4FB8]">Enlarge</span>
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                   <img
                     src={assetUrl('smartschoool.ug%20reports.png')}
                     alt="SmartSchool.ug CBC Report Card Engine"
-                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="h-56 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+              </button>
+            </FadeInUp>
+
+            <FadeInUp delay={0.16}>
+              <button
+                type="button"
+                onClick={() => openAxLightbox('images/teacher-mobile-classroom.jpg', 'SmartSchool Mobile — Teacher Classroom App')}
+                className="group w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm hover:shadow-xl transition-all"
+              >
+                <div className="flex items-center justify-between mb-3 px-1">
+                  <span className="font-display text-sm font-bold text-slate-900">Android Classroom App</span>
+                  <span className="text-xs font-bold text-[#0B4FB8]">Enlarge</span>
+                </div>
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                  <img
+                    src={assetUrl('images/teacher-mobile-classroom.jpg')}
+                    alt="Teacher using SmartSchool Android app in classroom"
+                    className="h-56 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
               </button>
@@ -115,36 +135,36 @@ export default function SmartSchool() {
             <StaggerItem>
               <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <div className="mb-3 inline-flex rounded-xl bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700">Academics</div>
-                <h3 className="text-lg font-extrabold text-slate-900">CBC &amp; UNEB Grading</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  Automatic calculation of formative Activities of Integration (AoI) and Summative marks with standardized CBC descriptor conversion.
+                <h3 className="text-base font-extrabold text-slate-900">CBC &amp; UNEB Grading</h3>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Automatic AoI and summative scoring with CBC grade descriptors.
                 </p>
               </div>
             </StaggerItem>
             <StaggerItem>
               <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <div className="mb-3 inline-flex rounded-xl bg-blue-100 px-3 py-1 text-xs font-bold text-[#0B4FB8]">Reporting</div>
-                <h3 className="text-lg font-extrabold text-slate-900">Instant Termly Report Cards</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  Generates complete, cleanly formatted printable PDF report cards with verifiable QR codes for every student in seconds.
+                <h3 className="text-base font-extrabold text-slate-900">Instant Report Cards</h3>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Print clean PDF termly report cards with QR codes in seconds.
                 </p>
               </div>
             </StaggerItem>
             <StaggerItem>
               <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <div className="mb-3 inline-flex rounded-xl bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Finance</div>
-                <h3 className="text-lg font-extrabold text-slate-900">Fees Tracking &amp; Receipts</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  Bursar tracking for term fees expected, amounts collected, student balances, printable receipts, and daily collection inflow summaries.
+                <h3 className="text-base font-extrabold text-slate-900">Fees &amp; Receipts</h3>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Track fees paid, student balances, receipts, and daily inflow.
                 </p>
               </div>
             </StaggerItem>
             <StaggerItem>
               <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
                 <div className="mb-3 inline-flex rounded-xl bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">Messaging</div>
-                <h3 className="text-lg font-extrabold text-slate-900">Parent SMS Broadcasts</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  Automated SMS notifications sent directly to parents whenever school fees are deposited or end-of-term results are published.
+                <h3 className="text-base font-extrabold text-slate-900">Parent SMS Alerts</h3>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Notify parents instantly on fee payments and released results.
                 </p>
               </div>
             </StaggerItem>

@@ -33,8 +33,8 @@ export default function Home() {
                 </span>
               </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                We are <strong className="text-slate-900">AX Technologies Uganda</strong>, a full-stack software development firm based in Bushenyi, Uganda. We engineer high-performance systems for educational institutions, multi-campus colleges, and corporate enterprises.
+              <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-xl mx-auto">
+                Ugandan school management platforms, websites, and mobile apps engineered in Bushenyi.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -95,8 +95,8 @@ export default function Home() {
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
               Featured Enterprise Systems
             </h2>
-            <p className="mt-3 text-slate-600">
-              Click any system below to explore full screenshots, module workflows, feature breakdowns, and transparent pricing.
+            <p className="mt-2 text-slate-600">
+              Proven platforms running live in schools across Uganda.
             </p>
           </div>
 
@@ -142,8 +142,8 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Complete school management system for both primary and secondary schools in Uganda. Supports the New Lower Secondary CBC grading engine, automated instant report cards, fees collection ledgers, and parent SMS broadcasts.
+                  <p className="text-sm sm:text-base text-slate-600">
+                    Complete ERP for Ugandan primary &amp; secondary schools: UNEB CBC grading, instant report cards, fees ledgers, and parent SMS.
                   </p>
 
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
@@ -212,8 +212,8 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Comprehensive modern ERP engineered exclusively for Ugandan secondary schools and vocational training institutes. Features SchoolPay sync, CBC &amp; A-Level grading, vocational trade courses, digital schemes of work, dean passouts, sickbay, and dual student &amp; parent portals.
+                  <p className="text-sm sm:text-base text-slate-600">
+                    All-in-one ERP for secondary schools and vocational institutes: SchoolPay sync, CBC &amp; A-Level grading, trades, sickbay, and parent portals.
                   </p>
 
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
@@ -254,8 +254,8 @@ export default function Home() {
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
               Production Interfaces &amp; Workflows
             </h2>
-            <p className="mt-3 text-slate-600">
-              Inspect the exact digital screens used by school bursars, teachers, deans, and administrators. Click any screen to view full resolution.
+            <p className="mt-2 text-slate-600">
+              Live screens and deployment photos from Ugandan partner schools. Click any image to enlarge.
             </p>
           </div>
 
@@ -298,53 +298,73 @@ export default function Home() {
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
               We Solve Real-World Problems With Technology
             </h2>
-            <p className="mt-3 text-slate-600">
-              At AX Technologies Uganda, software isn&rsquo;t just code &mdash; it eliminates operational bottlenecks, automates manual records, and accelerates institutional growth.
+            <p className="mt-2 text-slate-600">
+              Custom software ideas turned into reliable products in Bushenyi and across East Africa.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <FadeInUp>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-                <div>
-                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#0B4FB8] font-display text-xl font-extrabold">
-                    01
+              <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => openAxLightbox('images/custom-software-devices.jpg', 'Custom Software Engineering — Web & Android Apps')}
+                  className="group overflow-hidden bg-slate-100"
+                >
+                  <img
+                    src={assetUrl('images/custom-software-devices.jpg')}
+                    alt="Custom web and mobile software devices"
+                    className="h-52 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </button>
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-extrabold text-[#0F172A]">
+                      Have an Idea? Let&rsquo;s Build It
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600">
+                      Turn your workflow or software idea into a fast web portal or Android app.
+                    </p>
                   </div>
-                  <h3 className="text-xl font-extrabold text-[#0F172A]">
-                    Contact Us With Any Idea &bull; We Put It Into Play
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Have an innovative software idea, a business workflow challenge, or an institutional requirement? We transform sketches and operational concepts into robust, fast, and user-friendly digital platforms.
-                  </p>
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={routeUrl('/contact')} className="inline-flex items-center gap-2 rounded-xl bg-[#0B4FB8] px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-800 transition-colors">
-                    Share Your Idea With Us
-                  </Link>
-                  <Link href={routeUrl('/services')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors">
-                    Explore Services
-                  </Link>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <Link href={routeUrl('/contact')} className="inline-flex items-center gap-2 rounded-xl bg-[#0B4FB8] px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-800 transition-colors">
+                      Share Your Idea
+                    </Link>
+                    <Link href={routeUrl('/services')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors">
+                      Services
+                    </Link>
+                  </div>
                 </div>
               </div>
             </FadeInUp>
 
             <FadeInUp delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-                <div>
-                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 font-display text-xl font-extrabold">
-                    02
+              <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => openAxLightbox('images/tech-partnership-meeting.jpg', 'AX Technologies Institutional Partnerships')}
+                  className="group overflow-hidden bg-slate-100"
+                >
+                  <img
+                    src={assetUrl('images/tech-partnership-meeting.jpg')}
+                    alt="School directors meeting with AX Technologies engineer"
+                    className="h-52 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </button>
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-extrabold text-[#0F172A]">
+                      Institutional Partnerships
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600">
+                      We partner with schools, vocational colleges, and organizations across Uganda.
+                    </p>
                   </div>
-                  <h3 className="text-xl font-extrabold text-[#0F172A]">
-                    We Welcome Strategic Partnerships
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                    We strongly believe in collaboration to expand digital impact across East Africa. We partner with schools, vocational colleges, and organizations to co-develop and scale reliable software.
-                  </p>
-                </div>
-                <div className="mt-6">
-                  <Link href={routeUrl('/contact')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors">
-                    Partner With Us
-                  </Link>
+                  <div className="mt-5">
+                    <Link href={routeUrl('/contact')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors">
+                      Partner With Us
+                    </Link>
+                  </div>
                 </div>
               </div>
             </FadeInUp>

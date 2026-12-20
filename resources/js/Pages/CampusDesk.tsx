@@ -6,14 +6,14 @@ import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
 
 const MODULES = [
-  { badge: 'Vocational', title: 'Vocational Courses & Trades', desc: 'Dedicated vocational course catalog, technical instructor workload assignment, student trade enrollments, and practical workshop skills tracking.' },
-  { badge: 'Finance', title: 'SchoolPay & Fees Invoicing', desc: 'Integrated SchoolPay student payment code synchronization, Day/Boarding/New student fee structures, bursaries, and instant WhatsApp fee reminders.' },
-  { badge: 'Academics', title: 'CBC & A-Level Exam Engine', desc: 'Formative AOI (20%) & Summative (BOT/EOT 80%) Lower Secondary CBC grading, A-Level points (A=6 down to F=0), UNEB LINs, and bi-weekly tests.' },
-  { badge: 'Curriculum', title: 'Digital Schemes of Work', desc: 'Teachers draft weekly schemes of work online for departmental submission. DOS and Headteacher review, approve, and export official printable PDFs.' },
-  { badge: 'Welfare', title: 'Dean Passouts & Discipline', desc: 'Student permission slips and gate passouts with QR approval, suspension registers, counseling files, student rewards, prefects, and clubs.' },
-  { badge: 'Health', title: 'School Sickbay & Clinic', desc: 'Managed by the school nurse: student health profiles, visit timestamps, admission/discharge logs, and medication dispensing deducting drug stocks.' },
-  { badge: 'Stores', title: 'Uniforms & Term Requirements', desc: 'Track school uniform issuance per learner and manage termly physical requirements (reams of paper, brooms, hoes, soap) with instant checklists.' },
-  { badge: 'Portals', title: 'Dual Student & Parent Portals', desc: 'Independent self-service portals for learners and parents to view attendance, fee statements, e-lessons, report cards, and access cards.' },
+  { badge: 'Vocational', title: 'Vocational Trades', desc: 'Courses, instructor workloads, student trade enrollment, and workshop tracking.' },
+  { badge: 'Finance', title: 'SchoolPay & Fees', desc: 'Live SchoolPay sync, Day/Boarding fees, bursaries, and WhatsApp reminders.' },
+  { badge: 'Academics', title: 'CBC & A-Level Grading', desc: 'Formative AOI (20%) & Summative (80%), A-Level points, and UNEB LINs.' },
+  { badge: 'Curriculum', title: 'Digital Schemes', desc: 'Submit, review, approve, and print weekly schemes of work online.' },
+  { badge: 'Welfare', title: 'Dean & Passouts', desc: 'QR gate passouts, suspension logs, counseling files, and prefects.' },
+  { badge: 'Health', title: 'School Sickbay', desc: 'Patient visits, vitals, admissions, and automated drug dispensing stock-out.' },
+  { badge: 'Stores', title: 'Uniforms & Requirements', desc: 'Issue uniforms and track termly supplies brought by students.' },
+  { badge: 'Portals', title: 'Student & Parent Portals', desc: 'View results, fee statements, attendance, and exam cards anytime.' },
 ];
 
 const ROLES = [
@@ -98,8 +98,8 @@ export default function CampusDesk() {
           <h1 className="mt-4 text-4xl sm:text-6xl font-extrabold">
             <span className="text-white">Campus</span><span className="text-[#F59E0B]">Desk</span>
           </h1>
-          <p className="mt-4 text-slate-200 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
-            An institutional ERP engineered specifically for Ugandan Secondary Schools and Vocational Training Institutes. Complete with SchoolPay synchronization, CBC &amp; A-Level grading, vocational trade courses, digital schemes of work, sickbay, dean passouts, and student &amp; parent portals.
+          <p className="mt-3 text-slate-200 text-base sm:text-lg max-w-2xl mx-auto">
+            Secondary &amp; vocational school ERP for SchoolPay, CBC &amp; A-Level grading, trades, sickbay, passouts, and parent portals.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3.5">
@@ -164,17 +164,41 @@ export default function CampusDesk() {
             </div>
           </FadeInUp>
 
-          <div className="mt-20">
-            <div className="max-w-3xl mb-10">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <button
+              type="button"
+              onClick={() => openAxLightbox('images/uganda-school-leadership.jpg', 'CampusDesk — Bursar & School Leadership')}
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
+            >
+              <img src={assetUrl('images/uganda-school-leadership.jpg')} alt="School Bursar and Headteacher" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div className="px-4 py-3 text-xs font-bold text-slate-800">Bursar &amp; Headteacher Oversight</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => openAxLightbox('images/vocational-computer-lab.jpg', 'CampusDesk — Vocational & Practical Training')}
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
+            >
+              <img src={assetUrl('images/vocational-computer-lab.jpg')} alt="Vocational Computer Training Lab" className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div className="px-4 py-3 text-xs font-bold text-slate-800">Secondary &amp; Vocational Labs</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => openAxLightbox('images/smartschool-mobile-preview.png?v=2', 'CampusDesk — Mobile & Portal Access')}
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
+            >
+              <img src={assetUrl('images/smartschool-mobile-preview.png?v=2')} alt="Mobile App & Parent Access" className="h-44 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+              <div className="px-4 py-3 text-xs font-bold text-slate-800">Mobile &amp; Parent Portals</div>
+            </button>
+          </div>
+
+          <div className="mt-16">
+            <div className="max-w-2xl mb-8">
               <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B4FB8]">
-                Authentic School Modules
+                Core Modules
               </span>
-              <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-                Purpose-Built for Day-to-Day Operations in Uganda
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                Built for Ugandan Secondary &amp; Vocational Schools
               </h2>
-              <p className="mt-2 text-slate-600">
-                CampusDesk is structured around the real hierarchy of Ugandan secondary and vocational schools &mdash; from Headteacher approvals, DOS exam locking, and SchoolPay reconciliation to Sickbay clinics and Dean passouts.
-              </p>
             </div>
 
             <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

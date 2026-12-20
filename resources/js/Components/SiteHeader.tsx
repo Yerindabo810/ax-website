@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from '@inertiajs/react';
 import {
@@ -56,7 +57,17 @@ export function SiteHeader() {
   const [openDropdown, setOpenDropdown] = React.useState<DropdownKey>(null);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [mobileAccordion, setMobileAccordion] = React.useState<DropdownKey>('products');
+  const [portalTarget, setPortalTarget] = React.useState<HTMLElement | null>(null);
   const headerRef = React.useRef<HTMLElement | null>(null);
+
+  React.useEffect(() => {
+    setPortalTarget(document.body);
+  }, []);
+
+  React.useEffect(() => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+  }, [currentPath]);
 
   React.useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -94,11 +105,12 @@ export function SiteHeader() {
   };
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl shadow-[0_1px_12px_rgba(15,23,42,0.04)]"
-    >
-      <div className="container flex h-[74px] items-center justify-between gap-4">
+    <>
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl shadow-[0_1px_12px_rgba(15,23,42,0.04)]"
+      >
+        <div className="container flex h-[70px] sm:h-[74px] items-center justify-between gap-2 sm:gap-4">
         {/* Brand */}
         <Link href={routeUrl('/')} className="flex items-center gap-3 shrink-0 group">
           <img
@@ -272,136 +284,143 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open Navigation Menu"
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            aria-expanded={mobileOpen}
+            className="inline-flex lg:hidden h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-slate-800 shadow-xs hover:bg-slate-50"
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-4 w-4 shrink-0" />
+            <span className="text-xs font-bold">Menu</span>
           </button>
         </div>
       </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-sm lg:hidden"
-            />
-            <motion.aside
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="fixed top-0 left-0 bottom-0 z-[80] w-[86vw] max-w-[340px] bg-white shadow-2xl flex flex-col lg:hidden"
-            >
-              <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-                <Link href={routeUrl('/')} className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-                  <img src={assetUrl('ax-logo.png')} alt="AX Technologies Logo" className="h-9 w-9 object-contain" />
-                  <span className="font-display font-extrabold text-slate-900">
-                    AX <span className="text-[#F97316]">TECH</span>
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Close Menu"
-                  className="h-9 w-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto px-4 py-5 space-y-2">
-                <Link
-                  href={routeUrl('/')}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold',
-                    currentPath === '/' ? 'bg-blue-50 text-[#0B4FB8]' : 'text-slate-800 hover:bg-slate-100'
-                  )}
-                >
-                  Home
-                </Link>
-
-                <MobileGroup
-                  title="Products"
-                  active={mobileAccordion === 'products'}
-                  onToggle={() => setMobileAccordion(mobileAccordion === 'products' ? null : 'products')}
-                  items={NAV_PRODUCTS}
-                  routeUrl={routeUrl}
-                  onNavigate={() => setMobileOpen(false)}
-                />
-                <MobileGroup
-                  title="Services"
-                  active={mobileAccordion === 'services'}
-                  onToggle={() => setMobileAccordion(mobileAccordion === 'services' ? null : 'services')}
-                  items={NAV_SERVICES}
-                  routeUrl={routeUrl}
-                  onNavigate={() => setMobileOpen(false)}
-                />
-
-                <Link
-                  href={routeUrl('/pricing')}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold',
-                    currentPath === '/pricing' ? 'bg-blue-50 text-[#0B4FB8]' : 'text-slate-800 hover:bg-slate-100'
-                  )}
-                >
-                  Pricing
-                </Link>
-
-                <MobileGroup
-                  title="About"
-                  active={mobileAccordion === 'about'}
-                  onToggle={() => setMobileAccordion(mobileAccordion === 'about' ? null : 'about')}
-                  items={NAV_ABOUT}
-                  routeUrl={routeUrl}
-                  onNavigate={() => setMobileOpen(false)}
-                />
-                <MobileGroup
-                  title="Client Portals (Live Login)"
-                  active={mobileAccordion === 'portals'}
-                  onToggle={() => setMobileAccordion(mobileAccordion === 'portals' ? null : 'portals')}
-                  items={CLIENT_PORTALS}
-                  routeUrl={routeUrl}
-                  onNavigate={() => setMobileOpen(false)}
-                />
-              </div>
-
-              <div className="border-t border-slate-200 p-4 space-y-2.5 bg-slate-50">
-                <Link
-                  href={routeUrl('/contact')}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B4FB8] py-3 text-sm font-bold text-white shadow-md"
-                >
-                  Get in Touch
-                </Link>
-                <div className="grid grid-cols-2 gap-2">
-                  <a
-                    href={SITE_INFO.primaryTel}
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-[#0B4FB8]" /> {SITE_INFO.primaryPhoneDisplay}
-                  </a>
-                  <a
-                    href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-xs font-bold text-emerald-700"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
-                  </a>
-                </div>
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
     </header>
+
+      {/* Mobile Drawer rendered via Portal outside backdrop-filter header */}
+      {portalTarget &&
+        createPortal(
+          <AnimatePresence>
+            {mobileOpen && (
+              <>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setMobileOpen(false)}
+                  className="fixed inset-0 z-[100] bg-slate-950/65 backdrop-blur-sm lg:hidden"
+                />
+                <motion.aside
+                  initial={{ x: '-100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '-100%' }}
+                  transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                  className="fixed inset-y-0 left-0 z-[110] flex h-[100dvh] w-[86vw] max-w-[340px] flex-col bg-white shadow-2xl lg:hidden"
+                >
+                  <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
+                    <Link href={routeUrl('/')} className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
+                      <img src={assetUrl('ax-logo.png')} alt="AX Technologies Logo" className="h-9 w-9 object-contain" />
+                      <span className="font-display font-extrabold text-slate-900">
+                        AX <span className="text-[#F97316]">TECH</span>
+                      </span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setMobileOpen(false)}
+                      aria-label="Close Menu"
+                      className="h-9 w-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-2">
+                    <Link
+                      href={routeUrl('/')}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold',
+                        currentPath === '/' ? 'bg-blue-50 text-[#0B4FB8]' : 'text-slate-800 hover:bg-slate-100'
+                      )}
+                    >
+                      Home
+                    </Link>
+
+                    <MobileGroup
+                      title="Products"
+                      active={mobileAccordion === 'products'}
+                      onToggle={() => setMobileAccordion(mobileAccordion === 'products' ? null : 'products')}
+                      items={NAV_PRODUCTS}
+                      routeUrl={routeUrl}
+                      onNavigate={() => setMobileOpen(false)}
+                    />
+                    <MobileGroup
+                      title="Services"
+                      active={mobileAccordion === 'services'}
+                      onToggle={() => setMobileAccordion(mobileAccordion === 'services' ? null : 'services')}
+                      items={NAV_SERVICES}
+                      routeUrl={routeUrl}
+                      onNavigate={() => setMobileOpen(false)}
+                    />
+
+                    <Link
+                      href={routeUrl('/pricing')}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold',
+                        currentPath === '/pricing' ? 'bg-blue-50 text-[#0B4FB8]' : 'text-slate-800 hover:bg-slate-100'
+                      )}
+                    >
+                      Pricing
+                    </Link>
+
+                    <MobileGroup
+                      title="About"
+                      active={mobileAccordion === 'about'}
+                      onToggle={() => setMobileAccordion(mobileAccordion === 'about' ? null : 'about')}
+                      items={NAV_ABOUT}
+                      routeUrl={routeUrl}
+                      onNavigate={() => setMobileOpen(false)}
+                    />
+                    <MobileGroup
+                      title="Client Portals (Live Login)"
+                      active={mobileAccordion === 'portals'}
+                      onToggle={() => setMobileAccordion(mobileAccordion === 'portals' ? null : 'portals')}
+                      items={CLIENT_PORTALS}
+                      routeUrl={routeUrl}
+                      onNavigate={() => setMobileOpen(false)}
+                    />
+                  </div>
+
+                  <div className="shrink-0 border-t border-slate-200 p-4 space-y-2.5 bg-slate-50">
+                    <Link
+                      href={routeUrl('/contact')}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B4FB8] py-3 text-sm font-bold text-white shadow-md"
+                    >
+                      Get in Touch
+                    </Link>
+                    <div className="grid grid-cols-2 gap-2">
+                      <a
+                        href={SITE_INFO.primaryTel}
+                        className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-[#0B4FB8]" /> {SITE_INFO.primaryPhoneDisplay}
+                      </a>
+                      <a
+                        href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-xs font-bold text-emerald-700"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </motion.aside>
+              </>
+            )}
+          </AnimatePresence>,
+          portalTarget
+        )}
+    </>
   );
 }
 
