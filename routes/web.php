@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/systems', [SiteController::class, 'systems'])->name('systems');
 Route::get('/systems/smartschool', [SiteController::class, 'smartschool'])->name('smartschool');
-Route::get('/systems/campusdesk', [SiteController::class, 'campusdesk'])->name('campusdesk');
+Route::redirect('/systems/campusdesk', '/systems/smartschool', 301);
 Route::get('/services', [SiteController::class, 'services'])->name('services');
 Route::get('/pricing', [SiteController::class, 'pricing'])->name('pricing');
 Route::get('/about', [SiteController::class, 'about'])->name('about');
@@ -22,7 +22,7 @@ Route::get('/poster', [SiteController::class, 'poster'])->name('poster');
 // Backward-compatible 301 redirects for legacy .html URLs
 Route::redirect('/index.html', '/', 301);
 Route::redirect('/smartschool.html', '/systems/smartschool', 301);
-Route::redirect('/campusdesk.html', '/systems/campusdesk', 301);
+Route::redirect('/campusdesk.html', '/systems/smartschool', 301);
 foreach ([
     'systems',
     'services',

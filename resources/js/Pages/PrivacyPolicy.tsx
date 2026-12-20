@@ -50,7 +50,7 @@ export default function PrivacyPolicy() {
               </p>
 
               <p>
-                This Policy applies to all digital applications, portals, APIs, cloud services, and enterprise software suites engineered, operated, and maintained by AX Technologies Uganda, including but not limited to <strong>SmartSchool.ug</strong>, <strong>CampusDesk</strong>, and bespoke web platforms developed for our institutional clients.
+                This Policy applies to all digital applications, portals, APIs, cloud services, and enterprise software suites engineered, operated, and maintained by AX Technologies Uganda, including <strong>SmartSchool.ug</strong> and bespoke web platforms developed for our institutional clients.
               </p>
 
               <div className="rounded-2xl border-l-4 border-[#0B4FB8] bg-blue-50/80 p-5 text-slate-800">
@@ -81,14 +81,7 @@ export default function PrivacyPolicy() {
                 <li><strong>Teacher and Staff Portals:</strong> Staff identifiers, subject allocations, and encrypted administrative access credentials.</li>
               </ul>
 
-              <h3 className="text-base font-extrabold text-slate-900">B. CampusDesk (Multi-Campus Institution ERP &amp; Portal)</h3>
-              <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Student &amp; Faculty Profiles:</strong> Student registration numbers, campus enrollment branches, course selections, identity records, and faculty assignment profiles.</li>
-                <li><strong>Attendance &amp; Campus Telemetry:</strong> QR-code / biometric attendance verification timestamps, department activity logs, and campus security sign-ins.</li>
-                <li><strong>Institution Financial Ledgers:</strong> Tuition billing entries, department fee structures, clearance status, and student self-service portal activity.</li>
-              </ul>
-
-              <h3 className="text-base font-extrabold text-slate-900">C. Website Inquiries &amp; Technical Support</h3>
+              <h3 className="text-base font-extrabold text-slate-900">B. Website Inquiries &amp; Technical Support</h3>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Inbound Communications:</strong> Full name, organizational email address, telephone/WhatsApp contact, and specific project requirements submitted via our contact portal.</li>
               </ul>

@@ -1,6 +1,6 @@
 @php
     $metaTitle = $seo['title'] ?? 'AX Technologies Uganda | Web Application Development & Software Systems';
-    $metaDescription = $seo['description'] ?? 'AX Technologies Uganda is a full stack web application development firm in Bushenyi, Uganda. Developers of SmartSchool.ug and CampusDesk.';
+    $metaDescription = $seo['description'] ?? 'AX Technologies Uganda is a full stack web application development firm in Bushenyi, Uganda. Developers of SmartSchool.ug.';
     $metaCanonical = $seo['canonical'] ?? url()->current();
     $metaOgImage = $seo['ogImage'] ?? asset('ax-logo.png');
     $metaOgType = $seo['ogType'] ?? 'website';

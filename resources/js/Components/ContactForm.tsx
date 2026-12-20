@@ -125,7 +125,6 @@ export function ContactForm() {
             <option value="I Have An Idea - Put It Into Play">I Have An Idea &bull; Put It Into Play</option>
             <option value="Strategic Partnership Proposal">Strategic Partnership Proposal</option>
             <option value="SmartSchool.ug Onboarding">SmartSchool.ug (School ERP)</option>
-            <option value="CampusDesk Deployment">CampusDesk (Secondary &amp; Vocational ERP)</option>
             <option value="Custom Web App Development">Custom Web Application Development</option>
             <option value="General Inquiry">General Inquiry</option>
           </select>

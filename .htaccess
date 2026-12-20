@@ -40,15 +40,12 @@ DirectoryIndex index.php
   RewriteCond %{HTTP_HOST} ^(www\.)?axtechnologies\.net$ [NC]
   RewriteRule ^school(?:/(.*))?$ https://school.axtechnologies.net/$1 [R=301,L,NE]
 
-  RewriteCond %{HTTP_HOST} ^(www\.)?axtechnologies\.net$ [NC]
-  RewriteRule ^campusdesk(?:/(.*))?$ https://campusdesk.axtechnologies.net/$1 [R=301,L,NE]
-
   # ----------------------------------------------------------------------------
   # 2C. REDIRECT LEGACY .HTML URLs TO EXTENSIONLESS LARAVEL ROUTES
   # ----------------------------------------------------------------------------
   RewriteRule ^index\.html$ / [R=301,L,NC]
   RewriteRule ^smartschool\.html$ /systems/smartschool [R=301,L,NC]
-  RewriteRule ^campusdesk\.html$ /systems/campusdesk [R=301,L,NC]
+  RewriteRule ^campusdesk\.html$ /systems/smartschool [R=301,L,NC]
   RewriteRule ^(systems|services|pricing|about|portfolio|downloads|contact|privacy-policy|terms-of-service|poster)\.html$ /$1 [R=301,L,NC]
 
   # ----------------------------------------------------------------------------

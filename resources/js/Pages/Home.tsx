@@ -43,12 +43,12 @@ export default function Home() {
                 >
                   Explore SmartSchool.ug
                 </Link>
-                <Link
-                  href={routeUrl('/systems/campusdesk')}
+                <a
+                  href="https://school.axtechnologies.net/"
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition-all hover:bg-slate-50 hover:-translate-y-0.5"
                 >
-                  Explore CampusDesk
-                </Link>
+                  SmartSchool Portal
+                </a>
                 <Link
                   href={routeUrl('/contact')}
                   className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-slate-800 hover:-translate-y-0.5"
@@ -60,8 +60,8 @@ export default function Home() {
 
             <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-left">
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
-                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#F97316]">2 ERPs</div>
-                <div className="mt-0.5 text-xs font-semibold text-slate-500">SmartSchool &amp; CampusDesk</div>
+                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#F97316]">SmartSchool</div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-500">Flagship School ERP</div>
               </div>
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
                 <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B4FB8]">15+</div>
@@ -84,18 +84,18 @@ export default function Home() {
 
       <PartnerMarquee />
 
-      {/* FEATURED ENTERPRISE SYSTEMS */}
+      {/* FEATURED SCHOOL SYSTEM */}
       <section className="py-20 bg-slate-50">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center mb-14">
             <span className="inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-700">
-              Software Portfolio
+              Flagship Software System
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
-              Featured Enterprise Systems
+              SmartSchool.ug School ERP
             </h2>
             <p className="mt-2 text-slate-600">
-              Proven platforms running live in schools across Uganda.
+              Built for primary and secondary schools across Uganda.
             </p>
           </div>
 
@@ -165,72 +165,6 @@ export default function Home() {
                 </div>
               </article>
             </FadeInUp>
-
-            <FadeInUp delay={0.08}>
-              <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm hover:shadow-xl transition-shadow">
-                <div className="lg:col-span-5">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      Live in Production
-                    </span>
-                    <span className="text-xs font-semibold text-slate-400">Online &amp; Offline Ready</span>
-                  </div>
-                  <div className="relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                    <img
-                      src={assetUrl('campusdesk%20dashboard.png')}
-                      alt="CampusDesk Dashboard Preview"
-                      className="h-60 w-full object-cover object-top"
-                    />
-                    <span className="absolute bottom-3 left-3 rounded-lg bg-[#0f2043]/90 px-3 py-1 text-xs font-bold text-white backdrop-blur">
-                      Admin Command Center
-                    </span>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={assetUrl('CampusDesk%20Education%20Logo.png?v=6f482ecc')}
-                      alt="CampusDesk Logo"
-                      className="h-14 w-14 rounded-2xl border border-slate-200 bg-slate-50 p-1.5 object-contain shrink-0"
-                    />
-                    <div>
-                      <h3 className="text-2xl font-extrabold">
-                        <span className="text-[#0f2043]">Campus</span><span className="text-[#f59e0b]">Desk</span>
-                      </h3>
-                      <div className="text-sm font-semibold text-[#0B4FB8]">Secondary &amp; Vocational School ERP &amp; Portal</div>
-                    </div>
-                  </div>
-
-                  <p className="text-sm sm:text-base text-slate-600">
-                    All-in-one ERP for secondary schools and vocational institutes: SchoolPay sync, CBC &amp; A-Level grading, trades, sickbay, and parent portals.
-                  </p>
-
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
-                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> SchoolPay sync &amp; WhatsApp receipts</li>
-                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> CBC (AOI 20% + 80%), A-Level &amp; Trades</li>
-                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Digital schemes &amp; Headteacher approvals</li>
-                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Sickbay, Dean passouts &amp; Uniforms</li>
-                  </ul>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href="https://campusdesk.axtechnologies.net/"
-                      className="inline-flex flex-1 min-w-[210px] items-center justify-center gap-2 rounded-xl bg-[#0F2043] px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-slate-800 transition-colors"
-                    >
-                      Launch CampusDesk &rarr;
-                    </a>
-                    <Link
-                      href={routeUrl('/systems/campusdesk')}
-                      className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors"
-                    >
-                      Details &amp; Modules
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            </FadeInUp>
           </div>
         </div>
       </section>
@@ -260,11 +194,21 @@ export default function Home() {
                       {screen.badge}
                     </span>
                   </div>
-                  <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <div
+                    className={
+                      screen.contain
+                        ? 'overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-100 aspect-video flex items-center justify-center p-2'
+                        : 'overflow-hidden rounded-xl border border-slate-200 bg-white'
+                    }
+                  >
                     <img
                       src={assetUrl(screen.src)}
                       alt={screen.title}
-                      className="aspect-video w-full object-cover object-top"
+                      className={
+                        screen.contain
+                          ? 'h-full w-auto rounded-lg object-contain shadow-sm'
+                          : 'aspect-video w-full object-cover object-top'
+                      }
                       loading="lazy"
                     />
                   </div>
@@ -402,7 +346,7 @@ export default function Home() {
             Ready to Deploy Our Systems?
           </h2>
           <p className="mt-3 text-slate-200 text-base sm:text-lg">
-            Connect directly with AX Technologies Uganda in Bushenyi for custom web development, SmartSchool.ug onboarding, or CampusDesk deployment.
+            Connect with AX Technologies Uganda in Bushenyi for SmartSchool.ug onboarding or custom software development.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link href={routeUrl('/contact')} className="inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:bg-orange-600 transition-colors">

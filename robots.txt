@@ -17,7 +17,6 @@ Allow: /favicon*.png
 Allow: /apple-touch-icon.png
 Allow: /ax-logo.png
 Allow: /smartschool/register
-Allow: /campusdesk/
 
 # Protect sensitive backend code, configurations, inquiries and admin controls
 Disallow: /ax-systems/
@@ -41,7 +40,6 @@ Disallow: /contact.php
 Disallow: /smartschool/master-admin/
 Disallow: /smartschool/verify-2fa
 Disallow: /smartschool/api/
-Disallow: /campusdesk/api/
 
 # Sitemap declaration
 Sitemap: https://axtechnologies.net/sitemap.xml

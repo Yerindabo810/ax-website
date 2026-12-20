@@ -42,19 +42,12 @@ export const NAV_PRODUCTS: NavSubItem[] = [
     label: 'SmartSchool.ug',
     description: 'Primary & Secondary ERP, UNEB CBC grading & report cards',
     href: '/systems/smartschool',
-    badge: 'Live',
+    badge: 'Flagship',
     iconName: 'graduation',
   },
   {
-    label: 'CampusDesk',
-    description: 'Secondary & Vocational ERP, SchoolPay & parent/student portals',
-    href: '/systems/campusdesk',
-    badge: 'Live',
-    iconName: 'school',
-  },
-  {
-    label: 'All Systems Directory',
-    description: 'Compare capabilities across all AX enterprise platforms',
+    label: 'All Systems & Solutions',
+    description: 'SmartSchool.ug platform and custom software engineering',
     href: '/systems',
     iconName: 'layers',
   },
@@ -115,13 +108,6 @@ export const CLIENT_PORTALS: NavSubItem[] = [
     href: 'https://school.axtechnologies.net/',
     external: true,
     iconName: 'graduation',
-  },
-  {
-    label: 'CampusDesk Portal',
-    description: 'campusdesk.axtechnologies.net',
-    href: 'https://campusdesk.axtechnologies.net/',
-    external: true,
-    iconName: 'school',
   },
 ];
 
@@ -283,28 +269,13 @@ export const SMARTSCHOOL_TIERS: SmartSchoolTier[] = [
   },
 ];
 
-export const CAMPUSDESK_PLANS = {
-  offline: [
-    { name: 'Basic', capacity: 'Up to 500 students', initial: 'UGX 500,000', renewal: 'UGX 300,000 annual renewal', featured: false },
-    { name: 'Pro', capacity: 'Up to 1,000 students', initial: 'UGX 750,000', renewal: 'UGX 500,000 annual renewal', featured: true },
-    { name: 'Enterprise', capacity: '1,500+ students', initial: 'UGX 1,200,000', renewal: 'UGX 1,000,000 annual renewal', featured: false },
-  ],
-  online: [
-    { name: 'Basic', capacity: 'Up to 500 students', initial: 'UGX 750,000', renewal: 'UGX 750,000 annual renewal', featured: false },
-    { name: 'Pro', capacity: 'Up to 1,000 students', initial: 'UGX 900,000', renewal: 'UGX 900,000 annual renewal', featured: true },
-    { name: 'Enterprise', capacity: 'More than 1,000 students', initial: 'UGX 1,500,000', renewal: 'UGX 1,500,000 annual renewal', featured: false },
-  ],
-  includedFeatures: [
-    'WhatsApp parent bot for results, fees, and attendance',
-    'Fee arrears rollover and WhatsApp payment and receipt alerts',
-    'NCDC report cards, UNEB marksheets, and automatic comments',
-    'Bursar reconciliation, staff payroll, and expense requisitions',
-    'Barcode exam permits and meal cards, uniforms, and termly requirements',
-    'Automated cloud backups and 24/7 technical support',
-  ],
-};
-
-export const GALLERY_SCREENS = [
+export const GALLERY_SCREENS: Array<{
+  src: string;
+  title: string;
+  label: string;
+  badge: string;
+  contain?: boolean;
+}> = [
   {
     src: 'images/smartschool-executive-dashboard.png',
     title: 'SmartSchool.ug — Academic & Fees Dashboard',
@@ -312,16 +283,17 @@ export const GALLERY_SCREENS = [
     badge: 'Live in Schools',
   },
   {
-    src: 'smartschoool.ug%20reports.png',
-    title: 'SmartSchool.ug — CBC Report Card Engine',
+    src: 'images/smartschool-report-card-student.jpg',
+    title: 'SmartSchool.ug — Student Holding Official CBC Report Card',
     label: 'CBC Report Cards',
     badge: 'UNEB Ready',
+    contain: true,
   },
   {
-    src: 'campusdesk%20dashboard.png',
-    title: 'CampusDesk — School Command Center',
-    label: 'CampusDesk Admin',
-    badge: 'Secondary & Vocational',
+    src: 'images/smartschool-fees-finance.png',
+    title: 'SmartSchool.ug — Fees Recording & Billing Ledger',
+    label: 'Fees & Billing Screen',
+    badge: 'Bursar Ledger',
   },
   {
     src: 'images/android-mobile-apps.jpg',

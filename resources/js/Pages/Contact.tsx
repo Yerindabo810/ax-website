@@ -26,7 +26,7 @@ export default function Contact() {
               <div>
                 <h2 className="text-2xl font-extrabold text-[#0F172A]">Reach Us Directly</h2>
                 <p className="mt-1.5 text-sm text-slate-600">
-                  We are based in Bushenyi, Western Uganda. Reach out regarding SmartSchool.ug, CampusDesk, new software ideas, or partnerships:
+                  We are based in Bushenyi, Western Uganda. Reach out regarding SmartSchool.ug, new software ideas, or partnerships:
                 </p>
               </div>
 

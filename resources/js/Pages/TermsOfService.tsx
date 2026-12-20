@@ -61,7 +61,7 @@ export default function TermsOfService() {
               </p>
 
               <div className="rounded-2xl border-l-4 border-[#F97316] bg-orange-50/80 p-5 text-slate-800">
-                <strong>Institutional Scope:</strong> These terms govern all proprietary software suites developed by AX Technologies Uganda, including <strong>SmartSchool.ug</strong>, <strong>CampusDesk</strong>, as well as bespoke contract web, mobile, and desktop engineering projects.
+                <strong>Institutional Scope:</strong> These terms govern proprietary software developed by AX Technologies Uganda, including <strong>SmartSchool.ug</strong>, as well as bespoke web, mobile, and desktop engineering projects.
               </div>
 
               <h2 id="t-1" className="pt-4 text-xl font-extrabold text-[#0F172A] scroll-mt-24">1. Institutional Account Registration &amp; Security</h2>

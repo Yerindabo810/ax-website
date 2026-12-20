@@ -19,7 +19,7 @@ class SiteController extends Controller
     {
         return $this->renderPage('Home', [
             'title' => 'AX Technologies Uganda | Web Application Development & Software Systems',
-            'description' => 'AX Technologies Uganda is a full stack web application development firm in Bushenyi, Uganda. Developers of SmartSchool.ug and CampusDesk.',
+            'description' => 'AX Technologies Uganda is a full stack web application development firm in Bushenyi, Uganda. Creators of SmartSchool.ug.',
             'canonical' => 'https://axtechnologies.net/',
             'ogImage' => 'https://axtechnologies.net/ax-logo.png',
         ]);
@@ -28,8 +28,8 @@ class SiteController extends Controller
     public function systems(): Response
     {
         return $this->renderPage('Systems', [
-            'title' => 'Enterprise Systems & Software Products | AX Technologies Uganda',
-            'description' => 'Explore enterprise systems engineered by AX Technologies Uganda: SmartSchool.ug and CampusDesk.',
+            'title' => 'SmartSchool.ug & Software Systems | AX Technologies Uganda',
+            'description' => 'Explore SmartSchool.ug and custom software systems engineered by AX Technologies Uganda.',
             'canonical' => 'https://axtechnologies.net/systems',
             'ogImage' => 'https://axtechnologies.net/ax-logo.png',
         ]);
@@ -42,16 +42,6 @@ class SiteController extends Controller
             'description' => 'SmartSchool.ug is an all-in-one school ERP for primary and secondary schools in Uganda. CBC Lower Secondary Curriculum grading, automated instant report cards, and parent SMS.',
             'canonical' => 'https://axtechnologies.net/systems/smartschool',
             'ogImage' => 'https://axtechnologies.net/images/smartschool-executive-dashboard.png',
-        ]);
-    }
-
-    public function campusdesk(): Response
-    {
-        return $this->renderPage('CampusDesk', [
-            'title' => 'CampusDesk | Secondary & Vocational School Management ERP Uganda',
-            'description' => 'CampusDesk is an all-in-one School Management ERP engineered specifically for Ugandan Secondary Schools and Vocational Training Institutes.',
-            'canonical' => 'https://axtechnologies.net/systems/campusdesk',
-            'ogImage' => 'https://axtechnologies.net/campusdesk%20dashboard.png',
         ]);
     }
 
@@ -68,8 +58,8 @@ class SiteController extends Controller
     public function pricing(): Response
     {
         return $this->renderPage('Pricing', [
-            'title' => 'SmartSchool.ug & CampusDesk Pricing | AX Technologies Uganda',
-            'description' => 'Compare SmartSchool.ug annual plans and CampusDesk school management packages from AX Technologies Uganda.',
+            'title' => 'SmartSchool.ug Pricing | AX Technologies Uganda',
+            'description' => 'Compare SmartSchool.ug annual school management plans from AX Technologies Uganda.',
             'canonical' => 'https://axtechnologies.net/pricing',
             'ogImage' => 'https://axtechnologies.net/ax-logo.png',
         ]);
@@ -121,7 +111,7 @@ class SiteController extends Controller
     {
         return $this->renderPage('PrivacyPolicy', [
             'title' => 'Privacy Policy | AX Technologies Uganda',
-            'description' => 'Official Privacy Policy of AX Technologies Uganda. Learn how we collect, protect, and process data across SmartSchool.ug and CampusDesk under Uganda DPPA 2019.',
+            'description' => 'Official Privacy Policy of AX Technologies Uganda. Learn how we collect, protect, and process data across SmartSchool.ug under Uganda DPPA 2019.',
             'canonical' => 'https://axtechnologies.net/privacy-policy',
             'ogImage' => 'https://axtechnologies.net/ax-logo.png',
             'includeAdsense' => false,
@@ -132,7 +122,7 @@ class SiteController extends Controller
     {
         return $this->renderPage('TermsOfService', [
             'title' => 'Terms of Service | AX Technologies Uganda',
-            'description' => 'Official Terms of Service of AX Technologies Uganda. Review institutional licensing, subscriptions, SLA, and acceptable use terms for SmartSchool.ug, CampusDesk, and our systems.',
+            'description' => 'Official Terms of Service of AX Technologies Uganda. Review institutional licensing, subscriptions, SLA, and acceptable use terms for SmartSchool.ug and our systems.',
             'canonical' => 'https://axtechnologies.net/terms-of-service',
             'ogImage' => 'https://axtechnologies.net/ax-logo.png',
             'includeAdsense' => false,

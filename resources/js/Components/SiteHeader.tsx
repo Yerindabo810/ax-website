@@ -96,7 +96,7 @@ export function SiteHeader() {
     };
   }, [mobileOpen]);
 
-  const isProductsActive = ['/systems/smartschool', '/systems/campusdesk', '/systems'].includes(currentPath);
+  const isProductsActive = ['/systems/smartschool', '/systems'].includes(currentPath);
   const isServicesActive = currentPath === '/services';
   const isAboutActive = ['/about', '/portfolio', '/downloads'].includes(currentPath);
 
@@ -114,9 +114,9 @@ export function SiteHeader() {
         {/* Brand */}
         <Link href={routeUrl('/')} className="flex items-center gap-3 shrink-0 group">
           <img
-            src={assetUrl('ax-logo.png')}
-            alt="AX Technologies Uganda Logo"
-            className="h-10 w-10 rounded-xl object-contain transition-transform duration-200 group-hover:scale-105"
+            src={assetUrl('images/ax-logo-christmas.jpg')}
+            alt="AX Technologies Uganda Christmas Logo"
+            className="h-11 w-11 rounded-xl object-contain transition-transform duration-200 group-hover:scale-105"
           />
           <div className="leading-none">
             <div className="font-display text-base font-extrabold tracking-tight text-[#0F172A]">
@@ -316,7 +316,7 @@ export function SiteHeader() {
                 >
                   <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
                     <Link href={routeUrl('/')} className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-                      <img src={assetUrl('ax-logo.png')} alt="AX Technologies Logo" className="h-9 w-9 object-contain" />
+                      <img src={assetUrl('images/ax-logo-christmas.jpg')} alt="AX Technologies Christmas Logo" className="h-10 w-10 rounded-xl object-contain" />
                       <span className="font-display font-extrabold text-slate-900">
                         AX <span className="text-[#F97316]">TECH</span>
                       </span>

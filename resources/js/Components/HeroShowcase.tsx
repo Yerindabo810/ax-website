@@ -11,22 +11,25 @@ const HERO_TABS = [
     badge: 'Production Live',
     image: 'images/smartschool-executive-dashboard.png',
     title: 'SmartSchool.ug — Academic & Fees Dashboard (Live Interface)',
+    contain: false,
   },
   {
     id: 'reports',
-    label: 'CBC Report Engine',
+    label: 'CBC Report Cards',
     url: 'https://school.axtechnologies.net/',
     badge: 'UNEB Compliant',
-    image: 'smartschoool.ug%20reports.png',
-    title: 'SmartSchool.ug — New Lower Secondary CBC Report Card Engine',
+    image: 'images/smartschool-report-card-student.jpg',
+    title: 'SmartSchool.ug — Student Holding Official CBC Report Card',
+    contain: true,
   },
   {
-    id: 'campusdesk',
-    label: 'CampusDesk ERP',
-    url: 'https://campusdesk.axtechnologies.net/',
-    badge: 'Secondary & Vocational',
-    image: 'campusdesk%20dashboard.png',
-    title: 'CampusDesk — Secondary & Vocational School Command Center',
+    id: 'fees',
+    label: 'Fees & Billing',
+    url: 'https://school.axtechnologies.net/',
+    badge: 'Bursar Ledger',
+    image: 'images/smartschool-fees-finance.png',
+    title: 'SmartSchool.ug — Student Fees Recording & Billing',
+    contain: false,
   },
 ];
 
@@ -91,7 +94,12 @@ export function HeroShowcase() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0.4 }}
               transition={{ duration: 0.28 }}
-              className="w-full h-auto max-h-[520px] object-cover object-top"
+              className={cn(
+                'w-full',
+                current.contain
+                  ? 'h-[400px] sm:h-[480px] object-contain bg-gradient-to-br from-blue-50/70 via-white to-slate-50 p-2'
+                  : 'h-auto max-h-[520px] object-cover object-top'
+              )}
             />
           </AnimatePresence>
         </div>

@@ -87,13 +87,13 @@ export default function SmartSchool() {
             <FadeInUp delay={0.08}>
               <div className="w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
                 <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">CBC Report Card Engine</span>
+                  <span className="font-display text-sm font-bold text-slate-900">CBC Report Cards</span>
                 </div>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-100 aspect-video flex items-center justify-center p-2">
                   <img
-                    src={assetUrl('smartschoool.ug%20reports.png')}
-                    alt="SmartSchool.ug CBC Report Card Engine"
-                    className="aspect-video w-full object-cover object-top"
+                    src={assetUrl('images/smartschool-report-card-student.jpg')}
+                    alt="Student holding SmartSchool.ug official CBC report card"
+                    className="h-full w-auto rounded-xl object-contain shadow-sm"
                   />
                 </div>
               </div>

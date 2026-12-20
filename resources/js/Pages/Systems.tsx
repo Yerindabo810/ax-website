@@ -17,7 +17,7 @@ export default function Systems() {
             Our Software <span className="text-[#F97316]">Systems</span>
           </h1>
           <p className="mt-3 text-slate-200 text-base sm:text-lg">
-            School management platforms built in Bushenyi, Uganda.
+            SmartSchool.ug and custom software systems built in Bushenyi, Uganda.
           </p>
         </div>
       </section>
@@ -69,58 +69,6 @@ export default function Systems() {
                     Details
                   </Link>
                   <Link href={routeUrl('/pricing')} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100">
-                    Pricing
-                  </Link>
-                </div>
-              </div>
-            </article>
-          </FadeInUp>
-
-          <FadeInUp delay={0.08}>
-            <article id="campusdesk" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm scroll-mt-24">
-              <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700 mb-3">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live in Production
-                </span>
-                <div className="relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                  <img
-                    src={assetUrl('campusdesk%20dashboard.png')}
-                    alt="CampusDesk Admin Dashboard Preview"
-                    className="aspect-video w-full object-cover object-top"
-                  />
-                  <span className="absolute bottom-3 left-3 rounded-lg bg-[#0f2043]/90 px-3 py-1 text-xs font-bold text-white">
-                    Admin Desk
-                  </span>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 space-y-5">
-                <div className="flex items-center gap-4">
-                  <img src={assetUrl('CampusDesk%20Education%20Logo.png?v=6f482ecc')} alt="CampusDesk Logo" className="h-14 w-14 rounded-2xl border border-slate-200 bg-slate-50 p-1.5 object-contain" />
-                  <div>
-                    <h2 className="text-2xl font-extrabold">
-                      <span className="text-[#0f2043]">Campus</span><span className="text-[#f59e0b]">Desk</span>
-                    </h2>
-                    <div className="text-sm font-semibold text-[#0B4FB8]">Secondary &amp; Vocational School ERP &amp; Portal</div>
-                  </div>
-                </div>
-                <p className="text-slate-600">
-                  Secondary &amp; vocational school ERP featuring SchoolPay sync, CBC &amp; A-Level grading, trades, sickbay, and parent portals.
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
-                  <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> SchoolPay fees sync &amp; WhatsApp receipts</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Lower Secondary CBC, A-Level &amp; Vocational trades</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Digital schemes of work &amp; exam permits</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Sickbay clinic, Dean passouts &amp; Uniforms</li>
-                </ul>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a href="https://campusdesk.axtechnologies.net/" className="inline-flex flex-1 min-w-[200px] items-center justify-center rounded-xl bg-[#0F2043] px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-slate-800 transition-colors">
-                    Open CampusDesk Portal &rarr;
-                  </a>
-                  <Link href={routeUrl('/systems/campusdesk')} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100">
-                    Details
-                  </Link>
-                  <Link href={routeUrl('/pricing#campusdesk-pricing')} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100">
                     Pricing
                   </Link>
                 </div>

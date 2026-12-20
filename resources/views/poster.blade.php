@@ -142,19 +142,19 @@
       <div class="system-card">
         <div>
           <div class="card-top">
-            <div class="card-icon icon-school"><i class="fa-solid fa-building-columns"></i></div>
+            <div class="card-icon icon-school"><i class="fa-solid fa-code"></i></div>
             <div>
-              <div class="card-title">CampusDesk</div>
-              <div class="card-subtitle">Multi-Campus &amp; Vocational School ERP</div>
+              <div class="card-title">Custom Software &amp; Websites</div>
+              <div class="card-subtitle">Web Portals &amp; Android Mobile Apps</div>
             </div>
           </div>
           <ul class="card-points">
-            <li><i class="fa-solid fa-circle-check"></i> SchoolPay sync, WhatsApp receipts &amp; vocational trades</li>
-            <li><i class="fa-solid fa-circle-check"></i> Student &amp; parent self-service web portals</li>
-            <li><i class="fa-solid fa-circle-check"></i> Schemes of work, sickbay clinic &amp; Dean passouts</li>
+            <li><i class="fa-solid fa-circle-check"></i> Custom institutional websites &amp; online portals</li>
+            <li><i class="fa-solid fa-circle-check"></i> Signed Android companion mobile applications</li>
+            <li><i class="fa-solid fa-circle-check"></i> Dedicated local onboarding &amp; support in Uganda</li>
           </ul>
         </div>
-        <div class="card-link"><span>campusdesk.axtechnologies.net</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        <div class="card-link"><span>axtechnologies.net/services</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
       </div>
     </div>
 

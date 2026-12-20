@@ -114,8 +114,8 @@ export default function Downloads() {
                     <a href="https://school.axtechnologies.net/" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100">
                       school.axtechnologies.net (SmartSchool.ug) &rarr;
                     </a>
-                    <a href="https://campusdesk.axtechnologies.net/" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100">
-                      campusdesk.axtechnologies.net (CampusDesk) &rarr;
+                    <a href="https://school.axtechnologies.net/register-school" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100">
+                      Register Your School on SmartSchool.ug &rarr;
                     </a>
                   </div>
                 </div>
