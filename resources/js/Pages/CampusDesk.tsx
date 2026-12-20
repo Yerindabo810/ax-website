@@ -90,7 +90,7 @@ export default function CampusDesk() {
       title="CampusDesk | Secondary & Vocational School Management ERP Uganda"
       whatsappMessage="Hello AX Technologies, we want to inquire about CampusDesk for our secondary or vocational school."
     >
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#1E3A8A] py-16 sm:py-24 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-24">
         <div className="container text-center max-w-4xl mx-auto">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
             Secondary &amp; Vocational School ERP Suite

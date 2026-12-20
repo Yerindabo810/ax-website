@@ -35,12 +35,6 @@ DirectoryIndex index.php
   # 2B. REDIRECT MAIN DOMAIN SYSTEM PATHS TO DEDICATED SUBDOMAINS
   # ----------------------------------------------------------------------------
   RewriteCond %{HTTP_HOST} ^(www\.)?axtechnologies\.net$ [NC]
-  RewriteRule ^bizbooks(?:/(.*))?$ https://books.axtechnologies.net/$1 [R=301,L,NE]
-
-  RewriteCond %{HTTP_HOST} ^(www\.)?axtechnologies\.net$ [NC]
-  RewriteRule ^books(?:/(.*))?$ https://books.axtechnologies.net/$1 [R=301,L,NE]
-
-  RewriteCond %{HTTP_HOST} ^(www\.)?axtechnologies\.net$ [NC]
   RewriteRule ^smartschool(?:/(.*))?$ https://school.axtechnologies.net/$1 [R=301,L,NE]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?axtechnologies\.net$ [NC]

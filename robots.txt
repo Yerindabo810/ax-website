@@ -17,7 +17,6 @@ Allow: /favicon*.png
 Allow: /apple-touch-icon.png
 Allow: /ax-logo.png
 Allow: /smartschool/register
-Allow: /bizbooks/
 Allow: /campusdesk/
 
 # Protect sensitive backend code, configurations, inquiries and admin controls
@@ -42,7 +41,6 @@ Disallow: /contact.php
 Disallow: /smartschool/master-admin/
 Disallow: /smartschool/verify-2fa
 Disallow: /smartschool/api/
-Disallow: /bizbooks/api/
 Disallow: /campusdesk/api/
 
 # Sitemap declaration

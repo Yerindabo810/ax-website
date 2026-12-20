@@ -4,7 +4,7 @@ import { PricingInteractive } from '@/Components/PricingInteractive';
 export default function Pricing() {
   return (
     <MainLayout title="SmartSchool.ug & CampusDesk Pricing | AX Technologies Uganda">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-16 sm:py-20 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-20">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
             Transparent Institutional Subscriptions

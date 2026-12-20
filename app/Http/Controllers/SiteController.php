@@ -121,7 +121,7 @@ class SiteController extends Controller
     {
         return $this->renderPage('PrivacyPolicy', [
             'title' => 'Privacy Policy | AX Technologies Uganda',
-            'description' => 'Official Privacy Policy of AX Technologies Uganda. Learn how we collect, protect, and process data across SmartSchool.ug, CampusDesk, and BizBooks.ug under Uganda DPPA 2019.',
+            'description' => 'Official Privacy Policy of AX Technologies Uganda. Learn how we collect, protect, and process data across SmartSchool.ug and CampusDesk under Uganda DPPA 2019.',
             'canonical' => 'https://axtechnologies.net/privacy-policy',
             'ogImage' => 'https://axtechnologies.net/ax-logo.png',
             'includeAdsense' => false,

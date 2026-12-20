@@ -13,7 +13,8 @@ export default function Home() {
   return (
     <MainLayout title="AX Technologies Uganda | Web Application Development & Software Systems">
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 pt-14 pb-20 sm:pt-20 sm:pb-24 bg-grid-slate">
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 pt-14 pb-20 sm:pt-20 sm:pb-24">
+        <div className="pointer-events-none absolute inset-0 bg-grid-slate" />
         <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
         <div className="pointer-events-none absolute top-40 -left-20 h-80 w-80 rounded-full bg-orange-500/10 blur-3xl" />
 
@@ -60,20 +61,20 @@ export default function Home() {
 
             <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-left">
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
-                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#F97316]">5+</div>
-                <div className="mt-0.5 text-xs font-semibold text-slate-500">Enterprise Platforms</div>
+                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#F97316]">2 ERPs</div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-500">SmartSchool &amp; CampusDesk</div>
               </div>
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
                 <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B4FB8]">15+</div>
-                <div className="mt-0.5 text-xs font-semibold text-slate-500">Partner Schools</div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-500">Partner Schools in Uganda</div>
               </div>
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
-                <div className="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600">MoMo</div>
-                <div className="mt-0.5 text-xs font-semibold text-slate-500">SchoolPay &amp; Telecom Sync</div>
+                <div className="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600">CBC</div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-500">UNEB &amp; A-Level Grading</div>
               </div>
               <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
-                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">99.5%</div>
-                <div className="mt-0.5 text-xs font-semibold text-slate-500">Cloud SLA Uptime</div>
+                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Bushenyi</div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-500">Uganda HQ &amp; Support</div>
               </div>
             </div>
           </div>
@@ -337,7 +338,7 @@ export default function Home() {
                     We Welcome Strategic Partnerships
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                    We strongly believe in collaboration to expand digital impact across East Africa. We partner with schools, vocational colleges, distributors, healthcare networks, and innovators to co-develop and scale software.
+                    We strongly believe in collaboration to expand digital impact across East Africa. We partner with schools, vocational colleges, and organizations to co-develop and scale reliable software.
                   </p>
                 </div>
                 <div className="mt-6">
@@ -393,7 +394,7 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-20 bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] text-white">
+      <section className="py-20 ax-dark-banner text-white">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
             Direct Developer Support

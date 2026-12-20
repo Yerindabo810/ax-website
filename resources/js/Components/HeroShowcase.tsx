@@ -16,7 +16,7 @@ const HERO_TABS = [
   {
     id: 'reports',
     label: 'CBC Report Engine',
-    url: 'https://school.axtechnologies.net/reports/cbc-termly',
+    url: 'https://school.axtechnologies.net/',
     badge: 'UNEB Compliant',
     image: 'smartschoool.ug%20reports.png',
     title: 'SmartSchool.ug — New Lower Secondary CBC Report Card Engine',

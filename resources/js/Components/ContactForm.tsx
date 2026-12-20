@@ -126,7 +126,6 @@ export function ContactForm() {
             <option value="Strategic Partnership Proposal">Strategic Partnership Proposal</option>
             <option value="SmartSchool.ug Onboarding">SmartSchool.ug (School ERP)</option>
             <option value="CampusDesk Deployment">CampusDesk (Secondary &amp; Vocational ERP)</option>
-            <option value="BizBooks.ug Accounting Consultation">BizBooks.ug (Cloud Bookkeeping &amp; Accounting)</option>
             <option value="Custom Web App Development">Custom Web Application Development</option>
             <option value="General Inquiry">General Inquiry</option>
           </select>

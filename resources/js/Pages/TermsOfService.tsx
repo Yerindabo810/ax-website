@@ -25,7 +25,7 @@ export default function TermsOfService() {
       title="Terms of Service | AX Technologies Uganda"
       whatsappMessage="Hello AX Technologies Uganda, I have an inquiry regarding your Terms of Service."
     >
-      <section className="bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-14 sm:py-18 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-14 sm:py-18">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
             Institutional Master Service Agreement
@@ -61,7 +61,7 @@ export default function TermsOfService() {
               </p>
 
               <div className="rounded-2xl border-l-4 border-[#F97316] bg-orange-50/80 p-5 text-slate-800">
-                <strong>Institutional Scope:</strong> These terms govern all proprietary software suites developed by AX Technologies Uganda, including <strong>SmartSchool.ug</strong>, <strong>CampusDesk</strong>, <strong>BizBooks.ug</strong>, as well as bespoke contract web engineering projects.
+                <strong>Institutional Scope:</strong> These terms govern all proprietary software suites developed by AX Technologies Uganda, including <strong>SmartSchool.ug</strong>, <strong>CampusDesk</strong>, as well as bespoke contract web, mobile, and desktop engineering projects.
               </div>
 
               <h2 id="t-1" className="pt-4 text-xl font-extrabold text-[#0F172A] scroll-mt-24">1. Institutional Account Registration &amp; Security</h2>
@@ -76,7 +76,7 @@ export default function TermsOfService() {
               <p>Our software suites operate on transparent subscription models:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Institutional Capacity Tiers (SmartSchool.ug):</strong> Software subscriptions are billed annually or termly based on verified student enrollment capacity (from Free Starter up to Enterprise Tier). If student enrollment expands beyond the contracted threshold, the institution agrees to upgrade to the appropriate tier.</li>
-                <li><strong>Currency &amp; Invoicing:</strong> All subscription charges are invoiced in <strong>Uganda Shillings (UGX)</strong> unless otherwise agreed in writing. Invoices are payable via bank transfer, school fees collection accounts, or verified Telecom Mobile Money merchant lines.</li>
+                <li><strong>Currency &amp; Invoicing:</strong> All subscription charges are invoiced in <strong>Uganda Shillings (UGX)</strong> unless otherwise agreed in writing. Invoices are payable via bank transfer or authorized official settlement channels.</li>
                 <li><strong>Grace Window:</strong> As a commitment to our partners, SmartSchool.ug grants a <strong>90-day post-activation grace window</strong> to enable schools to collect termly fees before final settlement deadlines.</li>
                 <li><strong>Taxes:</strong> Unless explicitly stated, pricing excludes statutory value-added tax or electronic payment transaction levies required by the Uganda Revenue Authority (URA).</li>
               </ul>
@@ -94,7 +94,7 @@ export default function TermsOfService() {
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Company Intellectual Property:</strong> AX Technologies Uganda retains exclusive, absolute ownership of all software source code, database architectures, user interface designs, algorithmic CBC grading calculators, report card generation engines, brand emblems, and documentation. Nothing in this Agreement transfers copyright or source code ownership to the Subscriber.</li>
                 <li><strong>Limited License:</strong> Subject to timely subscription payment, AX Technologies Uganda grants the Subscriber a non-exclusive, non-transferable, revocable license to utilize the software for legitimate institutional operations during the active subscription period.</li>
-                <li><strong>Client Data Ownership:</strong> The Subscriber exclusively owns all data, records, student marks, transactions, accounting journals, and patient health information uploaded into their instance. AX Technologies Uganda asserts no ownership rights over your institutional data.</li>
+                <li><strong>Client Data Ownership:</strong> The Subscriber exclusively owns all data, records, student marks, fee records, and institutional data uploaded into their instance. AX Technologies Uganda asserts no ownership rights over your institutional data.</li>
               </ul>
 
               <h2 id="t-5" className="pt-4 text-xl font-extrabold text-[#0F172A] scroll-mt-24">5. Acceptable Use &amp; Prohibited Conduct</h2>
@@ -110,10 +110,10 @@ export default function TermsOfService() {
               <p>Any verified breach of acceptable use authorizes AX Technologies Uganda to suspend the offending account immediately without refund.</p>
 
               <h2 id="t-6" className="pt-4 text-xl font-extrabold text-[#0F172A] scroll-mt-24">6. Third-Party Integrations &amp; Telecommunication Disclaimer</h2>
-              <p>Our platforms integrate with third-party telecommunication networks to provide automated SMS alerts and Mobile Money payments (MTN MoMo and Airtel Money):</p>
+              <p>Our platforms integrate with licensed telecommunication networks to provide automated SMS alerts:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>AX Technologies Uganda ensures robust API connectivity from our systems to telecom carrier gateways.</li>
-                <li>However, we cannot be held liable for delayed SMS deliveries or payment timeouts resulting from telecom network outages, USSD congestion, carrier maintenance, or local power grid interruptions outside our reasonable control.</li>
+                <li>However, we cannot be held liable for delayed SMS deliveries resulting from telecom network outages, carrier maintenance, or local power grid interruptions outside our reasonable control.</li>
               </ul>
 
               <h2 id="t-7" className="pt-4 text-xl font-extrabold text-[#0F172A] scroll-mt-24">7. Limitation of Liability</h2>
@@ -128,7 +128,7 @@ export default function TermsOfService() {
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Termination for Convenience:</strong> An institution may conclude their subscription at the end of their current billing term by giving thirty (30) days written notice.</li>
                 <li><strong>Termination for Cause:</strong> Either party may terminate immediately if the other commits a material breach and fails to cure such breach within fourteen (14) days of written notice.</li>
-                <li><strong>Guaranteed Data Offboarding:</strong> Upon termination, the institution is entitled to request a complete export of their institutional data (student grades, bursar ledgers, sales records) in industry-standard formats (Excel / CSV / SQL dump) within thirty (30) days, after which inactive tenant data is securely purged in accordance with our data disposal protocol.</li>
+                <li><strong>Guaranteed Data Offboarding:</strong> Upon termination, the institution is entitled to request a complete export of their institutional data (student grades, bursar ledgers, and academic records) in industry-standard formats (Excel / CSV / SQL dump) within thirty (30) days, after which inactive tenant data is securely purged in accordance with our data disposal protocol.</li>
               </ul>
 
               <h2 id="t-9" className="pt-4 text-xl font-extrabold text-[#0F172A] scroll-mt-24">9. Strategic Partnerships &amp; Custom Software Engineering</h2>

@@ -57,7 +57,6 @@
     .main-heading span { background: linear-gradient(135deg, #60a5fa 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .sub-heading { color: #cbd5e1; font-size: 1rem; max-width: 600px; margin: 0 auto; line-height: 1.5; }
     .systems-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2rem; }
-    @media (min-width: 769px) { .systems-grid .system-card:last-child { grid-column: 1 / -1; } }
     .system-card {
       background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px;
       padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;
@@ -65,7 +64,6 @@
     .card-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem; }
     .card-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; color: #fff; }
     .icon-school { background: linear-gradient(135deg, #1e40af, #3b82f6); }
-    .icon-books { background: linear-gradient(135deg, #4338ca, #6366f1); }
     .card-title { font-size: 1.15rem; font-weight: 800; color: #fff; }
     .card-subtitle { font-size: 0.8rem; font-weight: 600; color: #94a3b8; }
     .card-points { list-style: none; margin-bottom: 1rem; }
@@ -117,9 +115,9 @@
     </header>
 
     <div class="headline-wrap">
-      <span class="top-eyebrow">Enterprise Cloud &amp; Educational Software</span>
-      <h1 class="main-heading">Automate Your Operations.<br><span>Eliminate Revenue Losses.</span></h1>
-      <p class="sub-heading">Tailored software built for Ugandan schools, colleges &amp; campuses, and growing enterprises.</p>
+      <span class="top-eyebrow">Enterprise School &amp; Institutional Software</span>
+      <h1 class="main-heading">Automate Your School.<br><span>Simplify Academic Operations.</span></h1>
+      <p class="sub-heading">Tailored software built for Ugandan primary &amp; secondary schools, vocational colleges, and educational institutions.</p>
     </div>
 
     <div class="systems-grid">
@@ -157,24 +155,6 @@
           </ul>
         </div>
         <div class="card-link"><span>campusdesk.axtechnologies.net</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-      </div>
-
-      <div class="system-card">
-        <div>
-          <div class="card-top">
-            <div class="card-icon icon-books"><i class="fa-solid fa-chart-line"></i></div>
-            <div>
-              <div class="card-title">BizBooks.ug</div>
-              <div class="card-subtitle">Cloud Accounting &amp; Invoicing ERP</div>
-            </div>
-          </div>
-          <ul class="card-points">
-            <li><i class="fa-solid fa-circle-check"></i> Professional invoices, quotations &amp; billing receipts</li>
-            <li><i class="fa-solid fa-circle-check"></i> Real-time profit/loss audits &amp; expense ledgers</li>
-            <li><i class="fa-solid fa-circle-check"></i> Bank reconciliation &amp; tax compliance records</li>
-          </ul>
-        </div>
-        <div class="card-link"><span>books.axtechnologies.net</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
       </div>
     </div>
 

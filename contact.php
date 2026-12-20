@@ -225,7 +225,7 @@ try {
         <p style='margin-top: 20px;'>
           Best regards,<br>
           <strong>AX Technologies Support &amp; Engineering Team</strong><br>
-          <span style='font-size: 12px; color: #64748b;'>Empowering Ugandan schools, pharmacies, merchants, and enterprises with custom technology.</span>
+          <span style='font-size: 12px; color: #64748b;'>Empowering Ugandan schools, institutions, and enterprises with custom technology.</span>
         </p>
 
         <div class='footer-note'>

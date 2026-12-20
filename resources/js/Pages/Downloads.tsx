@@ -8,7 +8,7 @@ export default function Downloads() {
 
   return (
     <MainLayout title="Downloads, Android APK & Brochures | AX Technologies Uganda">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-16 sm:py-20 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-20">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
             Resources &amp; Official Installers
@@ -81,7 +81,7 @@ export default function Downloads() {
                   </span>
                   <h2 className="mt-4 text-xl font-extrabold text-slate-900">Quick Portal Access</h2>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Sign directly into your school, institutional, or cloud bookkeeping workspace hosted on axtechnologies.net.
+                    Sign directly into your school or institutional management workspace hosted on axtechnologies.net.
                   </p>
                 </div>
                 <div className="mt-6 space-y-2">
@@ -90,9 +90,6 @@ export default function Downloads() {
                   </a>
                   <a href="https://campusdesk.axtechnologies.net/" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100">
                     campusdesk.axtechnologies.net (CampusDesk) &rarr;
-                  </a>
-                  <a href="https://books.axtechnologies.net/" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100">
-                    books.axtechnologies.net (BizBooks.ug) &rarr;
                   </a>
                 </div>
               </div>

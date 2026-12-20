@@ -9,7 +9,7 @@ export default function Systems() {
 
   return (
     <MainLayout title="Enterprise Systems & Software Products | AX Technologies Uganda">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-16 sm:py-20 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-20">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
             Production &amp; Enterprise Platforms
@@ -137,30 +137,28 @@ export default function Systems() {
             </article>
           </FadeInUp>
 
-          <div id="bizbooks" className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm scroll-mt-24">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
-                  Cloud Accounting &amp; Bespoke Systems
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                  Custom Engineering
                 </span>
                 <h2 className="mt-3 text-xl sm:text-2xl font-extrabold text-slate-900">
-                  BizBooks.ug &amp; Custom Software Engineering
+                  Need a Custom Web Platform or Mobile App?
                 </h2>
                 <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
-                  Existing BizBooks.ug cloud accounting subscribers can sign in directly at <strong>books.axtechnologies.net</strong>, or reach out to engineer a custom platform tailored to your organization.
+                  Beyond SmartSchool.ug and CampusDesk, we design and build tailored web portals, Android companion apps, and institutional websites for organizations across Uganda.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
-                <a
-                  href="https://books.axtechnologies.net/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
-                >
-                  Open BizBooks Portal
-                </a>
                 <Link
                   href={routeUrl('/services')}
+                  className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
+                >
+                  Explore Services
+                </Link>
+                <Link
+                  href={routeUrl('/contact')}
                   className="rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
                 >
                   Request Custom System

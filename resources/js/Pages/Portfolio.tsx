@@ -13,7 +13,7 @@ const CAPABILITIES = [
   {
     badge: 'Cloud Systems',
     title: 'Web Applications',
-    desc: 'Multi-user cloud management systems, school ERPs, accounting portals, automated reporting, Mobile Money payments, and SMS alerts.',
+    desc: 'Multi-user cloud management systems, school ERPs, institutional portals, automated reporting, fee tracking, and SMS alerts.',
   },
   {
     badge: 'Android',
@@ -32,8 +32,9 @@ export default function Portfolio() {
 
   return (
     <MainLayout title="Mr. Anthony Yerindabo | Founder & Software Developer — AX Technologies Uganda">
-      <section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/80 py-14 sm:py-20 bg-grid-slate">
-        <div className="container">
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/80 py-14 sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-grid-slate" />
+        <div className="relative container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#0B4FB8]">

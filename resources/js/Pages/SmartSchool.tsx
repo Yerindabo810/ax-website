@@ -10,7 +10,7 @@ export default function SmartSchool() {
 
   return (
     <MainLayout title="SmartSchool.ug | Primary & Secondary School Management System Uganda">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-16 sm:py-24 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-24">
         <div className="container text-center max-w-4xl mx-auto">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
             EdTech ERP &bull; Primary &amp; Secondary Schools

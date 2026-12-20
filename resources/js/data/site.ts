@@ -123,13 +123,6 @@ export const CLIENT_PORTALS: NavSubItem[] = [
     external: true,
     iconName: 'school',
   },
-  {
-    label: 'BizBooks.ug Portal',
-    description: 'books.axtechnologies.net',
-    href: 'https://books.axtechnologies.net/',
-    external: true,
-    iconName: 'book',
-  },
 ];
 
 export const PARTNER_LOGOS = [

@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
       title="Privacy Policy | AX Technologies Uganda"
       whatsappMessage="Hello AX Technologies Uganda, I have an inquiry regarding your Privacy Policy."
     >
-      <section className="bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-14 sm:py-18 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-14 sm:py-18">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-200">
             Uganda DPPA 2019 Compliant &bull; Version 2.4
@@ -50,7 +50,7 @@ export default function PrivacyPolicy() {
               </p>
 
               <p>
-                This Policy applies to all digital applications, portals, APIs, cloud services, and enterprise software suites engineered, operated, and maintained by AX Technologies Uganda, including but not limited to <strong>SmartSchool.ug</strong>, <strong>CampusDesk</strong>, <strong>BizBooks.ug</strong>, and bespoke web platforms developed for our enterprise clients.
+                This Policy applies to all digital applications, portals, APIs, cloud services, and enterprise software suites engineered, operated, and maintained by AX Technologies Uganda, including but not limited to <strong>SmartSchool.ug</strong>, <strong>CampusDesk</strong>, and bespoke web platforms developed for our institutional clients.
               </p>
 
               <div className="rounded-2xl border-l-4 border-[#0B4FB8] bg-blue-50/80 p-5 text-slate-800">
@@ -63,8 +63,8 @@ export default function PrivacyPolicy() {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Lawfulness, Fairness, and Transparency:</strong> All personal and organizational data is collected and processed with explicit authorization, lawful purpose, and clear visibility to the institutional data controller.</li>
-                <li><strong>Purpose Specification and Limitation:</strong> Information collected for educational management, campus administration, or accounting is processed strictly within that intended functional domain.</li>
-                <li><strong>Data Minimization:</strong> We only collect information strictly required to operate the requested software modules, grade report cards, process payments, or maintain accounting ledgers.</li>
+                <li><strong>Purpose Specification and Limitation:</strong> Information collected for educational management or campus administration is processed strictly within that intended functional domain.</li>
+                <li><strong>Data Minimization:</strong> We only collect information strictly required to operate the requested software modules, grade report cards, or maintain institutional records.</li>
                 <li><strong>Data Quality and Accuracy:</strong> Our software architecture includes automated validation routines to prevent corrupted, duplicated, or inaccurate entries.</li>
                 <li><strong>Storage Limitation:</strong> Data is preserved only for the duration stipulated by educational guidelines, tax statutes, or contractual retention terms.</li>
                 <li><strong>Integrity and Confidentiality:</strong> Enterprise-grade cryptography, isolated relational database instances, and role-based permissions safeguard all stored records against unauthorized breach, theft, or tampering.</li>
@@ -88,12 +88,7 @@ export default function PrivacyPolicy() {
                 <li><strong>Institution Financial Ledgers:</strong> Tuition billing entries, department fee structures, clearance status, and student self-service portal activity.</li>
               </ul>
 
-              <h3 className="text-base font-extrabold text-slate-900">C. BizBooks.ug (Cloud Bookkeeping &amp; Accounting)</h3>
-              <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Financial Ledgers:</strong> Chart of accounts, general journal entries, accounts receivable and payable, expense receipts, cash flow analytics, balance sheets, and tax identification numbers (TIN) for URA compliance.</li>
-              </ul>
-
-              <h3 className="text-base font-extrabold text-slate-900">D. Website Inquiries &amp; Technical Support</h3>
+              <h3 className="text-base font-extrabold text-slate-900">C. Website Inquiries &amp; Technical Support</h3>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Inbound Communications:</strong> Full name, organizational email address, telephone/WhatsApp contact, and specific project requirements submitted via our contact portal.</li>
               </ul>
@@ -101,7 +96,7 @@ export default function PrivacyPolicy() {
               <h2 id="sec-3" className="pt-4 text-xl font-extrabold text-[#0F172A] scroll-mt-24">3. Multi-Tenant Architectural Isolation &amp; Security Safeguards</h2>
               <p>Security is engineered into our core application architecture rather than applied as an afterthought:</p>
               <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Tenant Database Isolation:</strong> Each school, enterprise, clinic, and merchant operates within a logically segregated database schema or partitioned container. Tenant A cannot read, query, or leak data into Tenant B&rsquo;s environment.</li>
+                <li><strong>Tenant Database Isolation:</strong> Each school and enterprise operates within a logically segregated database schema or partitioned container. Tenant A cannot read, query, or leak data into Tenant B&rsquo;s environment.</li>
                 <li><strong>Cryptographic Encryption:</strong> All client-to-server traffic is transmitted over Transport Layer Security (TLS 1.3 / SSL 256-bit encryption). Sensitive secrets and passwords are cryptographic hashes generated using modern salted hashing algorithms (Argon2 / Bcrypt).</li>
                 <li><strong>Role-Based Access Control (RBAC):</strong> Within each software system, administrative privileges are partitioned. For example, in SmartSchool.ug, a classroom teacher cannot view bursar school fees balances.</li>
                 <li><strong>Continuous Backup Protocols:</strong> Automated database snapshots are executed every 24 hours and stored in secure, encrypted offsite cloud storage to guarantee disaster recovery.</li>

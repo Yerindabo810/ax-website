@@ -9,7 +9,7 @@ const SERVICES = [
     id: 'web-apps',
     badge: 'Full-Stack Engineering',
     title: 'Custom Web Applications & Cloud Portals',
-    desc: 'Multi-user cloud portals, school & college ERPs, automated PDF engines, payment gateway webhooks (MTN MoMo, Airtel Money, SchoolPay), and SMS gateways built around your exact operations.',
+    desc: 'Multi-user cloud portals, school & college ERPs, automated PDF report cards with QR verification, SchoolPay sync, and parent SMS gateways built around your exact operations.',
     points: ['Multi-tenant database isolation', 'Role-based staff & management portals', 'Automated PDF reports & QR verification'],
   },
   {
@@ -30,7 +30,7 @@ const SERVICES = [
     id: 'partnerships',
     badge: 'Idea Lab & Co-Development',
     title: 'Strategic Partnerships & Idea Execution',
-    desc: 'Contact us with any idea and we put it into play. We partner with visionary founders, schools, distributors, and organizations to build and scale new digital software together.',
+    desc: 'Contact us with any idea and we put it into play. We partner with founders, schools, vocational colleges, and organizations to build and scale practical digital software.',
     points: ['From concept sketch to live product', 'Long-term maintenance & SLA hosting', 'Bushenyi & nationwide on-site deployment'],
   },
 ];
@@ -47,7 +47,7 @@ export default function Services() {
 
   return (
     <MainLayout title="Software Engineering Services & Partnerships | AX Technologies Uganda">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-16 sm:py-20 text-white bg-grid-dark">
+      <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-20">
         <div className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
             Custom Engineering &amp; Partnerships
