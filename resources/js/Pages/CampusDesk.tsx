@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
-import { openAxLightbox } from '@/Components/LightboxModal';
 import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
@@ -150,45 +149,29 @@ export default function CampusDesk() {
                   Secured School Instance
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => openAxLightbox('campusdesk%20dashboard.png', 'CampusDesk — Secondary & Vocational School Dashboard')}
-                className="block w-full"
-              >
+              <div className="block w-full">
                 <img
                   src={assetUrl('campusdesk%20dashboard.png')}
                   alt="CampusDesk Secondary School Dashboard Preview"
-                  className="w-full h-auto cursor-pointer"
+                  className="w-full h-auto"
                 />
-              </button>
+              </div>
             </div>
           </FadeInUp>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-            <button
-              type="button"
-              onClick={() => openAxLightbox('images/uganda-school-leadership.jpg', 'CampusDesk — Bursar & School Leadership')}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
-            >
-              <img src={assetUrl('images/uganda-school-leadership.jpg')} alt="School Bursar and Headteacher" className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
-              <div className="px-4 py-3 text-xs font-bold text-slate-800">Bursar &amp; Headteacher Oversight</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => openAxLightbox('images/vocational-computer-lab.jpg', 'CampusDesk — Vocational & Practical Training')}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
-            >
-              <img src={assetUrl('images/vocational-computer-lab.jpg')} alt="Vocational Computer Training Lab" className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm">
+              <img src={assetUrl('images/custom-software-devices.jpg')} alt="Custom ERP & Analytics" className="aspect-video w-full object-cover" />
+              <div className="px-4 py-3 text-xs font-bold text-slate-800">Custom ERP &amp; Analytics</div>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm">
+              <img src={assetUrl('images/vocational-computer-lab.jpg')} alt="Vocational Computer Training Lab" className="aspect-video w-full object-cover object-top" />
               <div className="px-4 py-3 text-xs font-bold text-slate-800">Secondary &amp; Vocational Labs</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => openAxLightbox('images/school-websites-showcase.jpg', 'CampusDesk — Dual Student & Parent Web Portals')}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm hover:shadow-md transition-all"
-            >
-              <img src={assetUrl('images/school-websites-showcase.jpg')} alt="Student & Parent Web Portals" className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-left shadow-sm">
+              <img src={assetUrl('images/school-websites-showcase.jpg')} alt="Student & Parent Web Portals" className="aspect-video w-full object-cover" />
               <div className="px-4 py-3 text-xs font-bold text-slate-800">Student &amp; Parent Portals</div>
-            </button>
+            </div>
           </div>
 
           <div className="mt-16">

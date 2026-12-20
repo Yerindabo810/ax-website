@@ -2,7 +2,6 @@ import * as React from 'react';
 import { Head, usePage } from '@inertiajs/react';
 import { SiteHeader } from '@/Components/SiteHeader';
 import { SiteFooter } from '@/Components/SiteFooter';
-import { LightboxModal } from '@/Components/LightboxModal';
 import { ScrollProgressBar } from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 import type { SharedPageProps } from '@/lib/utils';
@@ -31,7 +30,6 @@ export function MainLayout({
       <main className="flex-1">{children}</main>
 
       <SiteFooter />
-      <LightboxModal />
 
       {/* Floating WhatsApp Quick Connect */}
       <div className="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5">

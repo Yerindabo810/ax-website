@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
-import { openAxLightbox } from '@/Components/LightboxModal';
 import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
@@ -75,20 +74,16 @@ export default function Services() {
                   id={srv.id}
                   className="h-full scroll-mt-24 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-shadow flex flex-col"
                 >
-                  <button
-                    type="button"
-                    onClick={() => openAxLightbox(srv.image, srv.title)}
-                    className="group relative block w-full overflow-hidden bg-slate-100 text-left"
-                  >
+                  <div className="relative block w-full overflow-hidden bg-slate-100">
                     <img
                       src={assetUrl(srv.image)}
                       alt={srv.title}
-                      className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      className="aspect-video w-full object-cover object-top"
                     />
                     <span className="absolute top-3 left-3 rounded-full bg-slate-900/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                       {srv.badge}
                     </span>
-                  </button>
+                  </div>
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
                       <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">{srv.title}</h2>

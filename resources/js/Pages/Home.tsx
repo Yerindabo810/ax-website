@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import { HeroShowcase } from '@/Components/HeroShowcase';
 import { PartnerMarquee } from '@/Components/PartnerMarquee';
-import { openAxLightbox } from '@/Components/LightboxModal';
 import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
 import { GALLERY_SCREENS, SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
@@ -111,20 +110,16 @@ export default function Home() {
                     </span>
                     <span className="text-xs font-semibold text-slate-400">EdTech Cloud</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openAxLightbox('images/smartschool-executive-dashboard.png', 'SmartSchool.ug — Academic & Fees Dashboard')}
-                    className="group relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100"
-                  >
+                  <div className="relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
                     <img
                       src={assetUrl('images/smartschool-executive-dashboard.png')}
                       alt="SmartSchool.ug Dashboard Preview"
-                      className="h-60 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      className="h-60 w-full object-cover object-top"
                     />
                     <span className="absolute bottom-3 left-3 rounded-lg bg-slate-900/85 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                       Portal Dashboard
                     </span>
-                  </button>
+                  </div>
                 </div>
 
                 <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
@@ -181,20 +176,16 @@ export default function Home() {
                     </span>
                     <span className="text-xs font-semibold text-slate-400">Online &amp; Offline Ready</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openAxLightbox('campusdesk%20dashboard.png', 'CampusDesk — Multi-Campus Admin Desk & Student Quota')}
-                    className="group relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100"
-                  >
+                  <div className="relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
                     <img
                       src={assetUrl('campusdesk%20dashboard.png')}
                       alt="CampusDesk Dashboard Preview"
-                      className="h-60 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      className="h-60 w-full object-cover object-top"
                     />
                     <span className="absolute bottom-3 left-3 rounded-lg bg-[#0f2043]/90 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                       Admin Command Center
                     </span>
-                  </button>
+                  </div>
                 </div>
 
                 <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
@@ -255,18 +246,14 @@ export default function Home() {
               Production Interfaces &amp; Workflows
             </h2>
             <p className="mt-2 text-slate-600">
-              Live screens and deployment photos from Ugandan partner schools. Click any image to enlarge.
+              Live screens and solutions built for Ugandan schools.
             </p>
           </div>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {GALLERY_SCREENS.map((screen) => (
               <StaggerItem key={screen.src}>
-                <button
-                  type="button"
-                  onClick={() => openAxLightbox(screen.src, screen.title)}
-                  className="group w-full text-left rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
-                >
+                <div className="w-full text-left rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-sm">
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-display text-sm font-bold text-slate-900 truncate">{screen.label}</span>
                     <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 shrink-0">
@@ -277,11 +264,11 @@ export default function Home() {
                     <img
                       src={assetUrl(screen.src)}
                       alt={screen.title}
-                      className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      className="aspect-video w-full object-cover object-top"
                       loading="lazy"
                     />
                   </div>
-                </button>
+                </div>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -306,17 +293,13 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <FadeInUp>
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <button
-                  type="button"
-                  onClick={() => openAxLightbox('images/custom-software-devices.jpg', 'Custom Software Engineering — Web & Android Apps')}
-                  className="group overflow-hidden bg-slate-100"
-                >
+                <div className="overflow-hidden bg-slate-100">
                   <img
                     src={assetUrl('images/custom-software-devices.jpg')}
                     alt="Custom web and mobile software devices"
-                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover"
                   />
-                </button>
+                </div>
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="text-xl font-extrabold text-[#0F172A]">
@@ -340,17 +323,13 @@ export default function Home() {
 
             <FadeInUp delay={0.08}>
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <button
-                  type="button"
-                  onClick={() => openAxLightbox('images/tech-partnership-meeting.jpg', 'AX Technologies Institutional Partnerships')}
-                  className="group overflow-hidden bg-slate-100"
-                >
+                <div className="overflow-hidden bg-slate-100">
                   <img
                     src={assetUrl('images/tech-partnership-meeting.jpg')}
                     alt="School directors meeting with AX Technologies engineer"
-                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover object-top"
                   />
-                </button>
+                </div>
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="text-xl font-extrabold text-[#0F172A]">

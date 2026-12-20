@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
-import { openAxLightbox } from '@/Components/LightboxModal';
 import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
 import { SMARTSCHOOL_TIERS, SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
@@ -71,63 +70,48 @@ export default function SmartSchool() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <FadeInUp>
-              <button
-                type="button"
-                onClick={() => openAxLightbox('images/smartschool-executive-dashboard.png', 'SmartSchool.ug — Academic & Fees Analytics Dashboard')}
-                className="group w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm hover:shadow-xl transition-all"
-              >
+              <div className="w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
                 <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">Executive &amp; Bursar Overview</span>
-                  <span className="text-xs font-bold text-[#0B4FB8]">Enlarge</span>
+                  <span className="font-display text-sm font-bold text-slate-900">Dashboard Overview</span>
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                   <img
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool.ug Dashboard"
-                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="aspect-video w-full object-cover object-top"
                   />
                 </div>
-              </button>
+              </div>
             </FadeInUp>
 
             <FadeInUp delay={0.08}>
-              <button
-                type="button"
-                onClick={() => openAxLightbox('smartschoool.ug%20reports.png', 'SmartSchool.ug — New Lower Secondary CBC Termly Report Card Engine')}
-                className="group w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm hover:shadow-xl transition-all"
-              >
+              <div className="w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
                 <div className="flex items-center justify-between mb-3 px-1">
                   <span className="font-display text-sm font-bold text-slate-900">CBC Report Card Engine</span>
-                  <span className="text-xs font-bold text-[#0B4FB8]">Enlarge</span>
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                   <img
                     src={assetUrl('smartschoool.ug%20reports.png')}
                     alt="SmartSchool.ug CBC Report Card Engine"
-                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="aspect-video w-full object-cover object-top"
                   />
                 </div>
-              </button>
+              </div>
             </FadeInUp>
 
             <FadeInUp delay={0.16}>
-              <button
-                type="button"
-                onClick={() => openAxLightbox('images/smartschool-mobile-preview.png?v=2', 'SmartSchool Mobile — Administrator & Teacher Android App')}
-                className="group w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm hover:shadow-xl transition-all"
-              >
+              <div className="w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
                 <div className="flex items-center justify-between mb-3 px-1">
                   <span className="font-display text-sm font-bold text-slate-900">SmartSchool Android App</span>
-                  <span className="text-xs font-bold text-[#0B4FB8]">Enlarge</span>
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-100 to-blue-50 aspect-video flex items-center justify-center p-2">
                   <img
                     src={assetUrl('images/smartschool-mobile-preview.png?v=2')}
                     alt="SmartSchool Android App interface"
-                    className="h-full w-auto rounded-xl object-contain shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="h-full w-auto rounded-xl object-contain shadow-md"
                   />
                 </div>
-              </button>
+              </div>
             </FadeInUp>
           </div>
 

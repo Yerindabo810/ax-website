@@ -336,9 +336,9 @@ export const GALLERY_SCREENS = [
     badge: 'Custom Design',
   },
   {
-    src: 'images/uganda-school-leadership.jpg',
-    title: 'School Administration & Bursar Oversight',
-    label: 'Bursar & Leadership',
-    badge: 'Uganda Schools',
+    src: 'images/custom-software-devices.jpg',
+    title: 'Custom Web Portals & Software Systems',
+    label: 'Custom Web & Portal Systems',
+    badge: 'Custom Built',
   },
 ];

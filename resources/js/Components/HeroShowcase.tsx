@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Expand, Lock, Sparkles } from 'lucide-react';
-import { openAxLightbox } from '@/Components/LightboxModal';
+import { Lock, Sparkles } from 'lucide-react';
 import { cn, useRoutes } from '@/lib/utils';
 
 const HERO_TABS = [
@@ -82,12 +81,7 @@ export function HeroShowcase() {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => openAxLightbox(current.image, current.title)}
-          className="group relative block w-full overflow-hidden rounded-b-xl bg-slate-100 text-left focus:outline-none"
-          title="Click to inspect full-resolution screenshot"
-        >
+        <div className="relative block w-full overflow-hidden rounded-b-xl bg-slate-100 text-left">
           <AnimatePresence mode="wait">
             <motion.img
               key={current.id}
@@ -100,34 +94,21 @@ export function HeroShowcase() {
               className="w-full h-auto max-h-[520px] object-cover object-top"
             />
           </AnimatePresence>
-
-          <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-slate-900/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md opacity-90 group-hover:opacity-100 transition-opacity shadow-lg">
-            <Expand className="h-3.5 w-3.5 text-orange-400" />
-            Inspect Full Screen
-          </div>
-        </button>
+        </div>
       </div>
 
-      <motion.button
-        type="button"
+      <motion.div
         initial={{ opacity: 0, x: 24, y: 12 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration: 0.6, delay: 0.35 }}
-        onClick={() =>
-          openAxLightbox(
-            'images/smartschool-mobile-preview.png?v=2',
-            'SmartSchool Mobile — Administrator & Parent App'
-          )
-        }
-        className="hidden md:block absolute -right-4 -bottom-6 w-48 lg:w-56 overflow-hidden rounded-2xl border-4 border-white bg-slate-900 shadow-2xl transition-transform hover:-translate-y-1.5"
-        title="Click to inspect SmartSchool Mobile preview"
+        className="hidden md:block absolute -right-4 -bottom-6 w-48 lg:w-56 overflow-hidden rounded-2xl border-4 border-white bg-slate-900 shadow-2xl"
       >
         <img
           src={assetUrl('images/smartschool-mobile-preview.png?v=2')}
           alt="SmartSchool Mobile administrator dashboard"
           className="w-full h-auto object-cover"
         />
-      </motion.button>
+      </motion.div>
     </motion.div>
   );
 }

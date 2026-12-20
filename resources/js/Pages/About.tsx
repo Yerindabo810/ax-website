@@ -1,7 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import { PartnerMarquee } from '@/Components/PartnerMarquee';
-import { openAxLightbox } from '@/Components/LightboxModal';
 import { FadeInUp } from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
@@ -88,39 +87,27 @@ export default function About() {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button
-                type="button"
-                onClick={() => openAxLightbox('images/uganda-school-leadership.jpg', 'Ugandan School Administration & Bursar Office')}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm sm:col-span-2"
-              >
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm sm:col-span-2">
                 <img
-                  src={assetUrl('images/uganda-school-leadership.jpg')}
-                  alt="Ugandan school leadership reviewing reports on laptop"
-                  className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  src={assetUrl('images/custom-software-devices.jpg')}
+                  alt="AX Technologies custom software platforms"
+                  className="aspect-video w-full object-cover"
                 />
-              </button>
-              <button
-                type="button"
-                onClick={() => openAxLightbox('images/tech-partnership-meeting.jpg', 'AX Technologies School Partnership Briefing')}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm"
-              >
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
                 <img
                   src={assetUrl('images/tech-partnership-meeting.jpg')}
                   alt="Partnership briefing with school directors"
-                  className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  className="aspect-video w-full object-cover object-top"
                 />
-              </button>
-              <button
-                type="button"
-                onClick={() => openAxLightbox('images/vocational-computer-lab.jpg', 'Secondary & Vocational Institute Lab')}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm"
-              >
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
                 <img
                   src={assetUrl('images/vocational-computer-lab.jpg')}
                   alt="Students learning in computer lab"
-                  className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  className="aspect-video w-full object-cover object-top"
                 />
-              </button>
+              </div>
             </div>
           </div>
 

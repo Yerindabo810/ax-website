@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
-import { openAxLightbox } from '@/Components/LightboxModal';
 import { FadeInUp } from '@/Components/MotionPrimitives';
 import { useRoutes } from '@/lib/utils';
 
@@ -28,17 +27,13 @@ export default function Downloads() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <FadeInUp>
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <button
-                  type="button"
-                  onClick={() => openAxLightbox('images/android-mobile-apps.jpg', 'SmartSchool Mobile Android App')}
-                  className="group overflow-hidden bg-slate-100"
-                >
+                <div className="overflow-hidden bg-slate-100">
                   <img
                     src={assetUrl('images/android-mobile-apps.jpg')}
                     alt="SmartSchool Android App"
-                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover"
                   />
-                </button>
+                </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="inline-flex rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-bold text-teal-700">
@@ -67,17 +62,13 @@ export default function Downloads() {
 
             <FadeInUp delay={0.08}>
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <button
-                  type="button"
-                  onClick={() => openAxLightbox('images/brochure-flyer-mockup.jpg', 'AX Technologies Printable Flyer & Brochure')}
-                  className="group overflow-hidden bg-slate-100"
-                >
+                <div className="overflow-hidden bg-slate-100">
                   <img
                     src={assetUrl('images/brochure-flyer-mockup.jpg')}
                     alt="AX Technologies Company Flyer"
-                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover"
                   />
-                </button>
+                </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="inline-flex rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-bold text-orange-700">
@@ -102,17 +93,13 @@ export default function Downloads() {
 
             <FadeInUp delay={0.16}>
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <button
-                  type="button"
-                  onClick={() => openAxLightbox('images/smartschool-executive-dashboard.png', 'AX Live Cloud Portals')}
-                  className="group overflow-hidden bg-slate-100"
-                >
+                <div className="overflow-hidden bg-slate-100">
                   <img
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="Quick Portal Access"
-                    className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    className="aspect-video w-full object-cover object-top"
                   />
-                </button>
+                </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="inline-flex rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#0B4FB8]">
