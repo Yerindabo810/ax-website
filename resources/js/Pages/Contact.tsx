@@ -1,0 +1,99 @@
+import { MainLayout } from '@/Layouts/MainLayout';
+import { ContactForm } from '@/Components/ContactForm';
+import { SITE_INFO } from '@/data/site';
+
+export default function Contact() {
+  return (
+    <MainLayout title="Contact AX Technologies Uganda | Bushenyi, Uganda">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0F2043] to-[#0B4FB8] py-16 sm:py-20 text-white bg-grid-dark">
+        <div className="container text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+            We Solve Real-World Problems With Technology
+          </span>
+          <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
+            Contact <span className="text-[#F97316]">AX Technologies</span>
+          </h1>
+          <p className="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+            Have an idea? Contact us with any idea and we put it into play. We also actively welcome partnerships with schools, vocational colleges, and institutions across Uganda.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20 bg-slate-50">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm space-y-6">
+              <div>
+                <h2 className="text-2xl font-extrabold text-[#0F172A]">Reach Us Directly</h2>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  We are based in Bushenyi, Western Uganda. Reach out regarding SmartSchool.ug, CampusDesk, new software ideas, or partnerships:
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Email Addresses</h3>
+                  <div className="mt-1.5 space-y-1 text-sm">
+                    <div>
+                      <a href={`mailto:${SITE_INFO.supportEmail}`} className="font-bold text-[#0B4FB8] hover:underline">
+                        {SITE_INFO.supportEmail}
+                      </a>{' '}
+                      <span className="text-xs text-slate-500">(Support Desk)</span>
+                    </div>
+                    <div>
+                      <a href={`mailto:${SITE_INFO.infoEmail}`} className="font-semibold text-slate-700 hover:underline">
+                        {SITE_INFO.infoEmail}
+                      </a>{' '}
+                      <span className="text-xs text-slate-500">(Inquiries &amp; Partnerships)</span>
+                    </div>
+                    <div>
+                      <a href={`mailto:${SITE_INFO.gmailEmail}`} className="text-xs text-slate-500 hover:underline">
+                        {SITE_INFO.gmailEmail}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Primary Phone / WhatsApp</h3>
+                  <a href={SITE_INFO.primaryTel} className="mt-1 block text-base font-extrabold text-slate-900 hover:text-[#0B4FB8]">
+                    {SITE_INFO.primaryPhoneDisplay}
+                  </a>
+                </div>
+
+                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Secondary Phone</h3>
+                  <a href={SITE_INFO.secondaryTel} className="mt-1 block text-base font-extrabold text-slate-900 hover:text-[#0B4FB8]">
+                    {SITE_INFO.secondaryPhoneDisplay}
+                  </a>
+                </div>
+
+                <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Headquarters</h3>
+                  <span className="mt-1 block text-sm font-bold text-slate-800">{SITE_INFO.location}</span>
+                </div>
+              </div>
+
+              <a
+                href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/30 bg-emerald-50 py-3 text-sm font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
+              >
+                Chat with Us on WhatsApp
+              </a>
+            </div>
+
+            <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm">
+              <h2 className="text-2xl font-extrabold text-[#0F172A]">Send an Inquiry or Idea</h2>
+              <p className="mt-1.5 text-sm text-slate-600 mb-6">
+                Fill out the form below and our engineering team will reply promptly.
+              </p>
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    </MainLayout>
+  );
+}

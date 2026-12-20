@@ -8,7 +8,7 @@
 Options -Indexes
 
 # Set default index file
-DirectoryIndex index.html index.php
+DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -50,18 +50,44 @@ DirectoryIndex index.html index.php
   RewriteRule ^campusdesk(?:/(.*))?$ https://campusdesk.axtechnologies.net/$1 [R=301,L,NE]
 
   # ----------------------------------------------------------------------------
+  # 2C. REDIRECT LEGACY .HTML URLs TO EXTENSIONLESS LARAVEL ROUTES
+  # ----------------------------------------------------------------------------
+  RewriteRule ^index\.html$ / [R=301,L,NC]
+  RewriteRule ^smartschool\.html$ /systems/smartschool [R=301,L,NC]
+  RewriteRule ^campusdesk\.html$ /systems/campusdesk [R=301,L,NC]
+  RewriteRule ^(systems|services|pricing|about|portfolio|downloads|contact|privacy-policy|terms-of-service|poster)\.html$ /$1 [R=301,L,NC]
+
+  # ----------------------------------------------------------------------------
   # 3. PROTECT INTERNAL FOLDERS AND SENSITIVE FILES (403 Forbidden)
   # ----------------------------------------------------------------------------
-  RewriteRule ^ax-systems(/.*)?$ - [F,L,NC]
-  RewriteRule ^website-src(/.*)?$ - [F,L,NC]
-  RewriteRule ^vendor(/.*)?$ - [F,L,NC]
-  RewriteRule ^composer\.(json|lock)$ - [F,L,NC]
-  RewriteRule ^inquiries_log\.json$ - [F,L,NC]
-  RewriteRule ^file\.enc$ - [F,L,NC]
-  RewriteRule ^\.env - [F,L,NC]
-  RewriteRule ^\.git - [F,L,NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteRule (^|/)\. - [F,L]
+
+  RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|node_modules|ax-systems)(/.*)?$ - [F,L,NC]
+  RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\..*|tailwind\.config\..*|postcss\.config\..*|tsconfig\.json|inquiries_log\.json|file\.enc)$ - [F,L,NC]
+
+  # ----------------------------------------------------------------------------
+  # 4. LARAVEL FRONT CONTROLLER (Dynamic PHP + Inertia Routing)
+  # ----------------------------------------------------------------------------
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  RewriteCond %{HTTP:x-xsrf-token} .
+  RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} (.+)/$
+  RewriteRule ^ %1 [L,R=301]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L]
 
 </IfModule>
+
+<FilesMatch "^(\.env|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|inquiries_log\.json)$">
+  Require all denied
+</FilesMatch>
 
 # ------------------------------------------------------------------------------
 # 5. BROWSER CACHING HEADERS (Fast Page Load Times)

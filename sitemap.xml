@@ -5,7 +5,7 @@
   <!-- 1. Home / Corporate Showcase -->
   <url>
     <loc>https://axtechnologies.net/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,19 +14,19 @@
       <image:caption>AX Technologies Uganda - Full Stack Cloud Software &amp; Enterprise Solutions</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://axtechnologies.net/smartschool.ug%20dashboard.png</image:loc>
+      <image:loc>https://axtechnologies.net/images/smartschool-executive-dashboard.png</image:loc>
       <image:title>SmartSchool.ug ERP Dashboard</image:title>
     </image:image>
   </url>
 
   <!-- 2. SmartSchool.ug: School Management ERP Deep Dive -->
   <url>
-    <loc>https://axtechnologies.net/smartschool.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://axtechnologies.net/systems/smartschool</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://axtechnologies.net/smartschool.ug%20dashboard.png</image:loc>
+      <image:loc>https://axtechnologies.net/images/smartschool-executive-dashboard.png</image:loc>
       <image:title>SmartSchool.ug Lower Secondary CBC Report Cards</image:title>
     </image:image>
     <image:image>
@@ -37,8 +37,8 @@
 
   <!-- 3. CampusDesk: Secondary & Vocational School ERP Deep Dive -->
   <url>
-    <loc>https://axtechnologies.net/campusdesk.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <loc>https://axtechnologies.net/systems/campusdesk</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -53,80 +53,72 @@
 
   <!-- 4. Systems Hub: Ecosystem of All Products -->
   <url>
-    <loc>https://axtechnologies.net/systems.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://axtechnologies.net/systems</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
-    <image:image>
-      <image:loc>https://axtechnologies.net/CampusDesk%20Education%20Logo.png</image:loc>
-      <image:title>CampusDesk Multi-Campus ERP &amp; Student Portal</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://axtechnologies.net/BizBooks.ug%20Growth%20Emblem.png</image:loc>
-      <image:title>BizBooks.ug Cloud Accounting &amp; Invoicing</image:title>
-    </image:image>
   </url>
 
   <!-- 5. Services & Partnerships -->
   <url>
-    <loc>https://axtechnologies.net/services.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://axtechnologies.net/services</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <!-- 6. About AX Technologies Uganda -->
   <url>
-    <loc>https://axtechnologies.net/about.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://axtechnologies.net/about</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <!-- 7. Transparent Pricing Plans -->
   <url>
-    <loc>https://axtechnologies.net/pricing.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://axtechnologies.net/pricing</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <!-- 8. Founder & Developer Portfolio -->
   <url>
-    <loc>https://axtechnologies.net/portfolio.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://axtechnologies.net/portfolio</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <!-- 9. Downloads & Brochures -->
   <url>
-    <loc>https://axtechnologies.net/downloads.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://axtechnologies.net/downloads</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
 
   <!-- 10. Contact Us & Request Demo -->
   <url>
-    <loc>https://axtechnologies.net/contact.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://axtechnologies.net/contact</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
 
-  <!-- 7. Official Privacy Policy -->
+  <!-- 11. Official Privacy Policy -->
   <url>
-    <loc>https://axtechnologies.net/privacy-policy.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://axtechnologies.net/privacy-policy</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
 
-  <!-- 8. Master Terms of Service -->
+  <!-- 12. Master Terms of Service -->
   <url>
-    <loc>https://axtechnologies.net/terms-of-service.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://axtechnologies.net/terms-of-service</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>

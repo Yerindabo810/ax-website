@@ -22,10 +22,21 @@ Allow: /campusdesk/
 
 # Protect sensitive backend code, configurations, inquiries and admin controls
 Disallow: /ax-systems/
-Disallow: /website-src/
+Disallow: /app/
+Disallow: /bootstrap/
+Disallow: /config/
+Disallow: /database/
+Disallow: /resources/
+Disallow: /routes/
+Disallow: /storage/
+Disallow: /tests/
 Disallow: /vendor/
+Disallow: /node_modules/
+Disallow: /artisan
 Disallow: /composer.json
 Disallow: /composer.lock
+Disallow: /package.json
+Disallow: /package-lock.json
 Disallow: /inquiries_log.json
 Disallow: /contact.php
 Disallow: /smartschool/master-admin/

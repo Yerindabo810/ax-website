@@ -210,7 +210,7 @@ function axEnforceCloudflareLoginProtection(array $config = []): void
     }
 
     // 2C. ONLY inspect public authentication, registration, password reset, or contact endpoints
-    $authPattern = '#(^|/)(login|store-login|portal-login|google-login|register|register-store|signup|signin|send-otp|verify-otp|verify-login-otp|forgot-password|reset-password|contact\.php)($|/)#i';
+    $authPattern = '#(^|/)(login|store-login|portal-login|google-login|register|register-store|signup|signin|send-otp|verify-otp|verify-login-otp|forgot-password|reset-password|contact(?:\.php)?)($|/)#i';
     $isAuthEndpoint = preg_match($authPattern, $lowerPath) || preg_match($authPattern, $rawUri);
 
     if (!$isAuthEndpoint) {
@@ -223,7 +223,8 @@ function axEnforceCloudflareLoginProtection(array $config = []): void
     $isJsonOrApi = str_contains($acceptHeader, 'application/json')
         || str_contains($contentType, 'application/json')
         || str_starts_with($lowerPath, 'api/')
-        || str_ends_with($lowerPath, 'contact.php');
+        || str_ends_with($lowerPath, 'contact.php')
+        || $lowerPath === 'contact';
 
     // 3. Enforce Per-IP Brute-Force Rate Limiting (max 12 attempts per 60s)
     if (!axCheckAuthRateLimit($remoteIp, 'login_post', 12, 60)) {
@@ -556,7 +557,7 @@ function axBuildCloudflareClientScript(string $siteKey): string
       var url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
       var method = (init && init.method ? init.method : (input && input.method ? input.method : 'GET')).toUpperCase();
 
-      if (method === 'POST' && /(login|register|signup|contact\.php)/i.test(url)) {
+      if (method === 'POST' && /(login|register|signup|contact(?:\.php)?)/i.test(url)) {
         init = Object.assign({}, init || {});
         var headers = new Headers(init.headers || {});
         if (window.__axTurnstileToken && !headers.has('X-CF-Turnstile-Response')) {
