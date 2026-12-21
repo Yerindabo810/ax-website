@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from '@inertiajs/react';
 import {
+  ArrowUpRight,
   BookOpen,
   Building2,
   ChevronDown,
@@ -63,7 +64,7 @@ export function SiteHeader() {
 
   React.useEffect(() => {
     setPortalTarget(document.body);
-    const onScroll = () => setScrolled(window.scrollY > 14);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -113,184 +114,189 @@ export function SiteHeader() {
     <>
       <header
         ref={headerRef}
-        className={cn(
-          'sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300',
-          scrolled
-            ? 'border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.08)]'
-            : 'border-slate-200/70 bg-white/85 shadow-[0_1px_10px_rgba(15,23,42,0.03)]'
-        )}
+        className="sticky top-0 z-50 px-3 sm:px-5 pt-3 pb-1 pointer-events-none"
       >
-        <div className="container flex h-[70px] sm:h-[74px] items-center justify-between gap-2 sm:gap-4">
-        {/* Brand */}
-        <Link href={routeUrl('/')} className="flex items-center gap-3 shrink-0 group">
-          <img
-            src={assetUrl('images/ax-logo-christmas.jpg')}
-            alt="AX Technologies Uganda Christmas Logo"
-            className="h-11 w-11 rounded-xl object-contain transition-transform duration-200 group-hover:scale-105"
-          />
-          <div className="leading-none">
-            <div className="font-display text-base font-extrabold tracking-tight text-[#0F172A]">
-              AX <span className="text-[#F97316]">TECHNOLOGIES</span>
+        <div
+          className={cn(
+            'pointer-events-auto mx-auto max-w-7xl flex h-[62px] sm:h-[66px] items-center justify-between gap-2 sm:gap-4 rounded-full px-4 sm:px-5 border backdrop-blur-2xl transition-all duration-300',
+            scrolled
+              ? 'bg-[#090E1E]/90 border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.65)]'
+              : 'bg-[#090E1E]/72 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
+          )}
+        >
+          {/* Brand */}
+          <Link href={routeUrl('/')} className="flex items-center gap-2.5 shrink-0 group">
+            <img
+              src={assetUrl('images/ax-logo-christmas.jpg')}
+              alt="AX Technologies Uganda Logo"
+              className="h-9 w-9 rounded-full object-cover ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="leading-none">
+              <div className="font-display text-sm sm:text-base font-extrabold tracking-tight text-white">
+                AX <span className="text-[#F97316]">TECHNOLOGIES</span>
+              </div>
+              <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                Uganda
+              </div>
             </div>
-            <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-              Uganda
-            </div>
-          </div>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1">
-          <Link
-            href={routeUrl('/')}
-            className={cn(
-              'px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors',
-              currentPath === '/'
-                ? 'text-[#0B4FB8] bg-blue-50/90'
-                : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
-            )}
-          >
-            Home
           </Link>
 
-          {/* Products */}
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenDropdown('products')}
-            onMouseLeave={() => setOpenDropdown(null)}
-          >
-            <button
-              type="button"
-              onClick={() => toggleMenu('products')}
-              aria-expanded={openDropdown === 'products'}
+          {/* Desktop Nav */}
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1">
+            <Link
+              href={routeUrl('/')}
               className={cn(
-                'inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors',
-                isProductsActive || openDropdown === 'products'
-                  ? 'text-[#0B4FB8] bg-blue-50/90'
-                  : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
+                'px-3.5 py-2 rounded-full text-sm font-medium transition-all',
+                currentPath === '/'
+                  ? 'text-white bg-white/12'
+                  : 'text-slate-300 hover:text-white hover:bg-white/8'
               )}
             >
-              Products
-              <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-200', openDropdown === 'products' && 'rotate-180')} />
-            </button>
-            <DropdownPanel
-              open={openDropdown === 'products'}
-              items={NAV_PRODUCTS}
-              currentPath={currentPath}
-              routeUrl={routeUrl}
-              onClose={() => setOpenDropdown(null)}
-              widthClass="w-[340px]"
-            />
-          </div>
+              Home
+            </Link>
 
-          {/* Services */}
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenDropdown('services')}
-            onMouseLeave={() => setOpenDropdown(null)}
-          >
+            {/* Products */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown('products')}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <button
+                type="button"
+                onClick={() => toggleMenu('products')}
+                aria-expanded={openDropdown === 'products'}
+                className={cn(
+                  'inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-medium transition-all',
+                  isProductsActive || openDropdown === 'products'
+                    ? 'text-white bg-white/12'
+                    : 'text-slate-300 hover:text-white hover:bg-white/8'
+                )}
+              >
+                Products
+                <ChevronDown className={cn('h-3.5 w-3.5 text-slate-400 transition-transform duration-200', openDropdown === 'products' && 'rotate-180 text-sky-400')} />
+              </button>
+              <DropdownPanel
+                open={openDropdown === 'products'}
+                items={NAV_PRODUCTS}
+                currentPath={currentPath}
+                routeUrl={routeUrl}
+                onClose={() => setOpenDropdown(null)}
+                widthClass="w-[340px]"
+              />
+            </div>
+
+            {/* Services */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown('services')}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <button
+                type="button"
+                onClick={() => toggleMenu('services')}
+                aria-expanded={openDropdown === 'services'}
+                className={cn(
+                  'inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-medium transition-all',
+                  isServicesActive || openDropdown === 'services'
+                    ? 'text-white bg-white/12'
+                    : 'text-slate-300 hover:text-white hover:bg-white/8'
+                )}
+              >
+                Services
+                <ChevronDown className={cn('h-3.5 w-3.5 text-slate-400 transition-transform duration-200', openDropdown === 'services' && 'rotate-180 text-sky-400')} />
+              </button>
+              <DropdownPanel
+                open={openDropdown === 'services'}
+                items={NAV_SERVICES}
+                currentPath={currentPath}
+                routeUrl={routeUrl}
+                onClose={() => setOpenDropdown(null)}
+                widthClass="w-[360px]"
+              />
+            </div>
+
+            {/* About */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown('about')}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <button
+                type="button"
+                onClick={() => toggleMenu('about')}
+                aria-expanded={openDropdown === 'about'}
+                className={cn(
+                  'inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-medium transition-all',
+                  isAboutActive || openDropdown === 'about'
+                    ? 'text-white bg-white/12'
+                    : 'text-slate-300 hover:text-white hover:bg-white/8'
+                )}
+              >
+                About
+                <ChevronDown className={cn('h-3.5 w-3.5 text-slate-400 transition-transform duration-200', openDropdown === 'about' && 'rotate-180 text-sky-400')} />
+              </button>
+              <DropdownPanel
+                open={openDropdown === 'about'}
+                items={NAV_ABOUT}
+                currentPath={currentPath}
+                routeUrl={routeUrl}
+                onClose={() => setOpenDropdown(null)}
+                widthClass="w-[340px]"
+              />
+            </div>
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-2">
+            <div
+              className="relative hidden md:block"
+              onMouseEnter={() => setOpenDropdown('portals')}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <button
+                type="button"
+                onClick={() => toggleMenu('portals')}
+                aria-expanded={openDropdown === 'portals'}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-sky-400/40 hover:bg-white/10 hover:text-white"
+              >
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                Client Portals
+                <ChevronDown className={cn('h-3.5 w-3.5 text-slate-400 transition-transform duration-200', openDropdown === 'portals' && 'rotate-180')} />
+              </button>
+              <DropdownPanel
+                open={openDropdown === 'portals'}
+                items={CLIENT_PORTALS}
+                currentPath={currentPath}
+                routeUrl={routeUrl}
+                onClose={() => setOpenDropdown(null)}
+                alignRight
+                widthClass="w-[300px]"
+              />
+            </div>
+
+            <Link
+              href={routeUrl('/contact')}
+              className="ax-btn-sheen hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#3B82F6] pl-4 pr-2 py-1.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.03] hover:shadow-blue-500/45"
+            >
+              <span>Get Started</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-slate-950">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+
             <button
               type="button"
-              onClick={() => toggleMenu('services')}
-              aria-expanded={openDropdown === 'services'}
-              className={cn(
-                'inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors',
-                isServicesActive || openDropdown === 'services'
-                  ? 'text-[#0B4FB8] bg-blue-50/90'
-                  : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
-              )}
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open Navigation Menu"
+              aria-expanded={mobileOpen}
+              className="inline-flex lg:hidden h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 text-white hover:bg-white/15"
             >
-              Services
-              <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-200', openDropdown === 'services' && 'rotate-180')} />
+              <Menu className="h-4 w-4 shrink-0" />
+              <span className="text-xs font-bold">Menu</span>
             </button>
-            <DropdownPanel
-              open={openDropdown === 'services'}
-              items={NAV_SERVICES}
-              currentPath={currentPath}
-              routeUrl={routeUrl}
-              onClose={() => setOpenDropdown(null)}
-              widthClass="w-[360px]"
-            />
           </div>
-
-          {/* About */}
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenDropdown('about')}
-            onMouseLeave={() => setOpenDropdown(null)}
-          >
-            <button
-              type="button"
-              onClick={() => toggleMenu('about')}
-              aria-expanded={openDropdown === 'about'}
-              className={cn(
-                'inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors',
-                isAboutActive || openDropdown === 'about'
-                  ? 'text-[#0B4FB8] bg-blue-50/90'
-                  : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
-              )}
-            >
-              About
-              <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-200', openDropdown === 'about' && 'rotate-180')} />
-            </button>
-            <DropdownPanel
-              open={openDropdown === 'about'}
-              items={NAV_ABOUT}
-              currentPath={currentPath}
-              routeUrl={routeUrl}
-              onClose={() => setOpenDropdown(null)}
-              widthClass="w-[340px]"
-            />
-          </div>
-        </nav>
-
-        {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
-          <div
-            className="relative hidden md:block"
-            onMouseEnter={() => setOpenDropdown('portals')}
-            onMouseLeave={() => setOpenDropdown(null)}
-          >
-            <button
-              type="button"
-              onClick={() => toggleMenu('portals')}
-              aria-expanded={openDropdown === 'portals'}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-sm transition-all hover:border-slate-300 hover:bg-slate-50"
-            >
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              Client Portals
-              <ChevronDown className={cn('h-3.5 w-3.5 text-slate-500 transition-transform duration-200', openDropdown === 'portals' && 'rotate-180')} />
-            </button>
-            <DropdownPanel
-              open={openDropdown === 'portals'}
-              items={CLIENT_PORTALS}
-              currentPath={currentPath}
-              routeUrl={routeUrl}
-              onClose={() => setOpenDropdown(null)}
-              alignRight
-              widthClass="w-[300px]"
-            />
-          </div>
-
-          <Link
-            href={routeUrl('/contact')}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0B4FB8] to-[#1D4ED8] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-md shadow-blue-900/15 transition-all hover:-translate-y-0.5 hover:shadow-lg"
-          >
-            Get in Touch
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open Navigation Menu"
-            aria-expanded={mobileOpen}
-            className="inline-flex lg:hidden h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-slate-800 shadow-xs hover:bg-slate-50"
-          >
-            <Menu className="h-4 w-4 shrink-0" />
-            <span className="text-xs font-bold">Menu</span>
-          </button>
         </div>
-      </div>
-    </header>
+      </header>
 
       {/* Mobile Drawer rendered via Portal outside backdrop-filter header */}
       {portalTarget &&
@@ -303,19 +309,19 @@ export function SiteHeader() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setMobileOpen(false)}
-                  className="fixed inset-0 z-[100] bg-slate-950/65 backdrop-blur-sm lg:hidden"
+                  className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm lg:hidden"
                 />
                 <motion.aside
                   initial={{ x: '-100%' }}
                   animate={{ x: 0 }}
                   exit={{ x: '-100%' }}
                   transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                  className="fixed inset-y-0 left-0 z-[110] flex h-[100dvh] w-[86vw] max-w-[340px] flex-col bg-white shadow-2xl lg:hidden"
+                  className="fixed inset-y-0 left-0 z-[110] flex h-[100dvh] w-[86vw] max-w-[340px] flex-col bg-[#080D1C] border-r border-white/10 shadow-2xl lg:hidden"
                 >
-                  <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
+                  <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
                     <Link href={routeUrl('/')} className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-                      <img src={assetUrl('images/ax-logo-christmas.jpg')} alt="AX Technologies Christmas Logo" className="h-10 w-10 rounded-xl object-contain" />
-                      <span className="font-display font-extrabold text-slate-900">
+                      <img src={assetUrl('images/ax-logo-christmas.jpg')} alt="AX Technologies Logo" className="h-10 w-10 rounded-full object-cover ring-1 ring-white/20" />
+                      <span className="font-display font-extrabold text-white">
                         AX <span className="text-[#F97316]">TECH</span>
                       </span>
                     </Link>
@@ -323,7 +329,7 @@ export function SiteHeader() {
                       type="button"
                       onClick={() => setMobileOpen(false)}
                       aria-label="Close Menu"
-                      className="h-9 w-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                      className="h-9 w-9 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:bg-white/10 hover:text-white"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -335,7 +341,7 @@ export function SiteHeader() {
                       onClick={() => setMobileOpen(false)}
                       className={cn(
                         'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold',
-                        currentPath === '/' ? 'bg-blue-50 text-[#0B4FB8]' : 'text-slate-800 hover:bg-slate-100'
+                        currentPath === '/' ? 'bg-sky-500/15 text-sky-300' : 'text-slate-200 hover:bg-white/8'
                       )}
                     >
                       Home
@@ -357,7 +363,6 @@ export function SiteHeader() {
                       routeUrl={routeUrl}
                       onNavigate={() => setMobileOpen(false)}
                     />
-
                     <MobileGroup
                       title="About"
                       active={mobileAccordion === 'about'}
@@ -376,26 +381,26 @@ export function SiteHeader() {
                     />
                   </div>
 
-                  <div className="shrink-0 border-t border-slate-200 p-4 space-y-2.5 bg-slate-50">
+                  <div className="shrink-0 border-t border-white/10 p-4 space-y-2.5 bg-[#050814]">
                     <Link
                       href={routeUrl('/contact')}
                       onClick={() => setMobileOpen(false)}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B4FB8] py-3 text-sm font-bold text-white shadow-md"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] py-3 text-sm font-bold text-white shadow-lg"
                     >
-                      Get in Touch
+                      Get Started <ArrowUpRight className="h-4 w-4" />
                     </Link>
                     <div className="grid grid-cols-2 gap-2">
                       <a
                         href={SITE_INFO.primaryTel}
-                        className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2 text-xs font-bold text-slate-700"
+                        className="flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/5 py-2 text-xs font-bold text-slate-200"
                       >
-                        <Phone className="h-3.5 w-3.5 text-[#0B4FB8]" /> {SITE_INFO.primaryPhoneDisplay}
+                        <Phone className="h-3.5 w-3.5 text-sky-400" /> {SITE_INFO.primaryPhoneDisplay}
                       </a>
                       <a
                         href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-xs font-bold text-emerald-700"
+                        className="flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 py-2 text-xs font-bold text-emerald-300"
                       >
                         <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                       </a>
@@ -432,33 +437,33 @@ function DropdownPanel({
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+          initial={{ opacity: 0, y: 10, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 6, scale: 0.98 }}
-          transition={{ duration: 0.16, ease: 'easeOut' }}
-          className={cn('absolute top-full pt-2 z-50', alignRight ? 'right-0' : 'left-0', widthClass)}
+          exit={{ opacity: 0, y: 6, scale: 0.97 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className={cn('absolute top-full pt-3 z-50', alignRight ? 'right-0' : 'left-0', widthClass)}
         >
-          <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-xl shadow-slate-900/10 backdrop-blur-xl">
+          <div className="rounded-2xl border border-white/12 bg-[#0B1224]/95 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl">
             {items.map((item) => {
               const isActive = !item.external && currentPath === item.href;
               const content = (
                 <>
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0B4FB8] border border-blue-100 group-hover:bg-[#0B4FB8] group-hover:text-white transition-colors">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/12 text-sky-400 border border-sky-400/20 group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
                     <NavIcon name={item.iconName} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-display text-sm font-bold text-slate-900 group-hover:text-[#0B4FB8]">
+                      <span className="font-display text-sm font-bold text-white group-hover:text-sky-300 transition-colors">
                         {item.label}
                       </span>
                       {item.badge && (
-                        <span className="rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                        <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
                           {item.badge}
                         </span>
                       )}
                       {item.external && <ExternalLink className="h-3 w-3 text-slate-400 ml-auto shrink-0" />}
                     </div>
-                    <p className="mt-0.5 text-xs text-slate-500 leading-snug line-clamp-2">{item.description}</p>
+                    <p className="mt-0.5 text-xs text-slate-400 leading-snug line-clamp-2">{item.description}</p>
                   </div>
                 </>
               );
@@ -471,7 +476,7 @@ function DropdownPanel({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="flex items-start gap-3 rounded-xl p-2.5 transition-colors group hover:bg-slate-50"
+                    className="flex items-start gap-3 rounded-xl p-2.5 transition-colors group hover:bg-white/8"
                   >
                     {content}
                   </a>
@@ -485,7 +490,7 @@ function DropdownPanel({
                   onClick={onClose}
                   className={cn(
                     'flex items-start gap-3 rounded-xl p-2.5 transition-colors group',
-                    isActive ? 'bg-blue-50/80' : 'hover:bg-slate-50'
+                    isActive ? 'bg-sky-500/15' : 'hover:bg-white/8'
                   )}
                 >
                   {content}
@@ -515,17 +520,17 @@ function MobileGroup({
   onNavigate: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 overflow-hidden">
+    <div className="rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden">
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-bold text-slate-800"
+        className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-bold text-slate-100"
       >
         <span>{title}</span>
-        <ChevronDown className={cn('h-4 w-4 text-slate-500 transition-transform', active && 'rotate-180')} />
+        <ChevronDown className={cn('h-4 w-4 text-slate-400 transition-transform', active && 'rotate-180 text-sky-400')} />
       </button>
       {active && (
-        <div className="border-t border-slate-200/70 bg-white px-2 py-2 space-y-1">
+        <div className="border-t border-white/10 bg-[#050814]/80 px-2 py-2 space-y-1">
           {items.map((item) =>
             item.external ? (
               <a
@@ -534,20 +539,20 @@ function MobileGroup({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onNavigate}
-                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/8 hover:text-white"
               >
-                <NavIcon name={item.iconName} className="text-[#0B4FB8] shrink-0" />
+                <NavIcon name={item.iconName} className="text-sky-400 shrink-0" />
                 <span className="flex-1 truncate">{item.label}</span>
-                <ExternalLink className="h-3 w-3 text-slate-400" />
+                <ExternalLink className="h-3 w-3 text-slate-500" />
               </a>
             ) : (
               <Link
                 key={item.href + item.label}
                 href={routeUrl(item.href)}
                 onClick={onNavigate}
-                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/8 hover:text-white"
               >
-                <NavIcon name={item.iconName} className="text-[#0B4FB8] shrink-0" />
+                <NavIcon name={item.iconName} className="text-sky-400 shrink-0" />
                 <span className="flex-1 truncate">{item.label}</span>
               </Link>
             )

@@ -6,10 +6,10 @@ import { SITE_INFO } from '@/data/site';
 export default function Contact() {
   return (
     <MainLayout title="Contact AX Technologies Uganda | Bushenyi, Uganda">
-      <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-20">
+      <section className="relative -mt-[78px] pt-[130px] pb-18 sm:pt-[150px] sm:pb-22 overflow-hidden ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-3xl mx-auto">
           <FadeInUp yOffset={16}>
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
               We Solve Real-World Problems With Technology
             </span>
           </FadeInUp>
@@ -19,65 +19,65 @@ export default function Contact() {
             </h1>
           </FadeInUp>
           <FadeInUp delay={0.14}>
-            <p className="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed">
+            <p className="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
               Have an idea? Contact us with any idea and we put it into play. We also actively welcome partnerships with schools, vocational colleges, and institutions across Uganda.
             </p>
           </FadeInUp>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-slate-50">
+      <section className="py-16 sm:py-22 bg-[#050814]">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <FadeInUp direction="right" className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm space-y-6">
+            <FadeInUp direction="right" className="lg:col-span-5 ax-glass-card rounded-3xl p-7 sm:p-8 space-y-6">
               <div>
-                <h2 className="text-2xl font-extrabold text-[#0F172A]">Reach Us Directly</h2>
-                <p className="mt-1.5 text-sm text-slate-600">
+                <h2 className="text-2xl font-extrabold text-white">Reach Us Directly</h2>
+                <p className="mt-1.5 text-sm text-slate-400">
                   We are based in Bushenyi, Western Uganda. Reach out regarding SmartSchool.ug, new software ideas, or partnerships:
                 </p>
               </div>
 
               <div className="space-y-4">
-                <div className="ax-card-hover rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Email Addresses</h3>
                   <div className="mt-1.5 space-y-1 text-sm">
                     <div>
-                      <a href={`mailto:${SITE_INFO.supportEmail}`} className="font-bold text-[#0B4FB8] hover:underline">
+                      <a href={`mailto:${SITE_INFO.supportEmail}`} className="font-bold text-sky-400 hover:underline">
                         {SITE_INFO.supportEmail}
                       </a>{' '}
-                      <span className="text-xs text-slate-500">(Support Desk)</span>
+                      <span className="text-xs text-slate-400">(Support Desk)</span>
                     </div>
                     <div>
-                      <a href={`mailto:${SITE_INFO.infoEmail}`} className="font-semibold text-slate-700 hover:underline">
+                      <a href={`mailto:${SITE_INFO.infoEmail}`} className="font-semibold text-slate-200 hover:underline">
                         {SITE_INFO.infoEmail}
                       </a>{' '}
-                      <span className="text-xs text-slate-500">(Inquiries &amp; Partnerships)</span>
+                      <span className="text-xs text-slate-400">(Inquiries &amp; Partnerships)</span>
                     </div>
                     <div>
-                      <a href={`mailto:${SITE_INFO.gmailEmail}`} className="text-xs text-slate-500 hover:underline">
+                      <a href={`mailto:${SITE_INFO.gmailEmail}`} className="text-xs text-slate-400 hover:underline">
                         {SITE_INFO.gmailEmail}
                       </a>
                     </div>
                   </div>
                 </div>
 
-                <div className="ax-card-hover rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Primary Phone / WhatsApp</h3>
-                  <a href={SITE_INFO.primaryTel} className="mt-1 block text-base font-extrabold text-slate-900 hover:text-[#0B4FB8]">
+                  <a href={SITE_INFO.primaryTel} className="mt-1 block text-base font-extrabold text-white hover:text-sky-400 transition-colors">
                     {SITE_INFO.primaryPhoneDisplay}
                   </a>
                 </div>
 
-                <div className="ax-card-hover rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Secondary Phone</h3>
-                  <a href={SITE_INFO.secondaryTel} className="mt-1 block text-base font-extrabold text-slate-900 hover:text-[#0B4FB8]">
+                  <a href={SITE_INFO.secondaryTel} className="mt-1 block text-base font-extrabold text-white hover:text-sky-400 transition-colors">
                     {SITE_INFO.secondaryPhoneDisplay}
                   </a>
                 </div>
 
-                <div className="ax-card-hover rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Headquarters</h3>
-                  <span className="mt-1 block text-sm font-bold text-slate-800">{SITE_INFO.location}</span>
+                  <span className="mt-1 block text-sm font-bold text-slate-200">{SITE_INFO.location}</span>
                 </div>
               </div>
 
@@ -85,13 +85,13 @@ export default function Contact() {
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/30 bg-emerald-50 py-3 text-sm font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
               >
                 Chat with Us on WhatsApp
               </a>
             </FadeInUp>
 
-            <FadeInUp direction="left" delay={0.1} className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm">
+            <FadeInUp direction="left" delay={0.1} className="lg:col-span-7 rounded-3xl border border-white/15 bg-white p-7 sm:p-8 shadow-2xl text-slate-900">
               <h2 className="text-2xl font-extrabold text-[#0F172A]">Send an Inquiry or Idea</h2>
               <p className="mt-1.5 text-sm text-slate-600 mb-6">
                 Fill out the form below and our engineering team will reply promptly.

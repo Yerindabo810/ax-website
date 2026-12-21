@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { ArrowUpRight } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import {
   AnimatedCounter,
@@ -26,7 +27,8 @@ const CAPABILITIES = [
   {
     badge: 'Android',
     title: 'Mobile Apps',
-    image: 'images/android-mobile-apps.jpg',
+    image: 'images/smartschool-mobile-framed.png',
+    contain: true,
     desc: 'Android companion apps for teachers and staff.',
   },
   {
@@ -42,56 +44,56 @@ export default function Portfolio() {
 
   return (
     <MainLayout title="Mr. Anthony Yerindabo | Founder & Software Developer — AX Technologies Uganda">
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/80 py-14 sm:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-grid-slate" />
-        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl ax-float-slow" />
+      <section className="relative -mt-[78px] pt-[130px] pb-18 sm:pt-[150px] sm:pb-22 overflow-hidden bg-[#050814] border-b border-white/10">
+        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-55" />
+        <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px] ax-float-slow" />
         <div className="relative container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <FadeInUp direction="right" className="lg:col-span-7 space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#0B4FB8]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-xs font-bold text-sky-300">
                 Founder &amp; Lead Software Developer &bull; AX Technologies Uganda
               </span>
 
-              <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] leading-[1.1]">
-                Mr. Anthony <span className="text-[#0B4FB8]">Yerindabo</span>
+              <h1 className="text-4xl sm:text-6xl font-extrabold text-white leading-[1.08]">
+                Mr. Anthony <span className="text-sky-400">Yerindabo</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                Educator turned Software Developer with <strong><AnimatedCounter to={3} suffix="+" /> years of hands-on experience</strong> designing and building reliable <strong>websites, web applications, mobile apps, and desktop applications</strong> for schools, colleges, and enterprises across Uganda.
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                Educator turned Software Developer with <strong className="text-white"><AnimatedCounter to={3} suffix="+" /> years of hands-on experience</strong> designing and building reliable <strong className="text-white">websites, web applications, mobile apps, and desktop applications</strong> for schools, colleges, and enterprises across Uganda.
               </p>
 
               <StaggerGrid className="flex flex-wrap gap-3" stagger={0.07}>
                 <StaggerItem>
-                  <div className="ax-card-hover rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
-                    <strong className="block font-display text-sm font-extrabold text-slate-900">
+                  <div className="ax-glass-card rounded-2xl px-4 py-3">
+                    <strong className="block font-display text-sm font-extrabold text-sky-400">
                       <AnimatedCounter to={3} suffix="+ Years" />
                     </strong>
-                    <span className="text-xs text-slate-500">Software Development</span>
+                    <span className="text-xs text-slate-400">Software Development</span>
                   </div>
                 </StaggerItem>
                 <StaggerItem>
-                  <div className="ax-card-hover rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
-                    <strong className="block font-display text-sm font-extrabold text-slate-900">B.Sc. with Education</strong>
-                    <span className="text-xs text-slate-500">Physics &amp; Math &bull; Muni University</span>
+                  <div className="ax-glass-card rounded-2xl px-4 py-3">
+                    <strong className="block font-display text-sm font-extrabold text-white">B.Sc. with Education</strong>
+                    <span className="text-xs text-slate-400">Physics &amp; Math &bull; Muni University</span>
                   </div>
                 </StaggerItem>
                 <StaggerItem>
-                  <div className="ax-card-hover rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
-                    <strong className="block font-display text-sm font-extrabold text-slate-900">Full Stack</strong>
-                    <span className="text-xs text-slate-500">Web, Mobile &amp; Desktop</span>
+                  <div className="ax-glass-card rounded-2xl px-4 py-3">
+                    <strong className="block font-display text-sm font-extrabold text-emerald-400">Full Stack</strong>
+                    <span className="text-xs text-slate-400">Web, Mobile &amp; Desktop</span>
                   </div>
                 </StaggerItem>
               </StaggerGrid>
 
               <div className="flex flex-wrap gap-3 pt-1">
-                <Link href={routeUrl('/contact')} className="ax-btn-sheen rounded-xl bg-[#0B4FB8] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-blue-800 transition-all hover:-translate-y-0.5">
-                  Discuss Your Project
+                <Link href={routeUrl('/contact')} className="ax-btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.03]">
+                  Discuss Your Project <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <a
                   href={`${SITE_INFO.whatsappBase}?text=Hello%20Mr.%20Anthony%20Yerindabo,%20I%20would%20like%20to%20discuss%20a%20software%20project.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl border border-emerald-600/30 bg-emerald-50 px-6 py-3 text-sm font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
+                  className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-6 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
                 >
                   WhatsApp Direct
                 </a>
@@ -99,14 +101,14 @@ export default function Portfolio() {
             </FadeInUp>
 
             <FadeInUp direction="left" delay={0.12} className="lg:col-span-5 flex flex-col items-center">
-              <div className="ax-card-hover w-full max-w-[360px] rounded-3xl border border-slate-200 bg-white p-3 shadow-xl">
+              <div className="ax-glass-card w-full max-w-[360px] rounded-3xl p-3">
                 <RevealImage
                   src={assetUrl('developer.jpg')}
                   alt="Mr. Anthony Yerindabo - Software Developer & Founder of AX Technologies Uganda"
-                  containerClassName="rounded-2xl"
+                  containerClassName="rounded-2xl border border-white/10"
                   className="w-full aspect-[4/4.4] object-cover object-top"
                 />
-                <div className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white">
+                <div className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#050814] border border-white/10 px-4 py-2.5 text-xs font-bold text-white">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>Bushenyi, Uganda &bull; Available for Projects</span>
                 </div>
@@ -116,62 +118,64 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-slate-50">
+      <section className="py-16 sm:py-22 bg-[#070C1B]">
         <div className="container">
           <FadeInUp blur className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Featured Systems &amp; Work</h2>
-            <p className="mt-2 text-slate-600">Real-world platforms designed, built, and actively maintained under AX Technologies Uganda.</p>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white">Featured Systems &amp; Work</h2>
+            <p className="mt-2 text-slate-400">Real-world platforms designed, built, and actively maintained under AX Technologies Uganda.</p>
           </FadeInUp>
 
-          <div className="space-y-6">
-            <FadeInUp yOffset={28}>
-              <div className="ax-card-hover grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm">
-                <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                  <RevealImage
-                    src={assetUrl('images/smartschool-executive-dashboard.png')}
-                    alt="SmartSchool executive dashboard showing attendance and school fee totals"
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-                <div className="lg:col-span-5 space-y-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0B4FB8]">Web Application &amp; Mobile App</span>
-                  <h3 className="text-2xl font-extrabold text-slate-900">SmartSchool.ug</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Complete multi-school cloud management platform for Primary &amp; Secondary schools featuring automated UNEB/CBC report cards, continuous assessment, fees &amp; Mobile Money tracking, SMS alerts, and an offline-capable staff mobile app.
-                  </p>
-                  <Link href={routeUrl('/systems/smartschool')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors">
-                    Explore SmartSchool.ug &rarr;
-                  </Link>
-                </div>
+          <FadeInUp yOffset={28}>
+            <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-3xl p-6 sm:p-8">
+              <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-white/10 bg-[#050814]">
+                <RevealImage
+                  src={assetUrl('images/smartschool-executive-dashboard.png')}
+                  alt="SmartSchool executive dashboard showing attendance and school fee totals"
+                  className="w-full h-auto object-cover"
+                />
               </div>
-            </FadeInUp>
-          </div>
+              <div className="lg:col-span-5 space-y-4">
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-400">Web Application &amp; Mobile App</span>
+                <h3 className="text-2xl font-extrabold text-white">SmartSchool.ug</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Complete multi-school cloud management platform for Primary &amp; Secondary schools featuring automated UNEB/CBC report cards, continuous assessment, fees &amp; Mobile Money tracking, SMS alerts, and an offline-capable staff mobile app.
+                </p>
+                <Link href={routeUrl('/systems/smartschool')} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 transition-colors">
+                  Explore SmartSchool.ug &rarr;
+                </Link>
+              </div>
+            </div>
+          </FadeInUp>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <section className="py-16 sm:py-22 bg-[#050814] border-y border-white/10">
         <div className="container">
-          <FadeInUp blur className="text-center max-w-xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">What I Build</h2>
-            <p className="mt-2 text-slate-600">Websites, school systems, mobile apps, and offline desktop tools.</p>
+          <FadeInUp blur className="text-center max-w-xl mx-auto mb-12">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white">What I Build</h2>
+            <p className="mt-2 text-slate-400">Websites, school systems, mobile apps, and offline desktop tools.</p>
           </FadeInUp>
 
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CAPABILITIES.map((cap, idx) => (
               <StaggerItem key={cap.title}>
-                <div className="ax-card-hover h-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white">
-                  <RevealImage
-                    src={assetUrl(cap.image)}
-                    alt={cap.title}
-                    delay={idx * 0.06}
-                    className="aspect-video w-full object-cover object-top"
-                  />
+                <div className="ax-glass-card h-full overflow-hidden rounded-2xl">
+                  <div className={cap.contain ? 'bg-gradient-to-br from-[#0F172A] to-[#050814] aspect-video flex items-center justify-center p-3' : ''}>
+                    <RevealImage
+                      src={assetUrl(cap.image)}
+                      alt={cap.title}
+                      delay={idx * 0.06}
+                      transparentBg={!!cap.contain}
+                      containerClassName={cap.contain ? 'h-full flex items-center justify-center' : 'w-full'}
+                      className={cap.contain ? 'h-full w-auto object-contain' : 'aspect-video w-full object-cover object-top'}
+                    />
+                  </div>
                   <div className="p-5">
-                    <span className="inline-block rounded-lg bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-[#0B4FB8] mb-2">
+                    <span className="inline-block rounded-full bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-bold text-sky-300 mb-2">
                       {cap.badge}
                     </span>
-                    <h3 className="text-base font-extrabold text-slate-900">{cap.title}</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-600">{cap.desc}</p>
+                    <h3 className="text-base font-extrabold text-white">{cap.title}</h3>
+                    <p className="mt-1 text-xs sm:text-sm text-slate-400">{cap.desc}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -180,55 +184,55 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-slate-50">
+      <section className="py-16 sm:py-22 bg-[#070C1B]">
         <div className="container space-y-12">
           <FadeInUp blur className="text-center max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Background &amp; Credentials</h2>
-            <p className="mt-2 text-slate-600">Combining strong analytical training in Physics &amp; Mathematics with practical software engineering.</p>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white">Background &amp; Credentials</h2>
+            <p className="mt-2 text-slate-400">Combining strong analytical training in Physics &amp; Mathematics with practical software engineering.</p>
           </FadeInUp>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <FadeInUp direction="right">
-              <div className="ax-card-hover h-full rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-                <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#0B4FB8]">
+              <div className="ax-glass-card h-full rounded-2xl p-7">
+                <span className="inline-flex rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-300">
                   Experience &bull; 3+ Years
                 </span>
-                <h3 className="mt-3 text-xl font-extrabold text-slate-900">Founder &amp; Lead Software Developer</h3>
-                <div className="mt-1 text-sm font-bold text-orange-600">AX Technologies Uganda &bull; Bushenyi, Uganda</div>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                <h3 className="mt-3 text-xl font-extrabold text-white">Founder &amp; Lead Software Developer</h3>
+                <div className="mt-1 text-sm font-bold text-[#F97316]">AX Technologies Uganda &bull; Bushenyi, Uganda</div>
+                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
                   Over the past 3 years, I have architected, deployed, and supported full production systems serving schools, colleges, and enterprises&mdash;handling system design, database architecture, mobile/desktop builds, and on-site staff training.
                 </p>
               </div>
             </FadeInUp>
 
             <FadeInUp direction="left" delay={0.08}>
-              <div className="ax-card-hover h-full rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-                <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#0B4FB8]">
+              <div className="ax-glass-card h-full rounded-2xl p-7">
+                <span className="inline-flex rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-300">
                   University Degree
                 </span>
-                <h3 className="mt-3 text-xl font-extrabold text-slate-900">Bachelor of Science with Education</h3>
-                <div className="mt-1 text-sm font-bold text-orange-600">Physics &amp; Mathematics &bull; Muni University</div>
-                <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                <h3 className="mt-3 text-xl font-extrabold text-white">Bachelor of Science with Education</h3>
+                <div className="mt-1 text-sm font-bold text-[#F97316]">Physics &amp; Mathematics &bull; Muni University</div>
+                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
                   Trained as a Science and Mathematics educator at Muni University. My analytical foundation in Physics and Mathematics directly powers my problem-solving approach&mdash;and gives me firsthand understanding of Ugandan school grading and administration.
                 </p>
               </div>
             </FadeInUp>
           </div>
 
-          <FadeInUp direction="scale" className="rounded-3xl ax-dark-banner p-8 sm:p-12 text-center text-white shadow-xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold">Have a Website, App, or Custom System in Mind?</h2>
-            <p className="mt-3 text-slate-200 max-w-2xl mx-auto">
+          <FadeInUp direction="scale" className="rounded-3xl ax-dark-banner border border-white/10 p-8 sm:p-12 text-center text-white shadow-xl">
+            <h2 className="text-2xl sm:text-4xl font-extrabold">Have a Website, App, or Custom System in Mind?</h2>
+            <p className="mt-3 text-slate-300 max-w-2xl mx-auto">
               Whether you need a professional website, a tailored web application, a mobile app, or desktop software for your institution or business, let&rsquo;s build it right.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3.5">
-              <Link href={routeUrl('/contact')} className="ax-btn-sheen rounded-xl bg-[#F97316] px-6 py-3 text-sm font-bold text-white hover:bg-orange-600 transition-all hover:-translate-y-0.5">
+              <Link href={routeUrl('/contact')} className="ax-btn-sheen rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.03]">
                 Send an Inquiry
               </Link>
               <a
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20Mr.%20Anthony%20Yerindabo,%20I%20would%20like%20to%20inquire%20about%20software%20development.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20 transition-all hover:-translate-y-0.5"
+                className="rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20 transition-all"
               >
                 Chat on WhatsApp
               </a>

@@ -35,10 +35,10 @@ export default function About() {
 
   return (
     <MainLayout title="About AX Technologies Uganda | Bushenyi">
-      <section className="relative overflow-hidden ax-dark-banner py-14 sm:py-18">
+      <section className="relative -mt-[78px] pt-[130px] pb-18 sm:pt-[150px] sm:pb-22 overflow-hidden ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-3xl mx-auto">
           <FadeInUp yOffset={16}>
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
               Bushenyi, Western Uganda
             </span>
           </FadeInUp>
@@ -48,77 +48,77 @@ export default function About() {
             </h1>
           </FadeInUp>
           <FadeInUp delay={0.14}>
-            <p className="mt-3 text-slate-200 text-base sm:text-lg">
+            <p className="mt-3 text-slate-300 text-base sm:text-lg">
               Software engineered in Uganda for schools, colleges, and growing institutions.
             </p>
           </FadeInUp>
         </div>
       </section>
 
-      <section className="py-14 sm:py-18 bg-white">
+      <section className="py-16 sm:py-22 bg-[#050814]">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <FadeInUp direction="right" className="lg:col-span-6 space-y-5">
-              <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B4FB8]">
+              <span className="inline-flex rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
                 Built for Uganda
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
                 Real Workflows, Zero Guesswork
               </h2>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-slate-300 leading-relaxed">
                 Founded by {SITE_INFO.founderName} in Bushenyi, AX Technologies builds systems around UNEB CBC grading, SchoolPay fee sync, boarding operations, and daily school routines.
               </p>
 
               <StaggerGrid className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1" stagger={0.07}>
                 <StaggerItem>
-                  <div className="ax-card-hover rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-center">
-                    <div className="font-display text-2xl font-extrabold text-[#0B4FB8]">
+                  <div className="ax-glass-card rounded-xl p-3.5 text-center">
+                    <div className="font-display text-2xl font-extrabold text-sky-400">
                       <AnimatedCounter to={15} suffix="+" />
                     </div>
-                    <div className="text-[11px] font-bold text-slate-600">Schools</div>
+                    <div className="text-[11px] font-bold text-slate-400">Schools</div>
                   </div>
                 </StaggerItem>
                 <StaggerItem>
-                  <div className="ax-card-hover rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-center">
+                  <div className="ax-glass-card rounded-xl p-3.5 text-center">
                     <div className="font-display text-2xl font-extrabold text-[#F97316]">
                       <AnimatedCounter to={90} suffix=" Days" />
                     </div>
-                    <div className="text-[11px] font-bold text-slate-600">Grace Window</div>
+                    <div className="text-[11px] font-bold text-slate-400">Grace Window</div>
                   </div>
                 </StaggerItem>
                 <StaggerItem>
-                  <div className="ax-card-hover rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-center">
-                    <div className="font-display text-2xl font-extrabold text-emerald-600">Daily</div>
-                    <div className="text-[11px] font-bold text-slate-600">Backups</div>
+                  <div className="ax-glass-card rounded-xl p-3.5 text-center">
+                    <div className="font-display text-2xl font-extrabold text-emerald-400">Daily</div>
+                    <div className="text-[11px] font-bold text-slate-400">Backups</div>
                   </div>
                 </StaggerItem>
                 <StaggerItem>
-                  <div className="ax-card-hover rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-center">
-                    <div className="font-display text-2xl font-extrabold text-[#0F172A]">Bushenyi</div>
-                    <div className="text-[11px] font-bold text-slate-600">Uganda HQ</div>
+                  <div className="ax-glass-card rounded-xl p-3.5 text-center">
+                    <div className="font-display text-2xl font-extrabold text-white">Bushenyi</div>
+                    <div className="text-[11px] font-bold text-slate-400">Uganda HQ</div>
                   </div>
                 </StaggerItem>
               </StaggerGrid>
 
               <div className="pt-2 flex flex-wrap gap-3">
-                <Link href={routeUrl('/portfolio')} className="ax-btn-sheen rounded-xl bg-[#0F172A] px-5 py-3 text-sm font-bold text-white hover:bg-slate-800 transition-all hover:-translate-y-0.5">
+                <Link href={routeUrl('/portfolio')} className="ax-btn-sheen rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 hover:bg-sky-50 transition-all hover:-translate-y-0.5">
                   Meet the Founder
                 </Link>
-                <Link href={routeUrl('/systems')} className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors">
+                <Link href={routeUrl('/systems')} className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors">
                   Explore Systems
                 </Link>
               </div>
             </FadeInUp>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm sm:col-span-2">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B1224] shadow-2xl sm:col-span-2">
                 <RevealImage
                   src={assetUrl('images/custom-software-devices.jpg')}
                   alt="AX Technologies custom software platforms"
                   className="aspect-video w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B1224] shadow-2xl">
                 <RevealImage
                   src={assetUrl('images/tech-partnership-meeting.jpg')}
                   alt="Partnership briefing with school directors"
@@ -126,7 +126,7 @@ export default function About() {
                   className="aspect-video w-full object-cover object-top"
                 />
               </div>
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B1224] shadow-2xl">
                 <RevealImage
                   src={assetUrl('images/vocational-computer-lab.jpg')}
                   alt="Students learning in computer lab"
@@ -137,12 +137,12 @@ export default function About() {
             </div>
           </div>
 
-          <StaggerGrid className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <StaggerGrid className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {GUARANTEES.map((item) => (
               <StaggerItem key={item.title}>
-                <div className="ax-card-hover h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">{item.title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-600">{item.desc}</p>
+                <div className="ax-glass-card h-full rounded-2xl p-6">
+                  <h3 className="text-base font-extrabold text-white">{item.title}</h3>
+                  <p className="mt-1.5 text-sm text-slate-400">{item.desc}</p>
                 </div>
               </StaggerItem>
             ))}

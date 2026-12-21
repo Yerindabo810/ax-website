@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { Check } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import {
   FadeInUp,
@@ -23,7 +24,8 @@ const SERVICES = [
     badge: 'Android Apps',
     title: 'Android & Offline Mobile Apps',
     desc: 'Practical Android apps built for teachers and field staff—ready for low-connectivity areas.',
-    image: 'images/android-mobile-apps.jpg',
+    image: 'images/smartschool-mobile-framed.png',
+    contain: true,
     points: ['Official Android APK apps', 'Works smoothly on low mobile data', 'Automatic cloud sync'],
   },
   {
@@ -56,10 +58,10 @@ export default function Services() {
 
   return (
     <MainLayout title="Software Services & Partnerships | AX Technologies Uganda">
-      <section className="relative overflow-hidden ax-dark-banner py-14 sm:py-18">
+      <section className="relative -mt-[78px] pt-[130px] pb-18 sm:pt-[150px] sm:pb-22 overflow-hidden ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-3xl mx-auto">
           <FadeInUp yOffset={16}>
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
               What We Build
             </span>
           </FadeInUp>
@@ -69,42 +71,44 @@ export default function Services() {
             </h1>
           </FadeInUp>
           <FadeInUp delay={0.14}>
-            <p className="mt-3 text-slate-200 text-base sm:text-lg">
+            <p className="mt-3 text-slate-300 text-base sm:text-lg">
               Custom web systems, Android apps, school websites, and software partnerships across Uganda.
             </p>
           </FadeInUp>
         </div>
       </section>
 
-      <section className="py-14 sm:py-18 bg-slate-50">
+      <section className="py-16 sm:py-22 bg-[#050814]">
         <div className="container">
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {SERVICES.map((srv, idx) => (
               <StaggerItem key={srv.id}>
                 <div
                   id={srv.id}
-                  className="ax-card-hover h-full scroll-mt-24 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col"
+                  className="ax-glass-card h-full scroll-mt-28 overflow-hidden rounded-3xl flex flex-col"
                 >
-                  <div className="relative block w-full overflow-hidden bg-slate-100">
+                  <div className={srv.contain ? 'relative block w-full overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] h-64 flex items-center justify-center p-4' : 'relative block w-full overflow-hidden bg-[#070B18]'}>
                     <RevealImage
                       src={assetUrl(srv.image)}
                       alt={srv.title}
                       delay={idx * 0.06}
-                      className="aspect-video w-full object-cover object-top"
+                      transparentBg={!!srv.contain}
+                      containerClassName={srv.contain ? 'h-full flex items-center justify-center' : 'w-full'}
+                      className={srv.contain ? 'h-full w-auto object-contain drop-shadow-2xl' : 'aspect-video w-full object-cover object-top'}
                     />
-                    <span className="absolute top-3 left-3 z-20 rounded-full bg-slate-900/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">
+                    <span className="absolute top-3 left-3 z-20 rounded-full bg-[#050814]/85 border border-white/15 px-3 py-1 text-xs font-bold text-sky-300 backdrop-blur">
                       {srv.badge}
                     </span>
                   </div>
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
-                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">{srv.title}</h2>
-                      <p className="mt-2 text-sm text-slate-600">{srv.desc}</p>
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-white">{srv.title}</h2>
+                      <p className="mt-2 text-sm text-slate-400">{srv.desc}</p>
                     </div>
-                    <ul className="mt-4 space-y-1.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+                    <ul className="mt-5 space-y-2 text-sm text-slate-200 border-t border-white/10 pt-4">
                       {srv.points.map((pt) => (
-                        <li key={pt} className="flex items-center gap-2">
-                          <span className="text-emerald-600 font-bold">&#10003;</span>
+                        <li key={pt} className="flex items-center gap-2.5">
+                          <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -115,39 +119,39 @@ export default function Services() {
             ))}
           </StaggerGrid>
 
-          <div className="mt-16">
-            <FadeInUp blur className="text-center max-w-xl mx-auto mb-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F97316]">How We Work</span>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Four Clear Steps</h2>
+          <div className="mt-20">
+            <FadeInUp blur className="text-center max-w-xl mx-auto mb-10">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#F97316]">How We Work</span>
+              <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Four Clear Steps</h2>
             </FadeInUp>
 
             <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {PROCESS.map((item) => (
                 <StaggerItem key={item.step}>
-                  <div className="ax-card-hover h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                    <div className="font-display text-3xl font-extrabold text-[#0B4FB8]/30">{item.step}</div>
-                    <h3 className="mt-2 text-lg font-extrabold text-slate-900">{item.title}</h3>
-                    <p className="mt-1.5 text-sm text-slate-600">{item.text}</p>
+                  <div className="ax-glass-card h-full rounded-2xl p-6">
+                    <div className="font-display text-3xl font-extrabold text-sky-400/50">{item.step}</div>
+                    <h3 className="mt-2 text-lg font-extrabold text-white">{item.title}</h3>
+                    <p className="mt-1.5 text-sm text-slate-400">{item.text}</p>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerGrid>
           </div>
 
-          <FadeInUp direction="scale" className="mt-14 rounded-3xl ax-dark-banner p-8 sm:p-10 text-center text-white">
-            <h2 className="text-2xl sm:text-3xl font-extrabold">Ready to Build Your System?</h2>
-            <p className="mt-2 text-slate-300 max-w-lg mx-auto text-sm sm:text-base">
+          <FadeInUp direction="scale" className="mt-16 rounded-3xl ax-dark-banner border border-white/10 p-8 sm:p-12 text-center text-white">
+            <h2 className="text-2xl sm:text-4xl font-extrabold">Ready to Build Your System?</h2>
+            <p className="mt-2.5 text-slate-300 max-w-lg mx-auto text-sm sm:text-base">
               Speak directly with {SITE_INFO.founderName} in Bushenyi.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3.5">
-              <Link href={routeUrl('/contact')} className="ax-btn-sheen rounded-xl bg-[#F97316] px-6 py-3 text-sm font-bold text-white hover:bg-orange-600 transition-all hover:-translate-y-0.5">
+            <div className="mt-7 flex flex-wrap justify-center gap-3.5">
+              <Link href={routeUrl('/contact')} className="ax-btn-sheen rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.03]">
                 Start Inquiry
               </Link>
               <a
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies,%20I%20would%20like%20to%20discuss%20a%20project.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-500/30 transition-all hover:-translate-y-0.5"
+                className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-6 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
               >
                 WhatsApp ({SITE_INFO.primaryPhoneDisplay})
               </a>

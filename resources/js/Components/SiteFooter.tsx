@@ -6,31 +6,32 @@ export function SiteFooter() {
   const { routeUrl, assetUrl } = useRoutes();
 
   return (
-    <footer className="bg-[#0F172A] text-slate-300 border-t border-slate-800 mt-auto">
-      <div className="container py-16">
+    <footer className="bg-[#040711] text-slate-400 border-t border-white/10 mt-auto relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-40" />
+      <div className="container relative py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
             <Link href={routeUrl('/')} className="inline-flex items-center gap-3 group">
               <img
                 src={assetUrl('ax-logo.png')}
                 alt="AX Technologies Uganda Logo"
-                className="h-11 w-11 rounded-xl bg-white/5 p-1 object-contain"
+                className="h-11 w-11 rounded-xl bg-white/10 p-1 object-contain border border-white/10"
               />
               <div className="font-display text-base font-extrabold tracking-tight text-white">
-                AX <span className="text-[#F97316]">TECHNOLOGIES</span> UGANDA
+                AX <span className="text-[#F97316]">TECHNOLOGIES</span>
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              Professional web application development and enterprise software systems engineered in Bushenyi, Western Uganda.
+              Enterprise web application development, cloud school ERPs, and custom software engineered in Bushenyi, Western Uganda.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-[#F97316]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300">
+              <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
               {SITE_INFO.location}
             </div>
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">
+            <h4 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-200 mb-4">
               Products &amp; Portals
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -41,7 +42,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">
+            <h4 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-200 mb-4">
               Company &amp; Links
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -55,12 +56,12 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">
+            <h4 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-200 mb-4">
               Direct Contact
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <a href={`mailto:${SITE_INFO.supportEmail}`} className="text-slate-200 hover:text-white transition-colors">
+                <a href={`mailto:${SITE_INFO.supportEmail}`} className="text-slate-200 hover:text-sky-300 transition-colors">
                   {SITE_INFO.supportEmail}
                 </a>
               </li>
@@ -75,7 +76,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={SITE_INFO.primaryTel} className="text-white font-semibold hover:text-orange-400 transition-colors">
+                <a href={SITE_INFO.primaryTel} className="text-white font-semibold hover:text-[#F97316] transition-colors">
                   {SITE_INFO.primaryPhoneDisplay} (Calls / WhatsApp)
                 </a>
               </li>
@@ -88,7 +89,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>&copy; 2026 {SITE_INFO.company}. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <Link href={routeUrl('/privacy-policy')} className="hover:text-white underline underline-offset-4 transition-colors">

@@ -300,11 +300,12 @@ export const GALLERY_SCREENS: Array<{
     note: 'Track student payments, print receipts, and monitor termly balances effortlessly.',
   },
   {
-    src: 'images/android-mobile-apps.jpg',
-    title: 'Android & Offline Companion Apps',
-    label: 'Android Companion Apps',
+    src: 'images/smartschool-mobile-framed.png',
+    title: 'SmartSchool Android App — Full Framed Mobile Interface',
+    label: 'SmartSchool Android App',
     badge: 'Android APK',
-    note: 'Fast Android app for parents, teachers, and school leaders on the go.',
+    note: 'Fast Android app for parents, teachers, and school leaders with live results, marks, and instant notices.',
+    contain: true,
   },
   {
     src: 'images/school-websites-showcase.jpg',
