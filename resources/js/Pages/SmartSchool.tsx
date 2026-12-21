@@ -16,28 +16,28 @@ export default function SmartSchool() {
 
   return (
     <MainLayout title="SmartSchool.ug | Primary & Secondary School Management System Uganda">
-      <section className="relative -mt-[78px] pt-[130px] pb-20 sm:pt-[150px] sm:pb-24 overflow-hidden ax-dark-banner border-b border-white/10">
+      <section className="relative -mt-[78px] pt-[108px] pb-14 sm:pt-[150px] sm:pb-24 overflow-x-clip ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-4xl mx-auto">
-          <FadeInUp yOffset={16}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
+          <FadeInUp immediate yOffset={16}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-orange-300">
               EdTech Cloud ERP &bull; Primary &amp; Secondary Schools
             </span>
           </FadeInUp>
 
-          <FadeInUp delay={0.08} blur>
-            <h1 className="mt-5 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight">
+          <FadeInUp immediate delay={0.08} blur>
+            <h1 className="mt-4 sm:mt-5 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight">
               <span className="text-sky-400">Smart</span><span className="text-[#F97316]">School</span><span className="text-white">.ug</span>
             </h1>
           </FadeInUp>
 
-          <FadeInUp delay={0.14}>
-            <p className="mt-4 text-slate-300 text-base sm:text-lg max-w-xl mx-auto">
+          <FadeInUp immediate delay={0.14}>
+            <p className="mt-3 sm:mt-4 text-slate-300 text-sm sm:text-lg max-w-xl mx-auto">
               UNEB CBC grading, QR report cards, fees tracking, and parent SMS in one unified cloud school portal.
             </p>
           </FadeInUp>
 
-          <FadeInUp delay={0.2}>
-            <div className="mt-9 flex flex-wrap justify-center gap-3.5">
+          <FadeInUp immediate delay={0.2}>
+            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5">
               <a
                 href="https://school.axtechnologies.net/"
                 className="ax-btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/35 hover:scale-[1.03] transition-all"
@@ -62,16 +62,16 @@ export default function SmartSchool() {
         </div>
       </section>
 
-      <section className="py-20 bg-[#050814] border-b border-white/10">
+      <section className="py-14 sm:py-20 bg-[#050814] border-b border-white/10 overflow-x-clip">
         <div className="container">
-          <FadeInUp blur className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14 gap-4">
-            <div className="inline-flex items-center gap-4 flex-wrap justify-center">
-              <img src={assetUrl('logo.png?v=c0dde1dc')} alt="SmartSchool.ug Logo" className="h-16 w-16 object-contain rounded-2xl border border-white/15 p-1.5 bg-white" />
-              <div className="text-left">
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+          <FadeInUp blur className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-14 gap-4">
+            <div className="inline-flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
+              <img src={assetUrl('logo.png?v=c0dde1dc')} alt="SmartSchool.ug Logo" className="h-14 w-14 sm:h-16 sm:w-16 object-contain rounded-2xl border border-white/15 p-1.5 bg-white" />
+              <div className="text-center sm:text-left">
+                <h2 className="text-xl sm:text-3xl font-extrabold text-white">
                   <span className="text-sky-400">Smart</span><span className="text-[#F97316]">School</span><span className="text-white">.ug</span> &mdash; Complete School Management
                 </h2>
-                <p className="text-sm font-semibold text-slate-400">Tailored for Ugandan Primary &amp; Secondary Curricula</p>
+                <p className="text-xs sm:text-sm font-semibold text-slate-400">Tailored for Ugandan Primary &amp; Secondary Curricula</p>
               </div>
             </div>
 
@@ -88,12 +88,12 @@ export default function SmartSchool() {
           <div className="space-y-8">
             {/* Showcase 1: Dashboard Overview */}
             <FadeInUp yOffset={30}>
-              <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center rounded-3xl p-6 sm:p-8">
-                <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-white/10 bg-[#070B18]">
+              <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8">
+                <div className="lg:col-span-7 overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-[#070B18]">
                   <RevealImage
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool.ug Dashboard"
-                    className="w-full h-[260px] sm:h-[340px] lg:h-[400px] object-cover object-top"
+                    className="w-full h-auto sm:h-[340px] lg:h-[400px] object-contain sm:object-cover sm:object-top"
                   />
                 </div>
                 <FadeInUp direction="left" delay={0.1} className="lg:col-span-5 space-y-4">
@@ -117,30 +117,30 @@ export default function SmartSchool() {
 
             {/* Showcase 2: CBC & UNEB Report Cards */}
             <FadeInUp yOffset={30}>
-              <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center rounded-3xl p-6 sm:p-8">
+              <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8">
                 <FadeInUp direction="right" delay={0.1} className="lg:col-span-5 order-2 lg:order-1 space-y-4">
                   <span className="inline-flex rounded-full bg-orange-500/15 border border-orange-400/30 px-3 py-1 text-xs font-bold text-orange-300">
                     UNEB &amp; CBC Ready
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                  <h3 className="text-xl sm:text-3xl font-extrabold text-white">
                     Official Report Cards
                   </h3>
                   <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                     Generate clean, print-ready A4 PDF report cards for Primary, O-Level CBC, and A-Level in one click—no manual calculations.
                   </p>
-                  <ul className="space-y-2.5 text-sm text-slate-200">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-200">
                     <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Automatic grading, divisions, and teacher comments</li>
                     <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Built-in QR code for instant report verification</li>
                     <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Bulk printing for whole classes and streams</li>
                   </ul>
                 </FadeInUp>
-                <div className="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] flex items-center justify-center p-5">
+                <div className="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] flex items-center justify-center p-3 sm:p-5">
                   <RevealImage
                     src={assetUrl('images/smartschool-report-card-student.jpg')}
                     alt="Student holding SmartSchool.ug official CBC report card"
                     transparentBg
-                    containerClassName="flex items-center justify-center"
-                    className="h-[280px] sm:h-[360px] lg:h-[420px] w-auto rounded-xl object-contain shadow-2xl"
+                    containerClassName="flex items-center justify-center w-full"
+                    className="max-h-[300px] sm:max-h-none sm:h-[360px] lg:h-[420px] max-w-full w-auto rounded-xl object-contain shadow-2xl"
                   />
                 </div>
               </div>
@@ -148,16 +148,16 @@ export default function SmartSchool() {
 
             {/* Showcase 3: SmartSchool Android App */}
             <FadeInUp yOffset={30}>
-              <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center rounded-3xl p-6 sm:p-8">
-                <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224] via-[#0F1C3A] to-[#050814] flex items-center justify-center py-8 px-4">
-                  <ParallaxFloat offset={18}>
+              <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8">
+                <div className="lg:col-span-7 overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224] via-[#0F1C3A] to-[#050814] flex items-center justify-center py-5 sm:py-8 px-3 sm:px-4">
+                  <ParallaxFloat offset={14}>
                     <RevealImage
                       src={assetUrl('images/smartschool-mobile-framed.png')}
                       alt="SmartSchool Android App framed mobile preview"
                       transparentBg
                       hoverZoom={false}
                       containerClassName="flex items-center justify-center overflow-visible"
-                      className="h-[460px] sm:h-[520px] lg:h-[560px] w-auto object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.85)] ax-float-slow"
+                      className="h-[340px] sm:h-[500px] lg:h-[560px] max-w-full w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)]"
                     />
                   </ParallaxFloat>
                 </div>

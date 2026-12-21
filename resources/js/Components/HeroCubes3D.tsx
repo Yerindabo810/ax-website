@@ -195,14 +195,15 @@ export function HeroCubes3D() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       aria-hidden="true"
-      className="relative w-full h-[360px] sm:h-[440px] lg:h-[520px] select-none"
+      className="relative w-full h-[270px] sm:h-[400px] lg:h-[520px] overflow-hidden select-none"
       style={{
         perspective: '1200px',
         background:
           'radial-gradient(circle at 52% 48%, rgba(56,189,248,0.18) 0%, rgba(37,99,235,0.08) 38%, transparent 68%), radial-gradient(circle at 76% 24%, rgba(249,115,22,0.14) 0%, transparent 45%)',
       }}
     >
-      {/* Interactive tilted 3D scene */}
+      {/* Interactive tilted 3D scene (scaled down cleanly on mobile phones) */}
+      <div className="w-full h-full scale-[0.68] sm:scale-[0.88] lg:scale-100 origin-center" style={{ transformStyle: 'preserve-3d' }}>
       <motion.div
         style={{
           rotateX: tiltX,
@@ -277,6 +278,7 @@ export function HeroCubes3D() {
           <GlassCube3D key={cube.id} spec={cube} />
         ))}
       </motion.div>
+      </div>
     </div>
   );
 }

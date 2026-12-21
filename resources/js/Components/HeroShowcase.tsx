@@ -82,59 +82,59 @@ export function HeroShowcase() {
   const { assetUrl } = useRoutes();
 
   return (
-    <div className="space-y-12 sm:space-y-16">
+    <div className="space-y-8 sm:space-y-14 lg:space-y-16">
       {SHOWCASE_ROWS.map((row, idx) => {
         const imageRight = idx % 2 === 1;
 
         return (
           <div
             key={row.id}
-            className="ax-glass-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden"
+            className="ax-glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center overflow-hidden"
           >
             {/* Image Column */}
-            <div className={imageRight ? 'lg:col-span-7 lg:order-2' : 'lg:col-span-7 lg:order-1'}>
+            <div className={imageRight ? 'lg:col-span-7 lg:order-2 min-w-0' : 'lg:col-span-7 lg:order-1 min-w-0'}>
               {row.browserFrame ? (
-                <div className="rounded-2xl border border-white/15 bg-[#0B1224]/95 p-2 shadow-[0_28px_70px_rgba(0,0,0,0.75)] ring-1 ring-sky-400/15">
-                  <div className="flex items-center gap-3 rounded-t-xl border-b border-white/10 bg-[#0F172A] px-3.5 py-2">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
+                <div className="rounded-xl sm:rounded-2xl border border-white/15 bg-[#0B1224]/95 p-1.5 sm:p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-sky-400/15">
+                  <div className="flex items-center gap-2 sm:gap-3 rounded-t-lg sm:rounded-t-xl border-b border-white/10 bg-[#0F172A] px-2.5 sm:px-3.5 py-1.5 sm:py-2">
+                    <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-rose-400/90" />
+                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-amber-400/90" />
+                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-400/90" />
                     </div>
-                    <div className="flex flex-1 items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-3 py-1 text-[11px] font-medium text-slate-300 truncate">
-                      <Lock className="h-3 w-3 text-emerald-400 shrink-0" />
+                    <div className="flex flex-1 min-w-0 items-center gap-1.5 sm:gap-2 rounded-md sm:rounded-lg border border-white/10 bg-black/40 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-medium text-slate-300 truncate">
+                      <Lock className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-emerald-400 shrink-0" />
                       <span className="truncate">{row.url}</span>
                     </div>
                   </div>
-                  <div className="overflow-hidden rounded-b-xl bg-[#050814]">
+                  <div className="overflow-hidden rounded-b-lg sm:rounded-b-xl bg-[#050814]">
                     <RevealImage
                       src={assetUrl(row.image)}
                       alt={row.alt}
-                      className="w-full h-[250px] sm:h-[340px] lg:h-[390px] object-cover object-top"
+                      className="w-full h-auto sm:h-[340px] lg:h-[390px] object-contain sm:object-cover sm:object-top"
                     />
                   </div>
                 </div>
               ) : row.isPhone ? (
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224] via-[#0F1D3D] to-[#050814] flex items-center justify-center py-8 px-4">
-                  <ParallaxFloat offset={18}>
+                <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224] via-[#0F1D3D] to-[#050814] flex items-center justify-center py-5 sm:py-8 px-3 sm:px-4">
+                  <ParallaxFloat offset={14}>
                     <RevealImage
                       src={assetUrl(row.image)}
                       alt={row.alt}
                       transparentBg
                       hoverZoom={false}
                       containerClassName="flex items-center justify-center overflow-visible"
-                      className="h-[440px] sm:h-[500px] lg:h-[540px] w-auto object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.85)]"
+                      className="h-[340px] sm:h-[480px] lg:h-[540px] max-w-full w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)]"
                     />
                   </ParallaxFloat>
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] flex items-center justify-center p-5">
+                <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] flex items-center justify-center p-3 sm:p-5">
                   <RevealImage
                     src={assetUrl(row.image)}
                     alt={row.alt}
                     transparentBg
-                    containerClassName="flex items-center justify-center"
-                    className="h-[280px] sm:h-[360px] lg:h-[420px] w-auto rounded-xl object-contain shadow-2xl"
+                    containerClassName="flex items-center justify-center w-full"
+                    className="max-h-[300px] sm:max-h-none sm:h-[360px] lg:h-[420px] max-w-full w-auto rounded-xl object-contain shadow-2xl"
                   />
                 </div>
               )}
@@ -144,19 +144,19 @@ export function HeroShowcase() {
             <FadeInUp
               direction={imageRight ? 'right' : 'left'}
               delay={0.08}
-              className={imageRight ? 'lg:col-span-5 lg:order-1 space-y-5' : 'lg:col-span-5 lg:order-2 space-y-5'}
+              className={imageRight ? 'lg:col-span-5 lg:order-1 space-y-4 sm:space-y-5 min-w-0' : 'lg:col-span-5 lg:order-2 space-y-4 sm:space-y-5 min-w-0'}
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
                 <span className="font-display text-xs font-extrabold tracking-[0.2em] text-slate-500">
                   0{idx + 1}
                 </span>
-                <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${row.tagColor}`}>
+                <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] sm:text-xs font-bold ${row.tagColor}`}>
                   <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
                   {row.tag}
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
                 {row.title}
               </h3>
 
@@ -164,10 +164,10 @@ export function HeroShowcase() {
                 {row.description}
               </p>
 
-              <ul className="space-y-2.5 pt-1 text-sm text-slate-200">
+              <ul className="space-y-2 sm:space-y-2.5 pt-1 text-xs sm:text-sm text-slate-200">
                 {row.points.map((pt) => (
-                  <li key={pt} className="flex items-center gap-2.5">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
+                  <li key={pt} className="flex items-start sm:items-center gap-2.5">
+                    <span className="mt-0.5 sm:mt-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
                       <Check className="h-3.5 w-3.5" />
                     </span>
                     <span>{pt}</span>

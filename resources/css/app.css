@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  html, body {
     scroll-behavior: smooth;
     background-color: #050814;
     color: #f8fafc;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {

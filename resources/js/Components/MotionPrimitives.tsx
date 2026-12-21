@@ -75,9 +75,9 @@ export function FadeInUp({
 
   if (direction === 'up') initialState.y = yOffset;
   else if (direction === 'down') initialState.y = -yOffset;
-  else if (direction === 'left') initialState.x = 42;
-  else if (direction === 'right') initialState.x = -42;
-  else if (direction === 'scale') initialState.scale = 0.93;
+  else if (direction === 'left') initialState.x = 24;
+  else if (direction === 'right') initialState.x = -24;
+  else if (direction === 'scale') initialState.scale = 0.94;
 
   if (blur) initialState.filter = 'blur(6px)';
 
@@ -214,7 +214,7 @@ export function RevealImage({
       viewport={{ once, amount: 0.16 }}
       transition={{ duration: 0.72, delay, ease: EASE_OUT_EXPO }}
       className={cn(
-        'relative overflow-hidden group/img will-change-transform',
+        'relative max-w-full overflow-hidden group/img will-change-transform',
         !transparentBg && 'bg-[#0B1224]',
         containerClassName
       )}

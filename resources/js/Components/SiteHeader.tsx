@@ -118,24 +118,24 @@ export function SiteHeader() {
       >
         <div
           className={cn(
-            'pointer-events-auto mx-auto max-w-7xl flex h-[62px] sm:h-[66px] items-center justify-between gap-2 sm:gap-4 rounded-full px-4 sm:px-5 border backdrop-blur-2xl transition-all duration-300',
+            'pointer-events-auto mx-auto max-w-7xl flex h-[58px] sm:h-[66px] items-center justify-between gap-2 sm:gap-4 rounded-full px-3 sm:px-5 border backdrop-blur-2xl transition-all duration-300',
             scrolled
               ? 'bg-[#090E1E]/90 border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.65)]'
               : 'bg-[#090E1E]/72 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
           )}
         >
           {/* Brand */}
-          <Link href={routeUrl('/')} className="flex items-center gap-2.5 shrink-0 group">
+          <Link href={routeUrl('/')} className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group">
             <img
               src={assetUrl('images/ax-logo-christmas.jpg')}
               alt="AX Technologies Uganda Logo"
-              className="h-9 w-9 rounded-full object-cover ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105"
+              className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full object-cover ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="leading-none">
-              <div className="font-display text-sm sm:text-base font-extrabold tracking-tight text-white">
+            <div className="leading-none min-w-0">
+              <div className="font-display text-[13px] sm:text-base font-extrabold tracking-tight text-white truncate">
                 AX <span className="text-[#F97316]">TECHNOLOGIES</span>
               </div>
-              <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <div className="mt-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
                 Uganda
               </div>
             </div>

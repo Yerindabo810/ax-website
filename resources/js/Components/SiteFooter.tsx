@@ -8,8 +8,8 @@ export function SiteFooter() {
   return (
     <footer className="bg-[#040711] text-slate-400 border-t border-white/10 mt-auto relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-40" />
-      <div className="container relative py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="container relative py-12 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           <div className="space-y-4">
             <Link href={routeUrl('/')} className="inline-flex items-center gap-3 group">
               <img
@@ -59,7 +59,7 @@ export function SiteFooter() {
             <h4 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-200 mb-4">
               Direct Contact
             </h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-slate-400 break-all sm:break-normal">
               <li>
                 <a href={`mailto:${SITE_INFO.supportEmail}`} className="text-slate-200 hover:text-sky-300 transition-colors">
                   {SITE_INFO.supportEmail}
@@ -75,12 +75,12 @@ export function SiteFooter() {
                   {SITE_INFO.gmailEmail}
                 </a>
               </li>
-              <li>
+              <li className="break-normal">
                 <a href={SITE_INFO.primaryTel} className="text-white font-semibold hover:text-[#F97316] transition-colors">
                   {SITE_INFO.primaryPhoneDisplay} (Calls / WhatsApp)
                 </a>
               </li>
-              <li>
+              <li className="break-normal">
                 <a href={SITE_INFO.secondaryTel} className="hover:text-white transition-colors">
                   {SITE_INFO.secondaryPhoneDisplay}
                 </a>
@@ -89,7 +89,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-8 sm:mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
           <div>&copy; 2026 {SITE_INFO.company}. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <Link href={routeUrl('/privacy-policy')} className="hover:text-white underline underline-offset-4 transition-colors">

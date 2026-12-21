@@ -25,33 +25,33 @@ export default function TermsOfService() {
       title="Terms of Service | AX Technologies Uganda"
       whatsappMessage="Hello AX Technologies Uganda, I have an inquiry regarding your Terms of Service."
     >
-      <section className="relative overflow-hidden ax-dark-banner py-14 sm:py-18">
+      <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[140px] sm:pb-18 overflow-x-clip ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+          <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-300">
             Institutional Master Service Agreement
           </span>
-          <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">Terms of Service</h1>
-          <p className="mt-3 text-slate-200 text-sm sm:text-base">
+          <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white">Terms of Service</h1>
+          <p className="mt-3 text-slate-200 text-xs sm:text-base">
             Last Revised: October 2026 &bull; Governing Law: Republic of Uganda
           </p>
         </div>
       </section>
 
-      <section className="py-14 sm:py-18 bg-slate-50">
+      <section className="py-10 sm:py-16 bg-[#050814] overflow-x-clip">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <aside className="hidden lg:block lg:col-span-3 sticky top-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            <aside className="hidden lg:block lg:col-span-3 sticky top-24 rounded-2xl border border-white/10 bg-[#0B1224] p-5 shadow-lg">
               <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Agreement Sections</div>
               <nav className="space-y-1.5">
                 {SECTIONS.map((s) => (
-                  <a key={s.id} href={`#${s.id}`} className="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-[#0B4FB8]">
+                  <a key={s.id} href={`#${s.id}`} className="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-sky-300 transition-colors">
                     {s.label}
                   </a>
                 ))}
               </nav>
             </aside>
 
-            <article className="lg:col-span-9 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm space-y-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <article className="lg:col-span-9 rounded-2xl sm:rounded-3xl border border-white/15 bg-white p-5 sm:p-10 shadow-2xl space-y-5 sm:space-y-6 text-slate-600 text-sm sm:text-base leading-relaxed break-words">
               <p>
                 Welcome to <strong>AX Technologies Uganda</strong>. These Terms of Service ("Terms", "Agreement") constitute a legally binding contractual agreement between the subscriber &mdash; whether an educational institution, multi-campus college, or corporate entity ("Subscriber", "Client", "You") &mdash; and <strong>AX Technologies Uganda</strong> ("Company", "We", "Us"), situated in Bushenyi, Uganda.
               </p>
