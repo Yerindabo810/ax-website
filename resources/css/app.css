@@ -120,22 +120,22 @@
   animation: ax-float-reverse 8.5s ease-in-out infinite;
 }
 
-/* Infinite 360-degree 3D Glass Cube Rotations (gimbal-free GPU-composited) */
+/* Infinite 360-degree 3D Glass Cube Rotations (gimbal-free balanced 3-axis isometric spins) */
 @keyframes ax-cube-spin-1 {
   0% {
-    transform: rotateX(24deg) rotateY(0deg);
+    transform: rotate3d(0.85, 1, 0.25, 0deg);
   }
   100% {
-    transform: rotateX(24deg) rotateY(360deg);
+    transform: rotate3d(0.85, 1, 0.25, 360deg);
   }
 }
 
 @keyframes ax-cube-spin-2 {
   0% {
-    transform: rotateX(-22deg) rotateY(360deg);
+    transform: rotate3d(-0.75, 1, -0.2, 0deg);
   }
   100% {
-    transform: rotateX(-22deg) rotateY(0deg);
+    transform: rotate3d(-0.75, 1, -0.2, 360deg);
   }
 }
 

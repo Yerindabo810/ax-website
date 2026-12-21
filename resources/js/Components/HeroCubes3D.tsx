@@ -14,9 +14,9 @@ interface CubeSpec {
 const CUBES: CubeSpec[] = [
   {
     id: 'main-prism',
-    size: 124,
+    size: 112,
     x: '52%',
-    y: '36%',
+    y: '42%',
     spinClass: 'ax-cube-spin-1',
     accent: 'prism',
   },
@@ -120,16 +120,17 @@ const ACCENT_STYLES: Record<
   },
 };
 
-function GlassCube3D({ spec }: { spec: CubeSpec }) {
-  const half = spec.size / 2;
+function GlassCube3D({ spec, scaleFactor }: { spec: CubeSpec; scaleFactor: number }) {
+  const size = Math.round((spec.size * scaleFactor) / 2) * 2; // Guaranteed even integer px so half is exact!
+  const half = size / 2;
   const palette = ACCENT_STYLES[spec.accent];
 
   const faceBase: React.CSSProperties = {
     position: 'absolute',
     top: 0,
     left: 0,
-    width: spec.size,
-    height: spec.size,
+    width: size,
+    height: size,
     background: palette.bg,
     border: `1px solid ${palette.border}`,
     boxShadow: palette.innerGlow,
@@ -145,21 +146,22 @@ function GlassCube3D({ spec }: { spec: CubeSpec }) {
         position: 'absolute',
         left: spec.x,
         top: spec.y,
-        width: spec.size,
-        height: spec.size,
+        width: size,
+        height: size,
         marginLeft: -half,
         marginTop: -half,
         transformStyle: 'preserve-3d',
       }}
     >
-      {/* Pure GPU-composited 360-degree rotating 3D cube (zero backdrop-filter thrashing) */}
+      {/* Pure GPU-composited 360-degree rotating 3D cube with exact integer dimensions */}
       <div
         className={spec.spinClass}
         style={{
           position: 'relative',
-          width: spec.size,
-          height: spec.size,
+          width: size,
+          height: size,
           transformStyle: 'preserve-3d',
+          transformOrigin: 'center center',
           willChange: 'transform',
           animationDelay: spec.delay || '0s',
         }}
@@ -177,8 +179,19 @@ function GlassCube3D({ spec }: { spec: CubeSpec }) {
 
 export function HeroCubes3D() {
   const stageRef = React.useRef<HTMLDivElement | null>(null);
+  const [scaleFactor, setScaleFactor] = React.useState(1);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+
+  React.useEffect(() => {
+    const updateScale = () => {
+      const w = window.innerWidth;
+      setScaleFactor(w < 640 ? 0.7 : w < 1024 ? 0.88 : 1);
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale, { passive: true });
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
 
   const tiltX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), {
     stiffness: 90,
@@ -207,15 +220,14 @@ export function HeroCubes3D() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       aria-hidden="true"
-      className="relative w-full h-[270px] sm:h-[400px] lg:h-[520px] overflow-hidden select-none"
+      className="relative w-full h-[300px] sm:h-[420px] lg:h-[520px] overflow-visible select-none"
       style={{
-        perspective: '1200px',
+        perspective: '2400px',
         background:
-          'radial-gradient(circle at 52% 48%, rgba(56,189,248,0.18) 0%, rgba(37,99,235,0.08) 38%, transparent 68%), radial-gradient(circle at 76% 24%, rgba(249,115,22,0.14) 0%, transparent 45%)',
+          'radial-gradient(circle at 52% 48%, rgba(56,189,248,0.16) 0%, rgba(37,99,235,0.07) 38%, transparent 68%), radial-gradient(circle at 76% 24%, rgba(249,115,22,0.12) 0%, transparent 45%)',
       }}
     >
-      {/* Interactive tilted 3D scene (uniform scale3d keeps all 6 cube faces tightly joined on mobile & tablet) */}
-      <div className="w-full h-full origin-center ax-cubes-stage-scale" style={{ transformStyle: 'preserve-3d' }}>
+      {/* Interactive tilted 3D scene directly under perspective for true equal cube geometry */}
       <motion.div
         style={{
           rotateX: tiltX,
@@ -256,10 +268,9 @@ export function HeroCubes3D() {
 
         {/* Real 3D Infinitely Rotating 360-Degree Glass Cubes */}
         {CUBES.map((cube) => (
-          <GlassCube3D key={cube.id} spec={cube} />
+          <GlassCube3D key={cube.id} spec={cube} scaleFactor={scaleFactor} />
         ))}
       </motion.div>
-      </div>
     </div>
   );
 }
