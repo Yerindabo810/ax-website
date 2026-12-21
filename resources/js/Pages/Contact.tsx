@@ -91,9 +91,9 @@ export default function Contact() {
               </a>
             </FadeInUp>
 
-            <FadeInUp direction="left" delay={0.1} className="lg:col-span-7 rounded-2xl sm:rounded-3xl border border-white/15 bg-white p-5 sm:p-8 shadow-2xl text-slate-900">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Send an Inquiry or Idea</h2>
-              <p className="mt-1.5 text-sm text-slate-600 mb-5 sm:mb-6">
+            <FadeInUp direction="left" delay={0.1} className="lg:col-span-7 ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl text-white">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white">Send an Inquiry or Idea</h2>
+              <p className="mt-1.5 text-sm text-slate-400 mb-5 sm:mb-6">
                 Fill out the form below and our engineering team will reply promptly.
               </p>
               <ContactForm />

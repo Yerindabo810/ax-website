@@ -73,7 +73,7 @@ export function ContactForm() {
       <input type="text" name="ax_website_hp_trap" tabIndex={-1} autoComplete="off" className="hidden" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+          <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
             Your Full Name *
           </label>
           <input
@@ -82,12 +82,12 @@ export function ContactForm() {
             name="name"
             required
             placeholder="e.g. Alex Mugisha"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0B4FB8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+          <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
             Email Address *
           </label>
           <input
@@ -96,12 +96,12 @@ export function ContactForm() {
             name="email"
             required
             placeholder="e.g. alex@example.com"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0B4FB8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+          <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
             Phone / WhatsApp Number
           </label>
           <input
@@ -109,30 +109,30 @@ export function ContactForm() {
             id="phone"
             name="phone"
             placeholder="e.g. 0772 000 000"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0B4FB8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+          <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
             Select Inquiry Type
           </label>
           <select
             id="service"
             name="service"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0B4FB8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22] px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           >
-            <option value="I Have An Idea - Put It Into Play">I Have An Idea &bull; Put It Into Play</option>
-            <option value="Strategic Partnership Proposal">Strategic Partnership Proposal</option>
-            <option value="SmartSchool.ug Onboarding">SmartSchool.ug (School ERP)</option>
-            <option value="Custom Web App Development">Custom Web Application Development</option>
-            <option value="General Inquiry">General Inquiry</option>
+            <option value="I Have An Idea - Put It Into Play" className="bg-[#080F22] text-white">I Have An Idea &bull; Put It Into Play</option>
+            <option value="Strategic Partnership Proposal" className="bg-[#080F22] text-white">Strategic Partnership Proposal</option>
+            <option value="SmartSchool.ug Onboarding" className="bg-[#080F22] text-white">SmartSchool.ug (School ERP)</option>
+            <option value="Custom Web App Development" className="bg-[#080F22] text-white">Custom Web Application Development</option>
+            <option value="General Inquiry" className="bg-[#080F22] text-white">General Inquiry</option>
           </select>
         </div>
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+        <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
           Message *
         </label>
         <textarea
@@ -141,14 +141,14 @@ export function ContactForm() {
           rows={5}
           required
           placeholder="Tell us about your school, institution, or custom project requirements..."
-          className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0B4FB8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0B4FB8] to-[#1D4ED8] py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/15 transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60"
+        className="ax-btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#1D4ED8] py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.4)] transition-all hover:scale-[1.01] disabled:opacity-60"
       >
         {submitting ? (
           <>
@@ -167,14 +167,14 @@ export function ContactForm() {
           className={cn(
             'flex items-start gap-2.5 rounded-xl border p-4 text-sm',
             status.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-rose-200 bg-rose-50 text-rose-900'
+              ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
+              : 'border-rose-400/35 bg-rose-500/15 text-rose-200'
           )}
         >
           {status.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
           ) : (
-            <AlertCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+            <AlertCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
           )}
           <div>
             {status.type === 'success' ? (
