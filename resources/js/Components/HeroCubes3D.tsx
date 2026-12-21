@@ -57,6 +57,15 @@ const CUBES: CubeSpec[] = [
     delay: '-5s',
   },
   {
+    id: 'base-prism',
+    size: 86,
+    x: '50%',
+    y: '73%',
+    spinClass: 'ax-cube-spin-4',
+    accent: 'cyan',
+    delay: '-3s',
+  },
+  {
     id: 'mini-1',
     size: 36,
     x: '87%',
@@ -216,37 +225,6 @@ export function HeroCubes3D() {
         }}
         className="relative w-full h-full"
       >
-        {/* Layered Rotating Isometric Glass Platform Stack */}
-        <div
-          className="pointer-events-none absolute left-1/2 top-[68%] -translate-x-1/2 -translate-y-1/2"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {[0, 1, 2, 3].map((layer) => {
-            const dim = 206 - layer * 18;
-            return (
-              <div
-                key={layer}
-                className="ax-plate-spin"
-                style={{
-                  position: 'absolute',
-                  width: dim,
-                  height: dim,
-                  left: -dim / 2,
-                  top: -dim / 2 - layer * 17,
-                  borderRadius: 22,
-                  background:
-                    layer % 2 === 0
-                      ? 'linear-gradient(135deg, rgba(56,189,248,0.16), rgba(15,23,42,0.38), rgba(52,211,153,0.16))'
-                      : 'linear-gradient(135deg, rgba(249,115,22,0.13), rgba(15,23,42,0.38), rgba(56,189,248,0.18))',
-                  border: '1px solid rgba(186, 230, 253, 0.3)',
-                  willChange: 'transform',
-                  animationDelay: `${-layer * 3}s`,
-                }}
-              />
-            );
-          })}
-        </div>
-
         {/* Metallic Chrome Floating Orbs */}
         <div
           className="pointer-events-none absolute left-[18%] top-[42%] h-12 w-12 rounded-full ax-float-slow"
