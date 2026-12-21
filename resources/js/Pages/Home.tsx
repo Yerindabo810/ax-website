@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import { HeroShowcase } from '@/Components/HeroShowcase';
 import { PartnerMarquee } from '@/Components/PartnerMarquee';
-import { SystemRolesShowcase } from '@/Components/SystemRolesShowcase';
 import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
 import { GALLERY_SCREENS, SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
@@ -169,9 +168,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* SYSTEM ROLES & CAPABILITIES */}
-      <SystemRolesShowcase id="system-roles" compactHeader />
 
       {/* PRODUCTION INTERFACES GALLERY */}
       <section className="py-20 bg-white border-y border-slate-200/80">

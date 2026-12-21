@@ -1,7 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
-import { SystemRolesShowcase } from '@/Components/SystemRolesShowcase';
 import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
 
@@ -157,9 +156,7 @@ export default function SmartSchool() {
         </div>
       </section>
 
-      <SystemRolesShowcase id="smartschool-roles" />
-
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-16 sm:py-20 bg-slate-50">
         <div className="container">
           <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-sm">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Get Your School Onboarded Today</h2>
