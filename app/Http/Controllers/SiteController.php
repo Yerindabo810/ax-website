@@ -133,4 +133,9 @@ class SiteController extends Controller
     {
         return view('poster');
     }
+
+    public function resume()
+    {
+        return view('resume');
+    }
 }

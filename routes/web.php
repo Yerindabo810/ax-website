@@ -12,6 +12,7 @@ Route::get('/services', [SiteController::class, 'services'])->name('services');
 Route::redirect('/pricing', '/systems/smartschool', 301);
 Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::get('/portfolio', [SiteController::class, 'portfolio'])->name('portfolio');
+Route::get('/resume', [SiteController::class, 'resume'])->name('resume');
 Route::get('/downloads', [SiteController::class, 'downloads'])->name('downloads');
 Route::get('/contact', [SiteController::class, 'contact'])->name('contact');
 Route::post('/contact', [InquiryController::class, 'store'])->name('contact.submit');
