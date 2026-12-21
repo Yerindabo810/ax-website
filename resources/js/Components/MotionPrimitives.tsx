@@ -64,29 +64,25 @@ export function FadeInUp({
   children,
   className,
   delay = 0,
-  duration = 0.68,
-  yOffset = 34,
+  duration = 0.56,
+  yOffset = 28,
   direction = 'up',
-  blur = false,
   once = false,
   immediate = false,
 }: RevealProps) {
-  const initialState: Record<string, number | string> = { opacity: 0 };
+  const initialState: Record<string, number> = { opacity: 0 };
 
   if (direction === 'up') initialState.y = yOffset;
   else if (direction === 'down') initialState.y = -yOffset;
-  else if (direction === 'left') initialState.x = 24;
-  else if (direction === 'right') initialState.x = -24;
-  else if (direction === 'scale') initialState.scale = 0.94;
-
-  if (blur) initialState.filter = 'blur(6px)';
+  else if (direction === 'left') initialState.x = 22;
+  else if (direction === 'right') initialState.x = -22;
+  else if (direction === 'scale') initialState.scale = 0.96;
 
   const visibleState = {
     opacity: 1,
     x: 0,
     y: 0,
     scale: 1,
-    filter: 'blur(0px)',
   };
 
   if (immediate) {
@@ -209,10 +205,10 @@ export function RevealImage({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 42, scale: 0.94, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-      viewport={{ once, amount: 0.16 }}
-      transition={{ duration: 0.72, delay, ease: EASE_OUT_EXPO }}
+      initial={{ opacity: 0, y: 28, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once, amount: 0.14 }}
+      transition={{ duration: 0.58, delay, ease: EASE_OUT_EXPO }}
       className={cn(
         'relative max-w-full overflow-hidden group/img will-change-transform',
         !transparentBg && 'bg-[#0B1224]',
@@ -236,10 +232,10 @@ export function RevealImage({
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
         className={cn(
-          'transition-all duration-700 ease-out will-change-transform',
+          'transition-all duration-500 ease-out will-change-transform',
           loaded
-            ? 'opacity-100 scale-100 blur-0'
-            : 'opacity-0 scale-[1.05] blur-md',
+            ? 'opacity-100 scale-100'
+            : 'opacity-0 scale-[1.03]',
           hoverZoom && 'group-hover/img:scale-[1.035]',
           className
         )}

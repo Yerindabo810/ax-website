@@ -21,8 +21,16 @@ export default function Home() {
     <MainLayout title="AX Technologies Uganda | Web Application Development & Software Systems">
       {/* FULL-BLEED CINEMATIC DARK TECH HERO */}
       <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[144px] sm:pb-24 overflow-x-clip bg-transparent">
-        <div className="pointer-events-none absolute -top-32 left-1/4 h-[340px] sm:h-[420px] w-[340px] sm:w-[420px] rounded-full bg-blue-600/18 blur-[120px] ax-float-slow" />
-        <div className="pointer-events-none absolute bottom-0 right-1/4 h-[260px] sm:h-[340px] w-[260px] sm:w-[340px] rounded-full bg-orange-500/14 blur-[110px] ax-float-reverse" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/4 h-[380px] w-[380px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0) 70%)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-1/4 h-[320px] w-[320px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.14) 0%, rgba(249,115,22,0) 70%)' }}
+        />
 
         <div className="pointer-events-none hidden xl:block absolute inset-y-0 left-10 w-px bg-white/10" />
         <div className="pointer-events-none hidden xl:block absolute inset-y-0 right-10 w-px bg-white/10" />
@@ -31,7 +39,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
             <div className="lg:col-span-6 xl:col-span-7 py-2 sm:py-8">
               <FadeInUp immediate yOffset={16} duration={0.55}>
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-sky-300 backdrop-blur-md">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-sky-300">
                   <Sparkles className="h-3.5 w-3.5 text-[#F97316] shrink-0" />
                   Cloud Software Engineering &bull; Bushenyi, Uganda
                 </span>
@@ -68,7 +76,7 @@ export default function Home() {
 
                   <Link
                     href={routeUrl('/contact')}
-                    className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:border-sky-400/50 hover:bg-white/10"
+                    className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white transition-all hover:border-sky-400/50 hover:bg-white/10"
                   >
                     <span>Book a Demo</span>
                     <ArrowRight className="h-4 w-4 text-sky-400 transition-transform duration-200 group-hover:translate-x-1" />
@@ -97,13 +105,13 @@ export default function Home() {
             stagger={0.08}
           >
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
+              <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-[#F97316]">SmartSchool</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Flagship Cloud ERP</div>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
+              <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-sky-400">
                   <AnimatedCounter to={15} suffix="+" />
                 </div>
@@ -111,13 +119,13 @@ export default function Home() {
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
+              <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-emerald-400">CBC &amp; UNEB</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Primary, O &amp; A-Level</div>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
+              <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-white">Bushenyi</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Uganda HQ &amp; Support</div>
               </div>
@@ -180,7 +188,7 @@ export default function Home() {
                     alt="SmartSchool.ug Dashboard Preview"
                     className="w-full h-auto sm:h-64 object-contain sm:object-cover sm:object-top"
                   />
-                  <span className="absolute bottom-2.5 left-2.5 z-20 rounded-lg bg-[#050814]/85 border border-white/15 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
+                  <span className="absolute bottom-2.5 left-2.5 z-20 rounded-lg bg-[#050814]/90 border border-white/15 px-2.5 py-1 text-[11px] font-bold text-white">
                     Executive Dashboard
                   </span>
                 </div>
@@ -373,7 +381,7 @@ export default function Home() {
               href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda,%20we%20are%20interested%20in%20your%20software%20systems.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur hover:bg-white/20 transition-all"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition-all"
             >
               WhatsApp ({SITE_INFO.primaryPhoneDisplay})
             </a>

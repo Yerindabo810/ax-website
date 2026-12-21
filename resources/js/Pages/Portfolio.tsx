@@ -46,7 +46,11 @@ export default function Portfolio() {
   return (
     <MainLayout title="Mr. Anthony Yerindabo | Founder & Software Developer — AX Technologies Uganda">
       <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[150px] sm:pb-22 overflow-x-clip bg-transparent border-b border-white/10">
-        <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-600/18 blur-[120px] ax-float-slow" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0) 70%)' }}
+        />
         <div className="relative container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <FadeInUp immediate direction="right" className="lg:col-span-7 space-y-5 sm:space-y-6">

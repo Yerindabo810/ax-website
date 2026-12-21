@@ -56,16 +56,14 @@
   color: #ffffff;
 }
 
-/* Dark enterprise translucent glass panel so diagonal waves stay visible behind cards */
+/* Dark enterprise translucent glass panel (no backdrop-filter so waves & scroll stay locked 60fps) */
 .ax-glass-card {
-  background: linear-gradient(180deg, rgba(13, 21, 42, 0.38) 0%, rgba(7, 12, 26, 0.50) 100%);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: linear-gradient(180deg, rgba(11, 18, 38, 0.54) 0%, rgba(6, 11, 24, 0.66) 100%);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.32s ease,
-              box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ax-glass-card:hover {
