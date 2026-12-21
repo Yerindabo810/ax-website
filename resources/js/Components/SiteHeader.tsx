@@ -58,10 +58,15 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [mobileAccordion, setMobileAccordion] = React.useState<DropdownKey>('products');
   const [portalTarget, setPortalTarget] = React.useState<HTMLElement | null>(null);
+  const [scrolled, setScrolled] = React.useState(false);
   const headerRef = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
     setPortalTarget(document.body);
+    const onScroll = () => setScrolled(window.scrollY > 14);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   React.useEffect(() => {
@@ -108,7 +113,12 @@ export function SiteHeader() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl shadow-[0_1px_12px_rgba(15,23,42,0.04)]"
+        className={cn(
+          'sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300',
+          scrolled
+            ? 'border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.08)]'
+            : 'border-slate-200/70 bg-white/85 shadow-[0_1px_10px_rgba(15,23,42,0.03)]'
+        )}
       >
         <div className="container flex h-[70px] sm:h-[74px] items-center justify-between gap-2 sm:gap-4">
         {/* Brand */}

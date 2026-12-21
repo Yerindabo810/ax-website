@@ -1,6 +1,11 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
-import { FadeInUp } from '@/Components/MotionPrimitives';
+import {
+  FadeInUp,
+  RevealImage,
+  StaggerGrid,
+  StaggerItem,
+} from '@/Components/MotionPrimitives';
 import { useRoutes } from '@/lib/utils';
 
 export default function Downloads() {
@@ -10,30 +15,34 @@ export default function Downloads() {
     <MainLayout title="Downloads, Android APK & Brochures | AX Technologies Uganda">
       <section className="relative overflow-hidden ax-dark-banner py-14 sm:py-18">
         <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
-            Official Resources
-          </span>
-          <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
-            Downloads &amp; <span className="text-[#F97316]">Brochures</span>
-          </h1>
-          <p className="mt-3 text-slate-200 text-base sm:text-lg">
-            Android installers, printable company posters, and live web portal links.
-          </p>
+          <FadeInUp yOffset={16}>
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+              Official Resources
+            </span>
+          </FadeInUp>
+          <FadeInUp delay={0.08} blur>
+            <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
+              Downloads &amp; <span className="text-[#F97316]">Brochures</span>
+            </h1>
+          </FadeInUp>
+          <FadeInUp delay={0.14}>
+            <p className="mt-3 text-slate-200 text-base sm:text-lg">
+              Android installers, printable company posters, and live web portal links.
+            </p>
+          </FadeInUp>
         </div>
       </section>
 
       <section className="py-14 sm:py-18 bg-slate-50">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <FadeInUp>
-              <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="overflow-hidden bg-slate-100">
-                  <img
-                    src={assetUrl('images/android-mobile-apps.jpg')}
-                    alt="SmartSchool Android App"
-                    className="aspect-video w-full object-cover"
-                  />
-                </div>
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <StaggerItem>
+              <div className="ax-card-hover flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <RevealImage
+                  src={assetUrl('images/android-mobile-apps.jpg')}
+                  alt="SmartSchool Android App"
+                  className="aspect-video w-full object-cover"
+                />
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="inline-flex rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-bold text-teal-700">
@@ -48,7 +57,7 @@ export default function Downloads() {
                     <a
                       href="https://school.axtechnologies.net/download-app"
                       download="SmartSchool.apk"
-                      className="flex w-full items-center justify-center rounded-xl bg-teal-600 py-3 text-sm font-bold text-white shadow-sm hover:bg-teal-700"
+                      className="ax-btn-sheen flex w-full items-center justify-center rounded-xl bg-teal-600 py-3 text-sm font-bold text-white shadow-sm hover:bg-teal-700 transition-all hover:-translate-y-0.5"
                     >
                       Download SmartSchool.apk
                     </a>
@@ -58,17 +67,16 @@ export default function Downloads() {
                   </div>
                 </div>
               </div>
-            </FadeInUp>
+            </StaggerItem>
 
-            <FadeInUp delay={0.08}>
-              <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="overflow-hidden bg-slate-100">
-                  <img
-                    src={assetUrl('images/brochure-flyer-mockup.jpg')}
-                    alt="AX Technologies Company Flyer"
-                    className="aspect-video w-full object-cover"
-                  />
-                </div>
+            <StaggerItem>
+              <div className="ax-card-hover flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <RevealImage
+                  src={assetUrl('images/brochure-flyer-mockup.jpg')}
+                  alt="AX Technologies Company Flyer"
+                  delay={0.08}
+                  className="aspect-video w-full object-cover"
+                />
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="inline-flex rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-bold text-orange-700">
@@ -82,24 +90,23 @@ export default function Downloads() {
                   <div className="mt-5 flex flex-col gap-2">
                     <a
                       href={routeUrl('/poster')}
-                      className="flex w-full items-center justify-center rounded-xl bg-[#0F172A] py-3 text-sm font-bold text-white hover:bg-slate-800"
+                      className="ax-btn-sheen flex w-full items-center justify-center rounded-xl bg-[#0F172A] py-3 text-sm font-bold text-white hover:bg-slate-800 transition-all hover:-translate-y-0.5"
                     >
                       Open Printable Poster / PDF
                     </a>
                   </div>
                 </div>
               </div>
-            </FadeInUp>
+            </StaggerItem>
 
-            <FadeInUp delay={0.16}>
-              <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="overflow-hidden bg-slate-100">
-                  <img
-                    src={assetUrl('images/smartschool-executive-dashboard.png')}
-                    alt="Quick Portal Access"
-                    className="aspect-video w-full object-cover object-top"
-                  />
-                </div>
+            <StaggerItem>
+              <div className="ax-card-hover flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <RevealImage
+                  src={assetUrl('images/smartschool-executive-dashboard.png')}
+                  alt="Quick Portal Access"
+                  delay={0.14}
+                  className="aspect-video w-full object-cover object-top"
+                />
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="inline-flex rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#0B4FB8]">
@@ -111,17 +118,17 @@ export default function Downloads() {
                     </p>
                   </div>
                   <div className="mt-5 space-y-2">
-                    <a href="https://school.axtechnologies.net/" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100">
+                    <a href="https://school.axtechnologies.net/" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100 transition-colors">
                       school.axtechnologies.net (SmartSchool.ug) &rarr;
                     </a>
-                    <a href="https://school.axtechnologies.net/register-school" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100">
+                    <a href="https://school.axtechnologies.net/register-school" className="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100 transition-colors">
                       Register Your School on SmartSchool.ug &rarr;
                     </a>
                   </div>
                 </div>
               </div>
-            </FadeInUp>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </section>
     </MainLayout>

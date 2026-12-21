@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
-import { FadeInUp } from '@/Components/MotionPrimitives';
+import { FadeInUp, RevealImage } from '@/Components/MotionPrimitives';
 import { useRoutes } from '@/lib/utils';
 
 export default function Systems() {
@@ -10,33 +10,39 @@ export default function Systems() {
     <MainLayout title="Enterprise Systems & Software Products | AX Technologies Uganda">
       <section className="relative overflow-hidden ax-dark-banner py-16 sm:py-20">
         <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
-            Production &amp; Enterprise Platforms
-          </span>
-          <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
-            Our Software <span className="text-[#F97316]">Systems</span>
-          </h1>
-          <p className="mt-3 text-slate-200 text-base sm:text-lg">
-            SmartSchool.ug and custom software systems built in Bushenyi, Uganda.
-          </p>
+          <FadeInUp yOffset={16}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+              Production &amp; Enterprise Platforms
+            </span>
+          </FadeInUp>
+          <FadeInUp delay={0.08} blur>
+            <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
+              Our Software <span className="text-[#F97316]">Systems</span>
+            </h1>
+          </FadeInUp>
+          <FadeInUp delay={0.14}>
+            <p className="mt-3 text-slate-200 text-base sm:text-lg">
+              SmartSchool.ug and custom software systems built in Bushenyi, Uganda.
+            </p>
+          </FadeInUp>
         </div>
       </section>
 
       <section className="py-16 sm:py-20 bg-slate-50">
         <div className="container space-y-8">
-          <FadeInUp>
-            <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+          <FadeInUp yOffset={30}>
+            <article className="ax-card-hover grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
               <div className="lg:col-span-5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700 mb-3">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live in Production
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live in Production
                 </span>
                 <div className="relative block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                  <img
+                  <RevealImage
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool.ug Dashboard Preview"
                     className="aspect-video w-full object-cover object-top"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-lg bg-slate-900/85 px-3 py-1 text-xs font-bold text-white">
+                  <span className="absolute bottom-3 left-3 z-20 rounded-lg bg-slate-900/85 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                     Portal Dashboard
                   </span>
                 </div>
@@ -44,7 +50,7 @@ export default function Systems() {
 
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex items-center gap-4">
-                  <img src={assetUrl('logo.png?v=c0dde1dc')} alt="SmartSchool.ug Logo" className="h-14 w-14 rounded-2xl border border-slate-200 bg-slate-50 p-1.5 object-contain" />
+                  <img src={assetUrl('logo.png?v=c0dde1dc')} alt="SmartSchool.ug Logo" className="h-14 w-14 rounded-2xl border border-slate-200 bg-slate-50 p-1.5 object-contain transition-transform duration-300 hover:scale-105" />
                   <div>
                     <h2 className="text-2xl font-extrabold">
                       <span className="text-[#003399]">Smart</span><span className="text-[#c2182b]">School</span><span className="text-[#003399]">.ug</span>
@@ -62,10 +68,10 @@ export default function Systems() {
                   <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Parent SMS notification gateway</li>
                 </ul>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a href="https://school.axtechnologies.net/" className="inline-flex flex-1 min-w-[200px] items-center justify-center rounded-xl bg-[#0B4FB8] px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-blue-800 transition-colors">
+                  <a href="https://school.axtechnologies.net/" className="ax-btn-sheen inline-flex flex-1 min-w-[200px] items-center justify-center rounded-xl bg-[#0B4FB8] px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-blue-800 transition-all hover:-translate-y-0.5">
                     Open SmartSchool Portal &rarr;
                   </a>
-                  <Link href={routeUrl('/systems/smartschool')} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100">
+                  <Link href={routeUrl('/systems/smartschool')} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors">
                     Details
                   </Link>
                 </div>
@@ -73,42 +79,44 @@ export default function Systems() {
             </article>
           </FadeInUp>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
-              <div className="md:col-span-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                <img
-                  src={assetUrl('images/custom-software-devices.jpg')}
-                  alt="Custom web and mobile software preview"
-                  className="aspect-video w-full object-cover"
-                />
-              </div>
-              <div className="md:col-span-8 space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
-                  Custom Software
-                </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                  Need a Custom Web Portal or Android App?
-                </h2>
-                <p className="text-sm text-slate-600">
-                  We build tailored websites, Android apps, and office portals for schools and businesses across Uganda.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-1">
-                  <Link
-                    href={routeUrl('/services')}
-                    className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
-                  >
-                    Explore Services
-                  </Link>
-                  <Link
-                    href={routeUrl('/contact')}
-                    className="rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
-                  >
-                    Request Custom System
-                  </Link>
+          <FadeInUp delay={0.08} yOffset={28}>
+            <div className="ax-card-hover rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+              <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+                <div className="md:col-span-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                  <RevealImage
+                    src={assetUrl('images/custom-software-devices.jpg')}
+                    alt="Custom web and mobile software preview"
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
+                <div className="md:col-span-8 space-y-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                    Custom Software
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    Need a Custom Web Portal or Android App?
+                  </h2>
+                  <p className="text-sm text-slate-600">
+                    We build tailored websites, Android apps, and office portals for schools and businesses across Uganda.
+                  </p>
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    <Link
+                      href={routeUrl('/services')}
+                      className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors"
+                    >
+                      Explore Services
+                    </Link>
+                    <Link
+                      href={routeUrl('/contact')}
+                      className="ax-btn-sheen rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800 transition-all hover:-translate-y-0.5"
+                    >
+                      Request Custom System
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </FadeInUp>
         </div>
       </section>
     </MainLayout>

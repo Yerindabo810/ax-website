@@ -27,13 +27,119 @@
 }
 
 .ax-dark-banner {
+  position: relative;
   background-color: #0f172a;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.24), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(249, 115, 22, 0.2), transparent 44%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
     linear-gradient(135deg, #0f172a 0%, #0f2043 52%, #0b4fb8 100%);
-  background-size: 36px 36px, 36px 36px, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
   color: #ffffff;
+}
+
+/* Progressive shimmer skeleton while images load */
+@keyframes ax-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ax-shimmer {
+  background: linear-gradient(
+    110deg,
+    #e2e8f0 25%,
+    #f8fafc 45%,
+    #e2e8f0 65%
+  );
+  background-size: 220% 100%;
+  animation: ax-shimmer 1.55s ease-in-out infinite;
+}
+
+/* Subtle ambient orb & mockup float animations */
+@keyframes ax-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes ax-float-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+.ax-float-slow {
+  animation: ax-float-slow 7s ease-in-out infinite;
+}
+
+.ax-float-reverse {
+  animation: ax-float-reverse 8.5s ease-in-out infinite;
+}
+
+/* Animated gradient text */
+@keyframes ax-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.ax-gradient-text {
+  background-size: 200% auto;
+  animation: ax-gradient-shift 6s ease infinite;
+}
+
+/* Subtle sheen sweep on primary CTA buttons */
+.ax-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.ax-btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ax-btn-sheen:hover::after {
+  left: 145%;
+}
+
+/* Tactile card hover elevation */
+.ax-card-hover {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+.ax-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px -16px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(11, 79, 184, 0.08);
+  border-color: rgba(11, 79, 184, 0.25);
 }
 
 .marquee-container:hover .marquee-track {
@@ -41,7 +147,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .ax-shimmer,
+  .ax-float-slow,
+  .ax-float-reverse,
+  .ax-gradient-text {
     animation: none !important;
+  }
+  .ax-card-hover:hover {
+    transform: none !important;
   }
 }

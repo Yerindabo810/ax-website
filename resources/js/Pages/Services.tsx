@@ -1,6 +1,11 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
-import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
+import {
+  FadeInUp,
+  RevealImage,
+  StaggerGrid,
+  StaggerItem,
+} from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
 
@@ -53,34 +58,41 @@ export default function Services() {
     <MainLayout title="Software Services & Partnerships | AX Technologies Uganda">
       <section className="relative overflow-hidden ax-dark-banner py-14 sm:py-18">
         <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
-            What We Build
-          </span>
-          <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
-            Services &amp; <span className="text-[#F97316]">Solutions</span>
-          </h1>
-          <p className="mt-3 text-slate-200 text-base sm:text-lg">
-            Custom web systems, Android apps, school websites, and software partnerships across Uganda.
-          </p>
+          <FadeInUp yOffset={16}>
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-orange-300">
+              What We Build
+            </span>
+          </FadeInUp>
+          <FadeInUp delay={0.08} blur>
+            <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
+              Services &amp; <span className="text-[#F97316]">Solutions</span>
+            </h1>
+          </FadeInUp>
+          <FadeInUp delay={0.14}>
+            <p className="mt-3 text-slate-200 text-base sm:text-lg">
+              Custom web systems, Android apps, school websites, and software partnerships across Uganda.
+            </p>
+          </FadeInUp>
         </div>
       </section>
 
       <section className="py-14 sm:py-18 bg-slate-50">
         <div className="container">
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SERVICES.map((srv) => (
+            {SERVICES.map((srv, idx) => (
               <StaggerItem key={srv.id}>
                 <div
                   id={srv.id}
-                  className="h-full scroll-mt-24 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-shadow flex flex-col"
+                  className="ax-card-hover h-full scroll-mt-24 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col"
                 >
                   <div className="relative block w-full overflow-hidden bg-slate-100">
-                    <img
+                    <RevealImage
                       src={assetUrl(srv.image)}
                       alt={srv.title}
+                      delay={idx * 0.06}
                       className="aspect-video w-full object-cover object-top"
                     />
-                    <span className="absolute top-3 left-3 rounded-full bg-slate-900/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">
+                    <span className="absolute top-3 left-3 z-20 rounded-full bg-slate-900/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">
                       {srv.badge}
                     </span>
                   </div>
@@ -104,43 +116,43 @@ export default function Services() {
           </StaggerGrid>
 
           <div className="mt-16">
-            <div className="text-center max-w-xl mx-auto mb-8">
+            <FadeInUp blur className="text-center max-w-xl mx-auto mb-8">
               <span className="text-xs font-bold uppercase tracking-wider text-[#F97316]">How We Work</span>
               <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Four Clear Steps</h2>
-            </div>
+            </FadeInUp>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {PROCESS.map((item) => (
-                <FadeInUp key={item.step}>
-                  <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                    <div className="font-display text-3xl font-extrabold text-[#0B4FB8]/25">{item.step}</div>
+                <StaggerItem key={item.step}>
+                  <div className="ax-card-hover h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+                    <div className="font-display text-3xl font-extrabold text-[#0B4FB8]/30">{item.step}</div>
                     <h3 className="mt-2 text-lg font-extrabold text-slate-900">{item.title}</h3>
                     <p className="mt-1.5 text-sm text-slate-600">{item.text}</p>
                   </div>
-                </FadeInUp>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
 
-          <div className="mt-14 rounded-3xl bg-[#0F172A] p-8 sm:p-10 text-center text-white">
+          <FadeInUp direction="scale" className="mt-14 rounded-3xl ax-dark-banner p-8 sm:p-10 text-center text-white">
             <h2 className="text-2xl sm:text-3xl font-extrabold">Ready to Build Your System?</h2>
             <p className="mt-2 text-slate-300 max-w-lg mx-auto text-sm sm:text-base">
               Speak directly with {SITE_INFO.founderName} in Bushenyi.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3.5">
-              <Link href={routeUrl('/contact')} className="rounded-xl bg-[#F97316] px-6 py-3 text-sm font-bold text-white hover:bg-orange-600">
+              <Link href={routeUrl('/contact')} className="ax-btn-sheen rounded-xl bg-[#F97316] px-6 py-3 text-sm font-bold text-white hover:bg-orange-600 transition-all hover:-translate-y-0.5">
                 Start Inquiry
               </Link>
               <a
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies,%20I%20would%20like%20to%20discuss%20a%20project.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-500/30"
+                className="rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-500/30 transition-all hover:-translate-y-0.5"
               >
                 WhatsApp ({SITE_INFO.primaryPhoneDisplay})
               </a>
             </div>
-          </div>
+          </FadeInUp>
         </div>
       </section>
     </MainLayout>
