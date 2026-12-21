@@ -214,7 +214,7 @@ const EXPERIENCE = [
     location: 'Bushenyi, Uganda',
     highlight: true,
     bullets: [
-      'Architected, launched, and scaled SmartSchool.ug — a production multi-tenant school ERP serving 15+ Primary and Secondary schools across Uganda.',
+      'Architected, launched, and scaled SmartSchool.ug, a production multi-tenant school ERP serving 15+ Primary and Secondary schools across Uganda.',
       'Engineered automated UNEB Primary, O-Level CBC, and A-Level (Old & New) grading calculators, instant QR-verified PDF report cards, bursar fee ledgers, Mobile Money tracking, and bulk SMS gateways.',
       'Built and shipped the official SmartSchool Android mobile app (React Native / Expo) with offline-capable marks entry, attendance, and in-app PDF exports.',
       'Delivered custom institutional websites, desktop/LAN administration systems, automated daily cloud backups, and on-site staff training across Western Uganda.',
@@ -285,7 +285,7 @@ const REFEREES = [
   },
   {
     name: 'Mrs. Bukirwa Joyce',
-    role: 'Dean, Faculty of Education — Muni University',
+    role: 'Dean, Faculty of Education, Muni University',
     phoneDisplay: '0788 900 860',
     tel: 'tel:+256788900860',
   },
@@ -307,7 +307,7 @@ export default function Portfolio() {
   const { routeUrl, assetUrl } = useRoutes();
 
   return (
-    <MainLayout title="Mr. Anthony Yerindabo | Software Engineer & Educator Resume — AX Technologies Uganda">
+    <MainLayout title="Mr. Anthony Yerindabo | Software Engineer & Educator Resume | AX Technologies Uganda">
       {/* HERO & EXECUTIVE HEADER */}
       <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[148px] sm:pb-20 overflow-x-clip bg-transparent border-b border-white/10">
         <div
@@ -328,7 +328,7 @@ export default function Portfolio() {
               </h1>
 
               <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Founder &amp; Lead Software Developer at <strong className="text-white">AX Technologies Uganda</strong> and Secondary School <strong className="text-white">Mathematics &amp; Physics Educator</strong> (B.Sc. with Education, Second Class Honours Upper Division — Muni University). Combining{' '}
+                Founder &amp; Lead Software Developer at <strong className="text-white">AX Technologies Uganda</strong> and Secondary School <strong className="text-white">Mathematics &amp; Physics Educator</strong> (B.Sc. with Education, Second Class Honours Upper Division, Muni University). Combining{' '}
                 <strong className="text-white"><AnimatedCounter to={3} suffix="+" /> years of full-stack software engineering</strong> with real classroom &amp; UNEB curriculum expertise to build reliable cloud ERPs, Android apps, and institutional platforms.
               </p>
 
@@ -505,7 +505,7 @@ export default function Portfolio() {
                     Bridging Classroom Rigor &amp; Modern Software Engineering
                   </h3>
                   <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                    Passionate about combining analytical Mathematics &amp; Physics instruction (ages 11–19, O-Level &amp; A-Level) with production educational technology—building data-driven assessment tools, inclusive digital learning workflows, and scalable institutional software systems.
+                    Passionate about combining analytical Mathematics &amp; Physics instruction (ages 11–19, O-Level &amp; A-Level) with production educational technology to build data-driven assessment tools, inclusive digital learning workflows, and scalable institutional software systems.
                   </p>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">

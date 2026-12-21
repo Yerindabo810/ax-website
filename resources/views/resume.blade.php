@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anthony Yerindabo — Executive Resume &amp; Curriculum Vitae</title>
+  <title>Anthony Yerindabo | Executive Resume &amp; Curriculum Vitae</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -881,7 +881,7 @@
     <div class="toolbar-left">
       <span class="toolbar-dot"></span>
       <div>
-        <div>Anthony Yerindabo — Curriculum Vitae</div>
+        <div>Anthony Yerindabo | Curriculum Vitae</div>
         <div class="toolbar-sub">A4 Print-Ready Executive Resume (2 Pages)</div>
       </div>
     </div>
@@ -1043,7 +1043,7 @@
           </h2>
           <div class="profile-text">
             <p>Results-driven Full-Stack Software Engineer and Secondary School Mathematics &amp; Physics Educator holding a <strong>Bachelor of Science with Education (Physics &amp; Mathematics, Second Class Honours Upper Division)</strong> from Muni University. Founder of <strong>AX Technologies Uganda</strong>, with 3+ years of hands-on experience architecting, launching, and supporting production cloud ERPs, Android mobile apps, and custom institutional web portals.</p>
-            <p>Uniquely bridges deep classroom pedagogy (O-Level &amp; A-Level Mathematics and Physics, UNEB CBC &amp; national assessment standards) with modern software engineering—delivering scalable EdTech systems actively relied upon by school directors, bursars, teachers, and parents across Uganda.</p>
+            <p>Uniquely bridges deep classroom pedagogy (O-Level &amp; A-Level Mathematics and Physics, UNEB CBC &amp; national assessment standards) with modern software engineering to deliver scalable EdTech systems actively relied upon by school directors, bursars, teachers, and parents across Uganda.</p>
           </div>
         </section>
 
@@ -1057,7 +1057,7 @@
           <div class="exp-list">
             <article class="exp-item">
               <div class="exp-header">
-                <div class="exp-org">AX Technologies Uganda — Founder &amp; Lead Software Developer</div>
+                <div class="exp-org">AX Technologies Uganda (Founder &amp; Lead Software Developer)</div>
                 <div class="exp-date">2023 – Present</div>
               </div>
               <div class="exp-role">Bushenyi, Uganda &bull; Multi-Tenant SaaS, Android Apps &amp; Institutional Systems</div>
@@ -1224,7 +1224,7 @@
           <div class="edu-list">
             <div class="edu-item">
               <div class="edu-header">
-                <div class="edu-degree">Bachelor of Science with Education — Physics &amp; Mathematics</div>
+                <div class="edu-degree">Bachelor of Science with Education (Physics &amp; Mathematics)</div>
                 <div class="edu-year">2022 – 2025</div>
               </div>
               <div class="edu-school">Muni University, Uganda &nbsp;&bull;&nbsp; <strong>Second Class Honours (Upper Division)</strong></div>
@@ -1257,7 +1257,7 @@
           <div class="exp-list">
             <article class="exp-item">
               <div class="exp-header">
-                <div class="exp-org">Class Coordinator — Muni University</div>
+                <div class="exp-org">Class Coordinator, Muni University</div>
                 <div class="exp-date">2022 – 2025</div>
               </div>
               <div class="exp-role">Faculty of Education (B.Sc. with Education Cohort)</div>
@@ -1287,7 +1287,7 @@
             <div class="ref-card">
               <div>
                 <div class="ref-name">Mrs. Bukirwa Joyce</div>
-                <div class="ref-role">Dean, Faculty of Education — Muni University</div>
+                <div class="ref-role">Dean, Faculty of Education, Muni University</div>
               </div>
               <div class="ref-phone">Tel: 0788 900 860</div>
             </div>
