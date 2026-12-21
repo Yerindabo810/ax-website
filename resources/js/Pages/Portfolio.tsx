@@ -1,20 +1,32 @@
 import { Link } from '@inertiajs/react';
 import {
   ArrowUpRight,
+  Atom,
   Award,
   Briefcase,
+  Calculator,
+  ClipboardCheck,
+  Cloud,
   Code2,
+  Database,
   Download,
   FileText,
   Globe,
   GraduationCap,
   IdCard,
   Languages,
+  Laptop,
   Mail,
   MapPin,
+  MessageSquare,
+  MonitorSmartphone,
   Phone,
+  Server,
+  ShieldCheck,
+  Smartphone,
   Sparkles,
   Users,
+  Webhook,
 } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import {
@@ -56,44 +68,134 @@ const CAPABILITIES = [
   },
 ];
 
+function SkillIcon({ id }: { id: string }) {
+  switch (id) {
+    case 'laravel':
+      return (
+        <svg className="h-4 w-4 shrink-0 text-[#FF4D4F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 7.5 8 5l5 2.5v6L8 16l-5-2.5v-6Z" />
+          <path d="M13 10.5 17.5 8 21 9.8v5.2L16.5 17.5 13 15.7" />
+          <path d="M8 16v3.5l5 2.5 5-2.5V16" />
+        </svg>
+      );
+    case 'mysql':
+      return <Database className="h-4 w-4 shrink-0 text-sky-400" />;
+    case 'api':
+      return <Webhook className="h-4 w-4 shrink-0 text-indigo-400" />;
+    case 'payments':
+      return <MessageSquare className="h-4 w-4 shrink-0 text-emerald-400" />;
+    case 'security':
+      return <ShieldCheck className="h-4 w-4 shrink-0 text-amber-400" />;
+    case 'cloud':
+      return <Cloud className="h-4 w-4 shrink-0 text-sky-300" />;
+    case 'react':
+      return (
+        <svg className="h-4 w-4 shrink-0 text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" />
+        </svg>
+      );
+    case 'js':
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#FACC15" />
+          <text x="12" y="16.5" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#0F172A" fontFamily="system-ui, sans-serif">JS</text>
+        </svg>
+      );
+    case 'html':
+      return (
+        <svg className="h-4 w-4 shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m4 3 1.5 16.5L12 21l6.5-1.5L20 3H4Z" />
+          <path d="M16 8H8l.4 4H15.5l-.5 4.2-3 .8-3-.8-.2-2" />
+        </svg>
+      );
+    case 'tailwind':
+      return (
+        <svg className="h-4 w-4 shrink-0 text-[#38BDF8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.39 10.84 14.53 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.16 14.47 6 12 6Zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.39 16.84 9.53 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.16 9.47 12 7 12Z" />
+        </svg>
+      );
+    case 'android':
+      return (
+        <svg className="h-4 w-4 shrink-0 text-[#34D399]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.122 8.95C15.59 8.244 13.85 7.84 12 7.84c-1.85 0-3.59.404-5.122 1.11L4.84 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.344-4.102-2.688-7.574-6.118-9.439Z" />
+        </svg>
+      );
+    case 'responsive':
+      return <MonitorSmartphone className="h-4 w-4 shrink-0 text-sky-300" />;
+    case 'math':
+      return <Calculator className="h-4 w-4 shrink-0 text-orange-400" />;
+    case 'physics':
+      return <Atom className="h-4 w-4 shrink-0 text-sky-400" />;
+    case 'latex':
+      return (
+        <svg className="h-4 w-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+          <text x="12" y="15" textAnchor="middle" fontSize="8.2" fontWeight="800" fill="currentColor" fontFamily="Georgia, serif">TeX</text>
+        </svg>
+      );
+    case 'office':
+      return (
+        <svg className="h-4 w-4 shrink-0 text-[#FB923C]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" />
+          <rect x="13" y="3" width="8" height="8" rx="1.5" opacity="0.8" />
+          <rect x="3" y="13" width="8" height="8" rx="1.5" opacity="0.8" />
+          <rect x="13" y="13" width="8" height="8" rx="1.5" opacity="0.6" />
+        </svg>
+      );
+    case 'curriculum':
+      return <ClipboardCheck className="h-4 w-4 shrink-0 text-amber-300" />;
+    default:
+      return <Laptop className="h-4 w-4 shrink-0 text-sky-300" />;
+  }
+}
+
 const SKILL_GROUPS = [
   {
     title: 'Backend & Databases',
+    icon: Server,
     accent: 'text-sky-400',
-    badgeClass: 'bg-sky-500/12 border-sky-400/25 text-sky-200',
+    iconBg: 'bg-sky-500/15 border-sky-400/30 text-sky-400',
+    badgeClass: 'bg-sky-500/10 border-sky-400/25 text-slate-100 hover:border-sky-400/50 hover:bg-sky-500/15',
     skills: [
-      'PHP & Laravel',
-      'MySQL & SQL',
-      'REST APIs',
-      'Payment & SMS Integrations',
-      'System Security & Backups',
-      'Cloud Deployment',
+      { id: 'laravel', label: 'PHP & Laravel' },
+      { id: 'mysql', label: 'MySQL & SQL' },
+      { id: 'api', label: 'REST APIs' },
+      { id: 'payments', label: 'Payment & SMS Integrations' },
+      { id: 'security', label: 'System Security & Backups' },
+      { id: 'cloud', label: 'Cloud Deployment' },
     ],
   },
   {
     title: 'Web & Mobile Development',
+    icon: Smartphone,
     accent: 'text-cyan-400',
-    badgeClass: 'bg-cyan-500/12 border-cyan-400/25 text-cyan-200',
+    iconBg: 'bg-cyan-500/15 border-cyan-400/30 text-cyan-400',
+    badgeClass: 'bg-cyan-500/10 border-cyan-400/25 text-slate-100 hover:border-cyan-400/50 hover:bg-cyan-500/15',
     skills: [
-      'React & TypeScript',
-      'JavaScript (ES6+)',
-      'HTML5 & CSS3',
-      'Tailwind CSS',
-      'React Native (Android)',
-      'Responsive Web Design',
+      { id: 'react', label: 'React & TypeScript' },
+      { id: 'js', label: 'JavaScript (ES6+)' },
+      { id: 'html', label: 'HTML5 & CSS3' },
+      { id: 'tailwind', label: 'Tailwind CSS' },
+      { id: 'android', label: 'React Native (Android)' },
+      { id: 'responsive', label: 'Responsive Web Design' },
     ],
   },
   {
     title: 'Teaching, Science & Tools',
+    icon: GraduationCap,
     accent: 'text-[#F97316]',
-    badgeClass: 'bg-orange-500/12 border-orange-400/25 text-orange-200',
+    iconBg: 'bg-orange-500/15 border-orange-400/30 text-[#F97316]',
+    badgeClass: 'bg-orange-500/10 border-orange-400/25 text-slate-100 hover:border-orange-400/50 hover:bg-orange-500/15',
     skills: [
-      'Mathematics (O & A-Level)',
-      'Physics (O & A-Level)',
-      'LaTeX Typesetting',
-      'Microsoft Office Suite',
-      'Curriculum & Assessment',
-      'Educational Technology',
+      { id: 'math', label: 'Mathematics (O & A-Level)' },
+      { id: 'physics', label: 'Physics (O & A-Level)' },
+      { id: 'latex', label: 'LaTeX Typesetting' },
+      { id: 'office', label: 'Microsoft Office Suite' },
+      { id: 'curriculum', label: 'Curriculum & Assessment' },
+      { id: 'edtech', label: 'Educational Technology' },
     ],
   },
 ];
@@ -339,23 +441,32 @@ export default function Portfolio() {
           </FadeInUp>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {SKILL_GROUPS.map((group) => (
-              <StaggerItem key={group.title}>
-                <div className="ax-glass-card h-full rounded-2xl p-5 sm:p-6">
-                  <h3 className={`text-base sm:text-lg font-extrabold ${group.accent}`}>{group.title}</h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${group.badgeClass}`}
-                      >
-                        {skill}
+            {SKILL_GROUPS.map((group) => {
+              const GroupIcon = group.icon;
+              return (
+                <StaggerItem key={group.title}>
+                  <div className="ax-glass-card h-full rounded-2xl p-5 sm:p-6">
+                    <div className="flex items-center gap-3">
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${group.iconBg}`}>
+                        <GroupIcon className="h-4.5 w-4.5" />
                       </span>
-                    ))}
+                      <h3 className={`text-base sm:text-lg font-extrabold ${group.accent}`}>{group.title}</h3>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {group.skills.map((skill) => (
+                        <span
+                          key={skill.label}
+                          className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${group.badgeClass}`}
+                        >
+                          <SkillIcon id={skill.id} />
+                          <span>{skill.label}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </StaggerItem>
-            ))}
+                </StaggerItem>
+              );
+            })}
           </StaggerGrid>
 
           {/* Languages & International Education Focus */}
