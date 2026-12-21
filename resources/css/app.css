@@ -121,40 +121,40 @@
   animation: ax-float-reverse 8.5s ease-in-out infinite;
 }
 
-/* Infinite 360-degree 3D Glass Cube Rotations */
+/* Infinite 360-degree 3D Glass Cube Rotations (gimbal-free GPU-composited) */
 @keyframes ax-cube-spin-1 {
   0% {
-    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    transform: rotateX(24deg) rotateY(0deg);
   }
   100% {
-    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+    transform: rotateX(24deg) rotateY(360deg);
   }
 }
 
 @keyframes ax-cube-spin-2 {
   0% {
-    transform: rotateX(360deg) rotateY(0deg) rotateZ(0deg);
+    transform: rotateX(-22deg) rotateY(360deg);
   }
   100% {
-    transform: rotateX(0deg) rotateY(360deg) rotateZ(360deg);
+    transform: rotateX(-22deg) rotateY(0deg);
   }
 }
 
 @keyframes ax-cube-spin-3 {
   0% {
-    transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg);
+    transform: rotate3d(1, 1.2, 0.25, 0deg);
   }
   100% {
-    transform: rotateX(360deg) rotateY(0deg) rotateZ(360deg);
+    transform: rotate3d(1, 1.2, 0.25, 360deg);
   }
 }
 
 @keyframes ax-cube-spin-4 {
   0% {
-    transform: rotateX(45deg) rotateY(0deg) rotateZ(0deg);
+    transform: rotate3d(-0.8, 1, 0.3, 0deg);
   }
   100% {
-    transform: rotateX(405deg) rotateY(360deg) rotateZ(0deg);
+    transform: rotate3d(-0.8, 1, 0.3, 360deg);
   }
 }
 
@@ -168,23 +168,23 @@
 }
 
 .ax-cube-spin-1 {
-  animation: ax-cube-spin-1 18s linear infinite;
+  animation: ax-cube-spin-1 16s linear infinite;
 }
 
 .ax-cube-spin-2 {
-  animation: ax-cube-spin-2 22s linear infinite;
+  animation: ax-cube-spin-2 20s linear infinite;
 }
 
 .ax-cube-spin-3 {
-  animation: ax-cube-spin-3 16s linear infinite;
+  animation: ax-cube-spin-3 15s linear infinite;
 }
 
 .ax-cube-spin-4 {
-  animation: ax-cube-spin-4 25s linear infinite;
+  animation: ax-cube-spin-4 22s linear infinite;
 }
 
 .ax-cube-spin-fast {
-  animation: ax-cube-spin-1 11s linear infinite;
+  animation: ax-cube-spin-3 11s linear infinite;
 }
 
 .ax-cube-spin-fast-rev {
@@ -192,7 +192,7 @@
 }
 
 .ax-plate-spin {
-  animation: ax-plate-spin 28s linear infinite;
+  animation: ax-plate-spin 26s linear infinite;
 }
 
 /* Animated gradient text */
