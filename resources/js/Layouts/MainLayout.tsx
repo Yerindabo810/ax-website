@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { SiteHeader } from '@/Components/SiteHeader';
 import { SiteFooter } from '@/Components/SiteFooter';
 import { DottedWaveBackground } from '@/Components/DottedWaveBackground';
+import { GlobalClickLoader } from '@/Components/GlobalClickLoader';
 import { PageTransition, ScrollProgressBar } from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 import type { SharedPageProps } from '@/lib/utils';
@@ -28,6 +29,7 @@ export function MainLayout({
       <div className="min-h-screen flex flex-col bg-[#050814] text-slate-100 relative">
         <Head title={resolvedTitle} />
         <DottedWaveBackground />
+        <GlobalClickLoader />
         <ScrollProgressBar />
         <SiteHeader />
 

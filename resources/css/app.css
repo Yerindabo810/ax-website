@@ -270,6 +270,43 @@
   animation-play-state: paused;
 }
 
+/* Global tactile button loading spinner & top navigation shimmer */
+.ax-btn-loading {
+  cursor: wait !important;
+  opacity: 0.88 !important;
+}
+
+.ax-btn-loading::before {
+  content: '';
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  flex-shrink: 0;
+  animation: ax-spin 0.65s linear infinite;
+}
+
+@keyframes ax-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ax-top-load {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.ax-top-loader-bar {
+  animation: ax-top-load 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .ax-shimmer,
