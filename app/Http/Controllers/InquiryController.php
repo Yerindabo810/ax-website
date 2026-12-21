@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use PHPMailer\PHPMailer\Exception as MailException;
 use PHPMailer\PHPMailer\PHPMailer;
 
@@ -55,8 +56,9 @@ class InquiryController extends Controller
         $name = trim(strip_tags($validated['name']));
         $email = trim($validated['email']);
         $phone = trim(strip_tags((string) ($validated['phone'] ?? '')));
-        $service = trim(strip_tags((string) ($validated['service'] ?? 'General Inquiries'))) ?: 'General Inquiries';
+        $service = trim(strip_tags((string) ($validated['service'] ?? 'General Inquiry'))) ?: 'General Inquiry';
         $message = trim(strip_tags($validated['message']));
+        $receivedAt = date('d M Y, h:i A') . ' (EAT)';
 
         // 1. Append persistent backup log
         $logFile = base_path('inquiries_log.json');
@@ -78,82 +80,142 @@ class InquiryController extends Controller
         ];
         @file_put_contents($logFile, json_encode($existingLogs, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-        $createMailer = static function (): PHPMailer {
+        $smtpHost = (string) config('mail.mailers.smtp.host', 'mail.steadfast.crystalcloudhost.net');
+        $smtpPort = (int) config('mail.mailers.smtp.port', 587);
+        $smtpUser = (string) config('mail.mailers.smtp.username', 'info@axtechnologies.net');
+        $smtpPass = (string) config('mail.mailers.smtp.password', '');
+        $smtpEnc = strtolower((string) (config('mail.mailers.smtp.encryption') ?: config('mail.mailers.smtp.scheme') ?: 'tls'));
+        $fromAddress = (string) config('mail.from.address', 'info@axtechnologies.net');
+        $fromName = (string) config('mail.from.name', 'AX Technologies Uganda');
+
+        $adminRecipients = config('mail.admin_addresses', [
+            'info@axtechnologies.net',
+            'axtechnologiesug@gmail.com',
+        ]);
+        if (!is_array($adminRecipients) || empty($adminRecipients)) {
+            $adminRecipients = ['info@axtechnologies.net', 'axtechnologiesug@gmail.com'];
+        }
+
+        $createMailer = static function () use ($smtpHost, $smtpPort, $smtpUser, $smtpPass, $smtpEnc): PHPMailer {
             $mail = new PHPMailer(true);
             $mail->isSMTP();
-            $mail->Host = 'mail.steadfast.crystalcloudhost.net';
+            $mail->Host = $smtpHost;
             $mail->SMTPAuth = true;
-            $mail->Username = 'verify@axtechnologies.net';
-            $mail->Password = 'Anthony@256#';
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = 587;
+            $mail->Username = $smtpUser;
+            $mail->Password = $smtpPass;
+            $mail->SMTPSecure = in_array($smtpEnc, ['ssl', 'smtps'], true)
+                ? PHPMailer::ENCRYPTION_SMTPS
+                : PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = $smtpPort;
             $mail->Timeout = 15;
             $mail->CharSet = 'UTF-8';
             return $mail;
         };
 
+        $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+        $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+        $safePhone = $phone !== '' ? htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') : '<em>Not provided</em>';
+        $safeService = htmlspecialchars($service, ENT_QUOTES, 'UTF-8');
+        $safeMsg = nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
+        $safeReceivedAt = htmlspecialchars($receivedAt, ENT_QUOTES, 'UTF-8');
+
         $adminSent = false;
         $autoReplySent = false;
-        $mailErrors = [];
 
-        // 2. Forward to AX Technologies team
-        try {
-            $adminMail = $createMailer();
-            $adminMail->setFrom('support@axtechnologies.net', 'AX Technologies Web Portal');
-            $adminMail->addAddress('support@axtechnologies.net', 'AX Technologies Support Desk');
-            $adminMail->addAddress('axtechnologiesug@gmail.com', 'AX Technologies Management');
-            $adminMail->addReplyTo($email, $name);
-            $adminMail->isHTML(true);
-            $adminMail->Subject = 'New Inbound Inquiry: ' . $service . ' - ' . $name;
-
-            $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-            $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
-            $safePhone = $phone !== '' ? htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') : '<em>Not specified</em>';
-            $safeService = htmlspecialchars($service, ENT_QUOTES, 'UTF-8');
-            $safeMsg = nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
-
-            $adminMail->Body = "
-                <div style='font-family:sans-serif;color:#1e293b;max-width:620px;margin:20px auto;padding:24px;border:1px solid #e2e8f0;border-radius:8px;background:#ffffff;'>
-                  <h2 style='margin:0 0 8px;color:#0f172a;'>New Website Inquiry</h2>
-                  <p style='margin:0 0 16px;'><span style='background:#f97316;color:#fff;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:700;'>{$safeService}</span></p>
-                  <p><strong>Client:</strong> {$safeName} (<a href='mailto:{$safeEmail}'>{$safeEmail}</a>)<br>
-                  <strong>Phone / WhatsApp:</strong> {$safePhone}<br>
-                  <strong>Received:</strong> " . date('d M Y, h:i A') . " (EAT)</p>
-                  <div style='background:#f8fafc;border-left:4px solid #0047ab;padding:14px;margin:16px 0;border-radius:4px;'>{$safeMsg}</div>
+        if ($smtpPass === '') {
+            Log::warning('InquiryController: MAIL_PASSWORD is empty; skipping SMTP dispatch.', [
+                'sender' => $email,
+                'service' => $service,
+            ]);
+        } else {
+            // 2. Notify Admin recipients individually so one failure never blocks others
+            $adminBody = "
+                <div style='font-family:Segoe UI,Arial,sans-serif;color:#0f172a;max-width:640px;margin:0 auto;background:#f8fafc;padding:24px;'>
+                  <div style='background:#050814;border-radius:14px 14px 0 0;padding:22px 26px;color:#ffffff;'>
+                    <div style='font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#38bdf8;'>AX Technologies Uganda</div>
+                    <h2 style='margin:6px 0 0;font-size:20px;color:#ffffff;'>New Website Inquiry Received</h2>
+                  </div>
+                  <div style='background:#ffffff;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 14px 14px;padding:24px 26px;'>
+                    <div style='margin-bottom:16px;'>
+                      <span style='display:inline-block;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;'>{$safeService}</span>
+                    </div>
+                    <table style='width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px;'>
+                      <tr><td style='padding:6px 0;color:#64748b;width:130px;'><strong>Client Name</strong></td><td style='padding:6px 0;color:#0f172a;'>{$safeName}</td></tr>
+                      <tr><td style='padding:6px 0;color:#64748b;'><strong>Email</strong></td><td style='padding:6px 0;'><a href='mailto:{$safeEmail}' style='color:#2563eb;text-decoration:none;font-weight:600;'>{$safeEmail}</a></td></tr>
+                      <tr><td style='padding:6px 0;color:#64748b;'><strong>Phone / WhatsApp</strong></td><td style='padding:6px 0;color:#0f172a;'>{$safePhone}</td></tr>
+                      <tr><td style='padding:6px 0;color:#64748b;'><strong>Received</strong></td><td style='padding:6px 0;color:#0f172a;'>{$safeReceivedAt}</td></tr>
+                    </table>
+                    <div style='background:#f8fafc;border-left:4px solid #2563eb;padding:14px 16px;border-radius:6px;font-size:14px;line-height:1.6;color:#1e293b;'>
+                      {$safeMsg}
+                    </div>
+                    <p style='margin:18px 0 0;font-size:12px;color:#64748b;'>Reply directly to this email to respond to {$safeName}.</p>
+                  </div>
                 </div>";
-            $adminMail->AltBody = "New Inbound Inquiry\nName: $name\nEmail: $email\nPhone: $phone\nService: $service\n\n$message";
-            $adminMail->send();
-            $adminSent = true;
-        } catch (MailException $e) {
-            $mailErrors[] = 'Admin mail error: ' . ($e->getMessage());
-        }
 
-        // 3. Auto-reply confirmation to sender
-        try {
-            $userMail = $createMailer();
-            $userMail->setFrom('support@axtechnologies.net', 'AX Technologies Support Desk');
-            $userMail->addAddress($email, $name);
-            $userMail->addReplyTo('support@axtechnologies.net', 'AX Technologies Support Desk');
-            $userMail->isHTML(true);
-            $userMail->Subject = 'We Have Received Your Message - AX Technologies Uganda';
+            foreach ($adminRecipients as $adminEmail) {
+                if (!filter_var($adminEmail, FILTER_VALIDATE_EMAIL)) {
+                    continue;
+                }
+                try {
+                    $adminMail = $createMailer();
+                    $adminMail->setFrom($fromAddress, $fromName);
+                    $adminMail->addAddress($adminEmail, 'AX Technologies Admin');
+                    $adminMail->addReplyTo($email, $name);
+                    $adminMail->isHTML(true);
+                    $adminMail->Subject = 'New Inquiry: ' . $service . ' - ' . $name;
+                    $adminMail->Body = $adminBody;
+                    $adminMail->AltBody = "New Website Inquiry\nService: {$service}\nName: {$name}\nEmail: {$email}\nPhone: {$phone}\nReceived: {$receivedAt}\n\n{$message}";
+                    $adminMail->send();
+                    $adminSent = true;
+                } catch (MailException $e) {
+                    Log::error('InquiryController admin mail failed', [
+                        'recipient' => $adminEmail,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+            }
 
-            $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-            $safeService = htmlspecialchars($service, ENT_QUOTES, 'UTF-8');
-            $safeMsg = nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
-
-            $userMail->Body = "
-                <div style='font-family:sans-serif;color:#1e293b;max-width:620px;margin:20px auto;padding:24px;border:1px solid #e2e8f0;border-radius:8px;background:#ffffff;'>
-                  <h2 style='margin:0 0 12px;color:#0f172a;'>AX <span style='color:#f97316;'>TECHNOLOGIES</span> UGANDA</h2>
-                  <p>Dear {$safeName},</p>
-                  <p>Thank you for reaching out to <strong>AX Technologies Uganda</strong>. We have received your inquiry regarding <strong>{$safeService}</strong> and our engineering team will follow up shortly.</p>
-                  <div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:14px;margin:16px 0;'>{$safeMsg}</div>
-                  <p style='font-size:13px;color:#64748b;'>Urgent support: <strong>0772 651 444</strong> / <strong>0740 233 225</strong> &bull; Bushenyi, Uganda</p>
-                </div>";
-            $userMail->AltBody = "Dear $name,\n\nThank you for contacting AX Technologies Uganda regarding $service. Our team will get back to you shortly.\n\nCall/WhatsApp: 0772 651 444";
-            $userMail->send();
-            $autoReplySent = true;
-        } catch (MailException $e) {
-            $mailErrors[] = 'Auto-reply error: ' . ($e->getMessage());
+            // 3. Auto-reply confirmation to sender from info@axtechnologies.net
+            try {
+                $userMail = $createMailer();
+                $userMail->setFrom($fromAddress, $fromName);
+                $userMail->addAddress($email, $name);
+                $userMail->addReplyTo($fromAddress, $fromName);
+                $userMail->isHTML(true);
+                $userMail->Subject = 'We Have Received Your Inquiry - AX Technologies Uganda';
+                $userMail->Body = "
+                    <div style='font-family:Segoe UI,Arial,sans-serif;color:#0f172a;max-width:640px;margin:0 auto;background:#f8fafc;padding:24px;'>
+                      <div style='background:#050814;border-radius:14px 14px 0 0;padding:22px 26px;color:#ffffff;'>
+                        <div style='font-size:18px;font-weight:800;letter-spacing:0.3px;'>AX <span style='color:#f97316;'>TECHNOLOGIES</span> UGANDA</div>
+                        <div style='margin-top:4px;font-size:12px;color:#94a3b8;'>Software Engineering &bull; Bushenyi, Uganda</div>
+                      </div>
+                      <div style='background:#ffffff;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 14px 14px;padding:24px 26px;'>
+                        <p style='margin:0 0 12px;font-size:15px;'>Dear <strong>{$safeName}</strong>,</p>
+                        <p style='margin:0 0 14px;font-size:14px;line-height:1.6;color:#334155;'>
+                          Thank you for reaching out to <strong>AX Technologies Uganda</strong>. We have received your message regarding <strong>{$safeService}</strong> and our team will review it and reply shortly.
+                        </p>
+                        <div style='background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #f97316;border-radius:6px;padding:14px 16px;margin:16px 0;font-size:13.5px;line-height:1.6;color:#1e293b;'>
+                          <div style='font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#64748b;margin-bottom:6px;'>Copy of Your Message</div>
+                          {$safeMsg}
+                        </div>
+                        <p style='margin:16px 0 0;font-size:13px;line-height:1.6;color:#475569;'>
+                          Need an urgent response? Call or WhatsApp us directly on <strong>+256 772 651 444</strong> / <strong>+256 740 233 225</strong>, or reply to <a href='mailto:info@axtechnologies.net' style='color:#2563eb;text-decoration:none;font-weight:600;'>info@axtechnologies.net</a>.
+                        </p>
+                        <hr style='border:none;border-top:1px solid #e2e8f0;margin:20px 0 14px;'>
+                        <div style='font-size:12px;color:#64748b;'>
+                          AX Technologies Uganda &bull; Bushenyi, Western Uganda &bull; <a href='https://axtechnologies.net' style='color:#2563eb;text-decoration:none;'>axtechnologies.net</a>
+                        </div>
+                      </div>
+                    </div>";
+                $userMail->AltBody = "Dear {$name},\n\nThank you for contacting AX Technologies Uganda regarding {$service}. We have received your message and our team will follow up shortly.\n\nCopy of your message:\n{$message}\n\nDirect Phone / WhatsApp: +256 772 651 444 / +256 740 233 225\nEmail: info@axtechnologies.net\nWebsite: https://axtechnologies.net";
+                $userMail->send();
+                $autoReplySent = true;
+            } catch (MailException $e) {
+                Log::error('InquiryController auto-reply failed', [
+                    'recipient' => $email,
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
 
         return response()->json([
@@ -161,11 +223,10 @@ class InquiryController extends Controller
             'name' => $name,
             'email' => $email,
             'message' => ($adminSent || $autoReplySent)
-                ? 'Thank you! We have received your email. Our support team will get back to you shortly, and an automated confirmation has been sent to your inbox.'
-                : 'Thank you! Your message has been logged securely in our system. Our team will get back to you shortly.',
+                ? 'Thank you! We have received your inquiry. Our team will follow up shortly, and a confirmation email has been sent to your inbox.'
+                : 'Thank you! Your inquiry has been logged securely in our system. Our team will get back to you shortly.',
             'admin_forward' => $adminSent,
             'auto_reply' => $autoReplySent,
-            'errors' => $mailErrors,
         ]);
     }
 }
