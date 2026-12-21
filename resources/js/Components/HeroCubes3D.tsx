@@ -117,13 +117,16 @@ function GlassCube3D({ spec }: { spec: CubeSpec }) {
 
   const faceBase: React.CSSProperties = {
     position: 'absolute',
+    top: 0,
+    left: 0,
     width: spec.size,
     height: spec.size,
     background: palette.bg,
     border: `1px solid ${palette.border}`,
     boxShadow: palette.innerGlow,
     backfaceVisibility: 'visible',
-    borderRadius: Math.max(4, Math.round(spec.size * 0.06)),
+    borderRadius: 0,
+    boxSizing: 'border-box',
     pointerEvents: 'none',
   };
 
@@ -202,8 +205,8 @@ export function HeroCubes3D() {
           'radial-gradient(circle at 52% 48%, rgba(56,189,248,0.18) 0%, rgba(37,99,235,0.08) 38%, transparent 68%), radial-gradient(circle at 76% 24%, rgba(249,115,22,0.14) 0%, transparent 45%)',
       }}
     >
-      {/* Interactive tilted 3D scene (scaled down cleanly on mobile phones) */}
-      <div className="w-full h-full scale-[0.68] sm:scale-[0.88] lg:scale-100 origin-center" style={{ transformStyle: 'preserve-3d' }}>
+      {/* Interactive tilted 3D scene (uniform scale3d keeps all 6 cube faces tightly joined on mobile & tablet) */}
+      <div className="w-full h-full origin-center ax-cubes-stage-scale" style={{ transformStyle: 'preserve-3d' }}>
       <motion.div
         style={{
           rotateX: tiltX,

@@ -194,6 +194,23 @@
   animation: ax-plate-spin 26s linear infinite;
 }
 
+/* Uniform 3D scaling so cube faces stay seamlessly joined on every viewport */
+.ax-cubes-stage-scale {
+  transform: scale3d(0.68, 0.68, 0.68);
+}
+
+@media (min-width: 640px) {
+  .ax-cubes-stage-scale {
+    transform: scale3d(0.88, 0.88, 0.88);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ax-cubes-stage-scale {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
 /* Animated gradient text */
 @keyframes ax-gradient-shift {
   0%, 100% {
