@@ -202,18 +202,6 @@ export function SiteHeader() {
             />
           </div>
 
-          <Link
-            href={routeUrl('/pricing')}
-            className={cn(
-              'px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors',
-              currentPath === '/pricing'
-                ? 'text-[#0B4FB8] bg-blue-50/90'
-                : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
-            )}
-          >
-            Pricing
-          </Link>
-
           {/* About */}
           <div
             className="relative"
@@ -359,17 +347,6 @@ export function SiteHeader() {
                       routeUrl={routeUrl}
                       onNavigate={() => setMobileOpen(false)}
                     />
-
-                    <Link
-                      href={routeUrl('/pricing')}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn(
-                        'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold',
-                        currentPath === '/pricing' ? 'bg-blue-50 text-[#0B4FB8]' : 'text-slate-800 hover:bg-slate-100'
-                      )}
-                    >
-                      Pricing
-                    </Link>
 
                     <MobileGroup
                       title="About"

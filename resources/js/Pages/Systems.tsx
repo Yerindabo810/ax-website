@@ -68,9 +68,6 @@ export default function Systems() {
                   <Link href={routeUrl('/systems/smartschool')} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100">
                     Details
                   </Link>
-                  <Link href={routeUrl('/pricing')} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100">
-                    Pricing
-                  </Link>
                 </div>
               </div>
             </article>

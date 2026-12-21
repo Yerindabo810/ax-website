@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import { FadeInUp, StaggerGrid, StaggerItem } from '@/Components/MotionPrimitives';
-import { SMARTSCHOOL_TIERS, SITE_INFO } from '@/data/site';
+import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
 
 export default function SmartSchool() {
@@ -158,59 +158,7 @@ export default function SmartSchool() {
 
       <section className="py-16 sm:py-20 bg-slate-50">
         <div className="container">
-          <div className="mx-auto max-w-2xl text-center mb-12">
-            <span className="inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-700">
-              Affordable School Packages
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
-              <span className="text-[#003399]">Smart</span><span className="text-[#c2182b]">School</span><span className="text-[#003399]">.ug</span> Official Annual Pricing
-            </h2>
-            <p className="mt-2 text-slate-600">
-              Every tier includes a dedicated isolated database, custom school subdomain, and automated CBC grading.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SMARTSCHOOL_TIERS.map((tier) => (
-              <div key={tier.id} className={`relative flex flex-col justify-between rounded-2xl border bg-white p-6 ${tier.featured ? 'border-orange-400 shadow-xl ring-2 ring-orange-500/20' : 'border-slate-200 shadow-sm'}`}>
-                {tier.featured && (
-                  <span className="absolute -top-3 right-5 rounded-full bg-[#F97316] px-3 py-0.5 text-[11px] font-extrabold text-white shadow">
-                    MOST POPULAR
-                  </span>
-                )}
-                <div>
-                  <div className={`text-xs font-bold uppercase tracking-wider ${tier.featured ? 'text-orange-600' : 'text-[#0B4FB8]'}`}>
-                    {tier.tag}
-                  </div>
-                  <h3 className="mt-2 text-xl font-extrabold text-slate-900">{tier.name}</h3>
-                  <div className="text-xs font-semibold text-slate-500 mt-1">{tier.capacity}</div>
-                  <div className="mt-4 flex items-baseline gap-1.5">
-                    <span className={`font-display text-3xl font-extrabold ${tier.featured ? 'text-orange-600' : 'text-[#0F172A]'}`}>
-                      {tier.price}
-                    </span>
-                    <span className="text-xs font-medium text-slate-500">{tier.period}</span>
-                  </div>
-                  <p className="mt-3 text-xs text-slate-600 border-b border-slate-100 pb-4">{tier.summary}</p>
-                  <ul className="mt-4 space-y-2 text-xs text-slate-700">
-                    {tier.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <span className="text-emerald-600 font-bold">&#10003;</span>
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Link
-                  href={routeUrl('/contact')}
-                  className={`mt-6 flex w-full items-center justify-center rounded-xl py-2.5 text-xs font-bold transition-colors ${tier.featured ? 'bg-[#0B4FB8] text-white hover:bg-blue-800' : 'border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100'}`}
-                >
-                  {tier.ctaLabel}
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-sm">
+          <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-sm">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Get Your School Onboarded Today</h2>
             <p className="mt-3 text-slate-600 max-w-xl mx-auto">
               Our team will set up your dedicated school portal, import your existing student lists, and train your staff.

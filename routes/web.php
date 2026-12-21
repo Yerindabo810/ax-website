@@ -9,7 +9,7 @@ Route::get('/systems', [SiteController::class, 'systems'])->name('systems');
 Route::get('/systems/smartschool', [SiteController::class, 'smartschool'])->name('smartschool');
 Route::redirect('/systems/campusdesk', '/systems/smartschool', 301);
 Route::get('/services', [SiteController::class, 'services'])->name('services');
-Route::get('/pricing', [SiteController::class, 'pricing'])->name('pricing');
+Route::redirect('/pricing', '/systems/smartschool', 301);
 Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::get('/portfolio', [SiteController::class, 'portfolio'])->name('portfolio');
 Route::get('/downloads', [SiteController::class, 'downloads'])->name('downloads');

@@ -159,7 +159,7 @@ export default function Home() {
                       href={routeUrl('/systems/smartschool')}
                       className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors"
                     >
-                      Details &amp; Pricing
+                      Explore SmartSchool
                     </Link>
                   </div>
                 </div>

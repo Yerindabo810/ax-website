@@ -37,7 +37,6 @@ export function SiteFooter() {
               <li><Link href={routeUrl('/systems/smartschool')} className="hover:text-white transition-colors">SmartSchool.ug</Link></li>
               <li><a href="https://school.axtechnologies.net/" className="hover:text-white transition-colors">SmartSchool Portal Login</a></li>
               <li><Link href={routeUrl('/systems')} className="hover:text-white transition-colors">Systems Overview</Link></li>
-              <li><Link href={routeUrl('/pricing')} className="hover:text-white transition-colors">Pricing &amp; Plans</Link></li>
             </ul>
           </div>
 
