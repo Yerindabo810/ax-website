@@ -6,7 +6,7 @@ export function SiteFooter() {
   const { routeUrl, assetUrl } = useRoutes();
 
   return (
-    <footer className="bg-[#040711]/72 text-slate-400 border-t border-white/10 mt-auto relative overflow-hidden">
+    <footer className="bg-[#040711]/75 text-slate-400 border-t border-white/10 mt-auto relative overflow-hidden">
       <div className="container relative py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           <div className="space-y-4">

@@ -118,10 +118,10 @@ export function SiteHeader() {
       >
         <div
           className={cn(
-            'pointer-events-auto mx-auto max-w-7xl flex h-[58px] sm:h-[66px] items-center justify-between gap-2 sm:gap-4 rounded-full px-3 sm:px-5 border transition-all duration-300',
+            'pointer-events-auto mx-auto max-w-7xl flex h-[58px] sm:h-[66px] items-center justify-between gap-2 sm:gap-4 rounded-full px-3 sm:px-5 border backdrop-blur-md transition-all duration-300',
             scrolled
-              ? 'bg-[#090E1E]/96 border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.65)]'
-              : 'bg-[#090E1E]/88 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
+              ? 'bg-[#090E1E]/95 border-white/15 shadow-[0_16px_45px_rgba(0,0,0,0.65)]'
+              : 'bg-[#090E1E]/85 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
           )}
         >
           {/* Brand */}
