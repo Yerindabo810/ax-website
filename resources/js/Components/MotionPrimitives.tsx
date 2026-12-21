@@ -21,7 +21,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX, transformOrigin: '0%' }}
-      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0B4FB8] via-blue-500 to-[#F97316] shadow-[0_0_12px_rgba(249,115,22,0.55)] z-[100] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0B4FB8] via-sky-400 to-[#F97316] shadow-[0_0_12px_rgba(56,189,248,0.65)] z-[100] pointer-events-none"
     />
   );
 }
@@ -56,38 +56,57 @@ interface RevealProps {
   yOffset?: number;
   direction?: 'up' | 'down' | 'left' | 'right' | 'scale';
   blur?: boolean;
+  once?: boolean;
+  immediate?: boolean;
 }
 
 export function FadeInUp({
   children,
   className,
   delay = 0,
-  duration = 0.62,
-  yOffset = 28,
+  duration = 0.68,
+  yOffset = 34,
   direction = 'up',
   blur = false,
+  once = false,
+  immediate = false,
 }: RevealProps) {
   const initialState: Record<string, number | string> = { opacity: 0 };
 
   if (direction === 'up') initialState.y = yOffset;
   else if (direction === 'down') initialState.y = -yOffset;
-  else if (direction === 'left') initialState.x = 32;
-  else if (direction === 'right') initialState.x = -32;
-  else if (direction === 'scale') initialState.scale = 0.94;
+  else if (direction === 'left') initialState.x = 42;
+  else if (direction === 'right') initialState.x = -42;
+  else if (direction === 'scale') initialState.scale = 0.93;
 
   if (blur) initialState.filter = 'blur(6px)';
+
+  const visibleState = {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    filter: 'blur(0px)',
+  };
+
+  if (immediate) {
+    return (
+      <motion.div
+        initial={initialState}
+        animate={visibleState}
+        transition={{ duration, delay, ease: EASE_OUT_EXPO }}
+        className={cn(className)}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
       initial={initialState}
-      whileInView={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        filter: 'blur(0px)',
-      }}
-      viewport={{ once: true, amount: 0.12 }}
+      whileInView={visibleState}
+      viewport={{ once, amount: 0.14 }}
       transition={{ duration, delay, ease: EASE_OUT_EXPO }}
       className={cn(className)}
     >
@@ -100,20 +119,22 @@ export function StaggerGrid({
   children,
   className,
   stagger = 0.09,
+  once = false,
 }: {
   children: React.ReactNode;
   className?: string;
   stagger?: number;
+  once?: boolean;
 }) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once, amount: 0.1 }}
       variants={{
         hidden: {},
         visible: {
-          transition: { staggerChildren: stagger, delayChildren: 0.04 },
+          transition: { staggerChildren: stagger, delayChildren: 0.03 },
         },
       }}
       className={cn(className)}
@@ -133,12 +154,12 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 24, scale: 0.97 },
+        hidden: { opacity: 0, y: 28, scale: 0.96 },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
-          transition: { duration: 0.54, ease: EASE_OUT_EXPO },
+          transition: { duration: 0.58, ease: EASE_OUT_EXPO },
         },
       }}
       className={cn(className)}
@@ -157,10 +178,12 @@ interface RevealImageProps {
   hoverZoom?: boolean;
   delay?: number;
   transparentBg?: boolean;
+  once?: boolean;
 }
 
 /**
- * Progressive blur-to-sharp image loader with shimmer skeleton and scroll-triggered settle.
+ * Bidirectional scroll-triggered blur-to-sharp image loader:
+ * Fades, unblurs, and glides cleanly into place every time you scroll down OR back up.
  */
 export function RevealImage({
   src,
@@ -171,6 +194,7 @@ export function RevealImage({
   hoverZoom = true,
   delay = 0,
   transparentBg = false,
+  once = false,
 }: RevealImageProps) {
   const imgRef = React.useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = React.useState(false);
@@ -185,13 +209,13 @@ export function RevealImage({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.58, delay, ease: EASE_OUT_EXPO }}
+      initial={{ opacity: 0, y: 42, scale: 0.94, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={{ once, amount: 0.16 }}
+      transition={{ duration: 0.72, delay, ease: EASE_OUT_EXPO }}
       className={cn(
-        'relative overflow-hidden group/img',
-        !transparentBg && 'bg-slate-100',
+        'relative overflow-hidden group/img will-change-transform',
+        !transparentBg && 'bg-[#0B1224]',
         containerClassName
       )}
     >
@@ -215,7 +239,7 @@ export function RevealImage({
           'transition-all duration-700 ease-out will-change-transform',
           loaded
             ? 'opacity-100 scale-100 blur-0'
-            : 'opacity-0 scale-[1.04] blur-md',
+            : 'opacity-0 scale-[1.05] blur-md',
           hoverZoom && 'group-hover/img:scale-[1.035]',
           className
         )}
@@ -267,11 +291,14 @@ export function AnimatedCounter({
   className?: string;
 }) {
   const ref = React.useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: false, amount: 0.4 });
   const [value, setValue] = React.useState(0);
 
   React.useEffect(() => {
-    if (!inView) return;
+    if (!inView) {
+      setValue(0);
+      return;
+    }
     let frameId = 0;
     const start = performance.now();
     const totalMs = Math.max(300, duration * 1000);
@@ -279,7 +306,6 @@ export function AnimatedCounter({
     const tick = (now: number) => {
       const elapsed = now - start;
       const progress = Math.min(1, elapsed / totalMs);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(Math.round(eased * to));
       if (progress < 1) {
@@ -294,7 +320,7 @@ export function AnimatedCounter({
   return (
     <span ref={ref} className={cn(className)}>
       {prefix}
-      {inView ? value : 0}
+      {value}
       {suffix}
     </span>
   );

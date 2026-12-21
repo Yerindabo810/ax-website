@@ -1,184 +1,183 @@
-import * as React from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { Lock, Sparkles } from 'lucide-react';
-import { cn, useRoutes } from '@/lib/utils';
+import { Check, Lock } from 'lucide-react';
+import { FadeInUp, ParallaxFloat, RevealImage } from '@/Components/MotionPrimitives';
+import { useRoutes } from '@/lib/utils';
 
-const HERO_TABS = [
+const SHOWCASE_ROWS = [
   {
-    id: 'smartschool',
-    label: 'SmartSchool Dashboard',
+    id: 'smartschool-dashboard',
+    tag: 'Production Live',
+    tagColor: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
+    title: 'SmartSchool Executive Dashboard',
     url: 'https://school.axtechnologies.net/ax-secondary-school/',
-    badge: 'Production Live',
     image: 'images/smartschool-executive-dashboard.png',
-    title: 'SmartSchool.ug — Academic & Fees Dashboard (Live Interface)',
+    alt: 'SmartSchool.ug Academic and Fees Executive Dashboard',
+    description:
+      'Command your entire institution from one real-time dashboard—learner enrollment, daily attendance, termly fees collections, and staff insights.',
+    points: [
+      'Live learner enrollment & class breakdown',
+      'Real-time fees collected vs pending balances',
+      'Instant access to every department module',
+    ],
+    browserFrame: true,
     contain: false,
   },
   {
-    id: 'reports',
-    label: 'CBC Report Cards',
+    id: 'cbc-report-cards',
+    tag: 'UNEB & CBC Compliant',
+    tagColor: 'bg-orange-500/15 border-orange-400/30 text-orange-300',
+    title: 'Official UNEB & CBC Report Cards',
     url: 'https://school.axtechnologies.net/',
-    badge: 'UNEB Compliant',
     image: 'images/smartschool-report-card-student.jpg',
-    title: 'SmartSchool.ug — Student Holding Official CBC Report Card',
+    alt: 'Student holding official SmartSchool.ug CBC report card',
+    description:
+      'Generate crisp, print-ready A4 PDF report cards for Primary, O-Level CBC, and A-Level in one click—complete with automatic grades, comments, and QR verification.',
+    points: [
+      'Primary, Lower Secondary CBC & A-Level grading',
+      'Built-in QR code for authenticity verification',
+      'Bulk class & stream PDF generation in seconds',
+    ],
+    browserFrame: false,
     contain: true,
   },
   {
-    id: 'fees',
-    label: 'Fees & Billing',
+    id: 'fees-billing',
+    tag: 'Bursar Ledger',
+    tagColor: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
+    title: 'Fees Recording & Billing Ledger',
     url: 'https://school.axtechnologies.net/',
-    badge: 'Bursar Ledger',
     image: 'images/smartschool-fees-finance.png',
-    title: 'SmartSchool.ug — Student Fees Recording & Billing',
+    alt: 'SmartSchool.ug Fees Recording and Billing Ledger',
+    description:
+      'Eliminate manual fee books with automated student ledgers, instant receipts, termly balance tracking, and Mobile Money / SchoolPay reconciliation.',
+    points: [
+      'Instant printable fee receipts & balance tracking',
+      'Daily collections inflow & bursar summaries',
+      'Automatic parent SMS confirmation on payment',
+    ],
+    browserFrame: true,
     contain: false,
+  },
+  {
+    id: 'mobile-app',
+    tag: 'Android Companion App',
+    tagColor: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
+    title: 'SmartSchool Android Mobile App',
+    url: 'https://school.axtechnologies.net/download-app',
+    image: 'images/smartschool-mobile-framed.png',
+    alt: 'SmartSchool Android App framed mobile preview with full navigation',
+    description:
+      'Keep parents, teachers, and school administrators connected on Android—view marks, check fee balances, enter scores, and receive instant school notices.',
+    points: [
+      'Parent portal: results, fees, attendance & notices',
+      'Teacher portal: marks entry, marksheets & conduct',
+      'Lightweight Android APK built for Ugandan networks',
+    ],
+    browserFrame: false,
+    contain: true,
+    isPhone: true,
   },
 ];
 
 export function HeroShowcase() {
   const { assetUrl } = useRoutes();
-  const [activeId, setActiveId] = React.useState(HERO_TABS[0].id);
-  const [isPaused, setIsPaused] = React.useState(false);
-  const [loadedMap, setLoadedMap] = React.useState<Record<string, boolean>>({});
-  const containerRef = React.useRef<HTMLDivElement | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start'],
-  });
-  const frameY = useTransform(scrollYProgress, [0, 1], [24, -24]);
-  const mobileY = useTransform(scrollYProgress, [0, 1], [42, -42]);
-
-  React.useEffect(() => {
-    HERO_TABS.forEach((tab) => {
-      const img = new Image();
-      img.onload = () => setLoadedMap((prev) => ({ ...prev, [tab.id]: true }));
-      img.src = assetUrl(tab.image);
-    });
-  }, [assetUrl]);
-
-  React.useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      setActiveId((prev) => {
-        const idx = HERO_TABS.findIndex((t) => t.id === prev);
-        return HERO_TABS[(idx + 1) % HERO_TABS.length].id;
-      });
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
-
-  const current = HERO_TABS.find((t) => t.id === activeId) || HERO_TABS[0];
-  const isCurrentLoaded = !!loadedMap[current.id];
 
   return (
-    <motion.div
-      ref={containerRef}
-      initial={{ opacity: 0, y: 40, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="relative mx-auto max-w-5xl"
-    >
-      {/* Ambient Neon Backglow */}
-      <div className="pointer-events-none absolute -inset-6 rounded-[36px] bg-gradient-to-r from-blue-600/20 via-sky-400/15 to-orange-500/20 blur-3xl opacity-75" />
+    <div className="space-y-12 sm:space-y-16">
+      {SHOWCASE_ROWS.map((row, idx) => {
+        const imageRight = idx % 2 === 1;
 
-      {/* Interactive Sliding Pill Tabs */}
-      <div className="relative z-10 mb-5 flex flex-wrap items-center justify-center gap-2">
-        {HERO_TABS.map((tab) => {
-          const active = tab.id === activeId;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => {
-                setActiveId(tab.id);
-                setIsPaused(true);
-              }}
-              className={cn(
-                'relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors',
-                active
-                  ? 'text-slate-950'
-                  : 'bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white'
+        return (
+          <div
+            key={row.id}
+            className="ax-glass-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden"
+          >
+            {/* Image Column */}
+            <div className={imageRight ? 'lg:col-span-7 lg:order-2' : 'lg:col-span-7 lg:order-1'}>
+              {row.browserFrame ? (
+                <div className="rounded-2xl border border-white/15 bg-[#0B1224]/95 p-2 shadow-[0_28px_70px_rgba(0,0,0,0.75)] ring-1 ring-sky-400/15">
+                  <div className="flex items-center gap-3 rounded-t-xl border-b border-white/10 bg-[#0F172A] px-3.5 py-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
+                    </div>
+                    <div className="flex flex-1 items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-3 py-1 text-[11px] font-medium text-slate-300 truncate">
+                      <Lock className="h-3 w-3 text-emerald-400 shrink-0" />
+                      <span className="truncate">{row.url}</span>
+                    </div>
+                  </div>
+                  <div className="overflow-hidden rounded-b-xl bg-[#050814]">
+                    <RevealImage
+                      src={assetUrl(row.image)}
+                      alt={row.alt}
+                      className="w-full h-[250px] sm:h-[340px] lg:h-[390px] object-cover object-top"
+                    />
+                  </div>
+                </div>
+              ) : row.isPhone ? (
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224] via-[#0F1D3D] to-[#050814] flex items-center justify-center py-8 px-4">
+                  <ParallaxFloat offset={18}>
+                    <RevealImage
+                      src={assetUrl(row.image)}
+                      alt={row.alt}
+                      transparentBg
+                      hoverZoom={false}
+                      containerClassName="flex items-center justify-center overflow-visible"
+                      className="h-[440px] sm:h-[500px] lg:h-[540px] w-auto object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.85)]"
+                    />
+                  </ParallaxFloat>
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] flex items-center justify-center p-5">
+                  <RevealImage
+                    src={assetUrl(row.image)}
+                    alt={row.alt}
+                    transparentBg
+                    containerClassName="flex items-center justify-center"
+                    className="h-[280px] sm:h-[360px] lg:h-[420px] w-auto rounded-xl object-contain shadow-2xl"
+                  />
+                </div>
               )}
+            </div>
+
+            {/* Copy Column */}
+            <FadeInUp
+              direction={imageRight ? 'right' : 'left'}
+              delay={0.08}
+              className={imageRight ? 'lg:col-span-5 lg:order-1 space-y-5' : 'lg:col-span-5 lg:order-2 space-y-5'}
             >
-              {active && (
-                <motion.span
-                  layoutId="heroShowcaseActiveTab"
-                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-sky-300 via-white to-sky-200 shadow-[0_0_24px_rgba(56,189,248,0.45)]"
-                />
-              )}
-              <span className="relative z-10 inline-flex items-center gap-1.5">
-                {active && <Sparkles className="h-3 w-3 text-[#0B4FB8]" />}
-                {tab.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+              <div className="flex items-center gap-3">
+                <span className="font-display text-xs font-extrabold tracking-[0.2em] text-slate-500">
+                  0{idx + 1}
+                </span>
+                <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${row.tagColor}`}>
+                  <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
+                  {row.tag}
+                </span>
+              </div>
 
-      {/* Dark Glass Browser Frame */}
-      <motion.div
-        style={{ y: frameY }}
-        className="relative z-10 rounded-2xl border border-white/15 bg-[#0B1224]/90 p-2 shadow-[0_32px_90px_rgba(0,0,0,0.8)] backdrop-blur-xl ring-1 ring-sky-400/15"
-      >
-        <div className="flex flex-wrap items-center gap-3 rounded-t-xl border-b border-white/10 bg-[#0F172A]/95 px-4 py-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                {row.title}
+              </h3>
+
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                {row.description}
+              </p>
+
+              <ul className="space-y-2.5 pt-1 text-sm text-slate-200">
+                {row.points.map((pt) => (
+                  <li key={pt} className="flex items-center gap-2.5">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </FadeInUp>
           </div>
-          <div className="flex flex-1 min-w-[200px] items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-3 py-1 text-xs font-medium text-slate-300 truncate">
-            <Lock className="h-3 w-3 text-emerald-400 shrink-0" />
-            <span className="truncate">{current.url}</span>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            {current.badge}
-          </span>
-        </div>
-
-        <div className="relative block w-full overflow-hidden rounded-b-xl bg-[#050814] text-left min-h-[260px] sm:min-h-[420px]">
-          {!isCurrentLoaded && (
-            <div aria-hidden="true" className="absolute inset-0 ax-shimmer z-10 pointer-events-none" />
-          )}
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current.id}
-              src={assetUrl(current.image)}
-              alt={current.title}
-              onLoad={() => setLoadedMap((prev) => ({ ...prev, [current.id]: true }))}
-              initial={{ opacity: 0, scale: 1.03, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, scale: 0.99, filter: 'blur(4px)' }}
-              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-              className={cn(
-                'w-full',
-                current.contain
-                  ? 'h-[400px] sm:h-[480px] object-contain bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] p-3'
-                  : 'h-auto max-h-[520px] object-cover object-top'
-              )}
-            />
-          </AnimatePresence>
-        </div>
-      </motion.div>
-
-      {/* Floating Framed Mobile App Mockup (Full Phone with Bottom Navigation Bar) */}
-      <motion.div
-        style={{ y: mobileY }}
-        initial={{ opacity: 0, x: 30, scale: 0.92 }}
-        whileInView={{ opacity: 1, x: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden md:block absolute -right-6 -bottom-10 z-20 w-44 lg:w-52 ax-float-slow pointer-events-none"
-      >
-        <img
-          src={assetUrl('images/smartschool-mobile-framed.png')}
-          alt="SmartSchool Android App framed mobile dashboard"
-          className="w-full h-auto object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.85)]"
-        />
-      </motion.div>
-    </motion.div>
+        );
+      })}
+    </div>
   );
 }

@@ -12,7 +12,7 @@ import {
   StaggerGrid,
   StaggerItem,
 } from '@/Components/MotionPrimitives';
-import { GALLERY_SCREENS, SITE_INFO } from '@/data/site';
+import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
 
 export default function Home() {
@@ -54,14 +54,14 @@ export default function Home() {
 
         <div className="container relative z-10">
           <div className="max-w-2xl lg:max-w-[660px] py-4 sm:py-10">
-            <FadeInUp yOffset={16} duration={0.55}>
+            <FadeInUp immediate yOffset={16} duration={0.55}>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300 backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
                 Cloud Software Engineering &bull; Bushenyi, Uganda
               </span>
             </FadeInUp>
 
-            <FadeInUp delay={0.08} yOffset={28} blur>
+            <FadeInUp immediate delay={0.08} yOffset={28} blur>
               <h1 className="mt-6 text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-white leading-[1.03]">
                 Build{' '}
                 <span className="bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#F97316] bg-clip-text text-transparent ax-gradient-text">
@@ -72,14 +72,14 @@ export default function Home() {
               </h1>
             </FadeInUp>
 
-            <FadeInUp delay={0.16} yOffset={20}>
+            <FadeInUp immediate delay={0.16} yOffset={20}>
               <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
                 High-reliability school ERPs, custom web applications, and Android mobile platforms engineered in Uganda for schools, colleges, and ambitious organizations.
               </p>
             </FadeInUp>
 
             {/* Modal + Satalia Circular-Arrow CTA Buttons */}
-            <FadeInUp delay={0.24} yOffset={20}>
+            <FadeInUp immediate delay={0.24} yOffset={20}>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link
                   href={routeUrl('/systems/smartschool')}
@@ -158,7 +158,7 @@ export default function Home() {
               <span className="text-slate-400">Web &amp; Mobile.</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-400">
-              Switch between real screens from SmartSchool.ug—running live across Ugandan primary and secondary schools.
+              Explore every live screen of SmartSchool.ug—web portal, report cards, fees ledger, and Android mobile app.
             </p>
           </FadeInUp>
 
@@ -254,58 +254,48 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRODUCTION INTERFACES GALLERY (Dark Enterprise Bento Cards) */}
+      {/* SCHOOL WEBSITES & CUSTOM PLATFORMS */}
       <section className="py-20 sm:py-28 bg-[#070C1B] border-y border-white/10">
         <div className="container">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-14">
             <span className="inline-flex items-center rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
-              Software In Action
+              Beyond School ERP
             </span>
             <h2 className="mt-4 text-3xl sm:text-5xl font-extrabold text-white">
-              Production Interfaces &amp; Workflows
+              Websites &amp; Custom Software Solutions
             </h2>
             <p className="mt-3 text-slate-400">
-              Real screens and mobile interfaces engineered for Ugandan institutions.
+              Tailored websites, institutional portals, and enterprise tools engineered in Uganda.
             </p>
           </FadeInUp>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            {GALLERY_SCREENS.map((screen, idx) => (
-              <StaggerItem key={screen.src}>
-                <div className="ax-glass-card h-full w-full text-left rounded-3xl p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-display text-base sm:text-lg font-extrabold text-white truncate">{screen.label}</span>
-                    <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-0.5 text-[11px] font-bold text-emerald-300 shrink-0">
-                      {screen.badge}
-                    </span>
-                  </div>
-                  <div
-                    className={
-                      screen.contain
-                        ? 'overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] h-72 sm:h-80 flex items-center justify-center p-4'
-                        : 'overflow-hidden rounded-2xl border border-white/10 bg-[#050814]'
-                    }
-                  >
-                    <RevealImage
-                      src={assetUrl(screen.src)}
-                      alt={screen.title}
-                      delay={idx * 0.06}
-                      transparentBg={!!screen.contain}
-                      containerClassName={screen.contain ? 'h-full flex items-center justify-center' : 'w-full'}
-                      className={
-                        screen.contain
-                          ? 'h-full w-auto rounded-xl object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.6)]'
-                          : 'h-72 sm:h-80 w-full object-cover object-top'
-                      }
-                    />
-                  </div>
-                  <p className="mt-4 text-sm text-slate-400 leading-relaxed">
-                    {screen.note}
-                  </p>
+          <div className="space-y-10">
+            <div className="ax-glass-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-white/10 bg-[#050814]">
+                <RevealImage
+                  src={assetUrl('images/school-websites-showcase.jpg')}
+                  alt="Modern School and Institutional Websites"
+                  className="h-64 sm:h-80 w-full object-cover object-top"
+                />
+              </div>
+              <FadeInUp direction="left" delay={0.08} className="lg:col-span-5 space-y-4">
+                <span className="inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">
+                  Custom Design
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                  Modern School &amp; Institutional Websites
+                </h3>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Fast, trustworthy websites tailored for Ugandan schools, colleges, and growing organizations—with admissions portals and direct SmartSchool integration.
+                </p>
+                <div className="pt-1">
+                  <Link href={routeUrl('/services')} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 transition-colors">
+                    Explore Web Services <ArrowRight className="h-4 w-4 text-sky-400" />
+                  </Link>
                 </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
+              </FadeInUp>
+            </div>
+          </div>
         </div>
       </section>
 
