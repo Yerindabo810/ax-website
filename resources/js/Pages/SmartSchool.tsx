@@ -68,48 +68,90 @@ export default function SmartSchool() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-8">
+            {/* Showcase 1: Dashboard Overview */}
             <FadeInUp>
-              <div className="w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
-                <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">Dashboard Overview</span>
-                </div>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-sm">
+                <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
                   <img
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool.ug Dashboard"
-                    className="aspect-video w-full object-cover object-top"
+                    className="w-full h-[260px] sm:h-[340px] lg:h-[400px] object-cover object-top"
                   />
+                </div>
+                <div className="lg:col-span-5 space-y-4">
+                  <span className="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-[#0B4FB8]">
+                    Executive Portal
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Dashboard Overview
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    See your whole school at a glance—learner enrollment, attendance, fees collected, and pending balances in real time.
+                  </p>
+                  <ul className="space-y-2 text-sm text-slate-700">
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Live enrollment, staff, and daily attendance counts</li>
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Termly fees collections and balance summaries</li>
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Quick access to every school module from one menu</li>
+                  </ul>
                 </div>
               </div>
             </FadeInUp>
 
-            <FadeInUp delay={0.08}>
-              <div className="w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
-                <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">CBC Report Cards</span>
+            {/* Showcase 2: CBC & UNEB Report Cards */}
+            <FadeInUp delay={0.06}>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-sm">
+                <div className="lg:col-span-5 order-2 lg:order-1 space-y-4">
+                  <span className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700">
+                    UNEB &amp; CBC Ready
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Official Report Cards
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Generate clean, print-ready A4 PDF report cards for Primary, O-Level CBC, and A-Level in one click—no manual calculations.
+                  </p>
+                  <ul className="space-y-2 text-sm text-slate-700">
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Automatic grading, divisions, and teacher comments</li>
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Built-in QR code for instant report verification</li>
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Bulk printing for whole classes and streams</li>
+                  </ul>
                 </div>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-100 aspect-video flex items-center justify-center p-2">
+                <div className="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-100 flex items-center justify-center p-4 shadow-xs">
                   <img
                     src={assetUrl('images/smartschool-report-card-student.jpg')}
                     alt="Student holding SmartSchool.ug official CBC report card"
-                    className="h-full w-auto rounded-xl object-contain shadow-sm"
+                    className="h-[280px] sm:h-[360px] lg:h-[420px] w-auto rounded-xl object-contain shadow-md"
                   />
                 </div>
               </div>
             </FadeInUp>
 
-            <FadeInUp delay={0.16}>
-              <div className="w-full text-left rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
-                <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="font-display text-sm font-bold text-slate-900">SmartSchool Android App</span>
-                </div>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-100 to-blue-50 aspect-video flex items-center justify-center p-2">
+            {/* Showcase 3: SmartSchool Android App */}
+            <FadeInUp delay={0.12}>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-sm">
+                <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-100 via-white to-blue-50 flex items-center justify-center p-4 shadow-xs">
                   <img
                     src={assetUrl('images/smartschool-mobile-preview.png?v=2')}
                     alt="SmartSchool Android App interface"
-                    className="h-full w-auto rounded-xl object-contain shadow-md"
+                    className="h-[280px] sm:h-[360px] lg:h-[420px] w-auto rounded-xl object-contain shadow-md"
                   />
+                </div>
+                <div className="lg:col-span-5 space-y-4">
+                  <span className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
+                    Mobile Companion
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    SmartSchool Android App
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Keep parents, teachers, and school leaders connected right from their phones—fast, lightweight, and built for Uganda.
+                  </p>
+                  <ul className="space-y-2 text-sm text-slate-700">
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Parents view results, fees balances, and notices instantly</li>
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Teachers enter marks, take attendance, and view marksheets</li>
+                    <li className="flex items-center gap-2"><span className="text-emerald-600 font-bold">&#10003;</span> Instant push notifications for school updates</li>
+                  </ul>
                 </div>
               </div>
             </FadeInUp>

@@ -184,21 +184,21 @@ export default function Home() {
             </p>
           </div>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {GALLERY_SCREENS.map((screen) => (
               <StaggerItem key={screen.src}>
-                <div className="w-full text-left rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-sm">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-display text-sm font-bold text-slate-900 truncate">{screen.label}</span>
-                    <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 shrink-0">
+                <div className="h-full w-full text-left rounded-3xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm">
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <span className="font-display text-base font-extrabold text-slate-900 truncate">{screen.label}</span>
+                    <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-bold text-emerald-700 shrink-0">
                       {screen.badge}
                     </span>
                   </div>
                   <div
                     className={
                       screen.contain
-                        ? 'overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-100 aspect-video flex items-center justify-center p-2'
-                        : 'overflow-hidden rounded-xl border border-slate-200 bg-white'
+                        ? 'overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-100 h-64 sm:h-72 flex items-center justify-center p-3'
+                        : 'overflow-hidden rounded-2xl border border-slate-200 bg-white'
                     }
                   >
                     <img
@@ -206,12 +206,15 @@ export default function Home() {
                       alt={screen.title}
                       className={
                         screen.contain
-                          ? 'h-full w-auto rounded-lg object-contain shadow-sm'
-                          : 'aspect-video w-full object-cover object-top'
+                          ? 'h-full w-auto rounded-xl object-contain shadow-sm'
+                          : 'h-64 sm:h-72 w-full object-cover object-top'
                       }
                       loading="lazy"
                     />
                   </div>
+                  <p className="mt-3.5 text-sm text-slate-600 leading-relaxed">
+                    {screen.note}
+                  </p>
                 </div>
               </StaggerItem>
             ))}

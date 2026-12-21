@@ -274,6 +274,7 @@ export const GALLERY_SCREENS: Array<{
   title: string;
   label: string;
   badge: string;
+  note: string;
   contain?: boolean;
 }> = [
   {
@@ -281,12 +282,14 @@ export const GALLERY_SCREENS: Array<{
     title: 'SmartSchool.ug — Academic & Fees Dashboard',
     label: 'SmartSchool Dashboard',
     badge: 'Live in Schools',
+    note: 'Real-time overview of enrollment, attendance, and school fee collections.',
   },
   {
     src: 'images/smartschool-report-card-student.jpg',
     title: 'SmartSchool.ug — Student Holding Official CBC Report Card',
-    label: 'CBC Report Cards',
+    label: 'Official Report Cards',
     badge: 'UNEB Ready',
+    note: 'Instant Primary, O-Level CBC, and A-Level PDF report cards with verification QR codes.',
     contain: true,
   },
   {
@@ -294,23 +297,27 @@ export const GALLERY_SCREENS: Array<{
     title: 'SmartSchool.ug — Fees Recording & Billing Ledger',
     label: 'Fees & Billing Screen',
     badge: 'Bursar Ledger',
+    note: 'Track student payments, print receipts, and monitor termly balances effortlessly.',
   },
   {
     src: 'images/android-mobile-apps.jpg',
     title: 'Android & Offline Companion Apps',
     label: 'Android Companion Apps',
     badge: 'Android APK',
+    note: 'Fast Android app for parents, teachers, and school leaders on the go.',
   },
   {
     src: 'images/school-websites-showcase.jpg',
     title: 'Modern School & Institutional Websites',
     label: 'School Websites',
     badge: 'Custom Design',
+    note: 'Professional websites tailored for Ugandan schools and growing organizations.',
   },
   {
     src: 'images/custom-software-devices.jpg',
     title: 'Custom Web Portals & Software Systems',
     label: 'Custom Web & Portal Systems',
     badge: 'Custom Built',
+    note: 'Bespoke web applications and management portals built around your workflow.',
   },
 ];
