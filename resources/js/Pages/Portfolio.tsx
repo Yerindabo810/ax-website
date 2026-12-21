@@ -351,9 +351,8 @@ export default function Portfolio() {
               {/* Primary Resume & Contact CTAs */}
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
                 <a
-                  href={routeUrl('/resume?download=1')}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={routeUrl('/resume/download')}
+                  download="Anthony_Yerindabo_Resume.pdf"
                   className="ax-btn-sheen inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(249,115,22,0.35)] transition-all hover:scale-[1.03]"
                 >
                   <Download className="h-4 w-4" />
@@ -722,9 +721,8 @@ export default function Portfolio() {
             </p>
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
               <a
-                href={routeUrl('/resume?download=1')}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={routeUrl('/resume/download')}
+                download="Anthony_Yerindabo_Resume.pdf"
                 className="ax-btn-sheen inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.03]"
               >
                 <Download className="h-4 w-4" /> Download Resume (PDF)

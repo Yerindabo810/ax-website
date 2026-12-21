@@ -138,4 +138,15 @@ class SiteController extends Controller
     {
         return view('resume');
     }
+
+    public function downloadResume()
+    {
+        $path = base_path('files/Anthony_Yerindabo_Resume.pdf');
+        abort_unless(file_exists($path), 404);
+
+        return response()->download($path, 'Anthony_Yerindabo_Resume.pdf', [
+            'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
+    }
 }

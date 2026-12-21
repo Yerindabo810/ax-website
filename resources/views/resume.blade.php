@@ -598,7 +598,7 @@
     }
 
     .exp-bullets li::before {
-      content: "▸";
+      content: "\25B8";
       position: absolute;
       left: 0;
       top: 0;
@@ -895,18 +895,15 @@
       </div>
     </div>
     <div class="toolbar-actions">
-      <button type="button" class="btn btn-primary" onclick="window.print()">
+      <a href="{{ url('/resume/download') }}" download="Anthony_Yerindabo_Resume.pdf" class="btn btn-primary">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        Download / Save as PDF
-      </button>
+        Download PDF
+      </a>
       <a href="{{ url('/portfolio') }}" class="btn btn-ghost">
         &larr; Back to Portfolio
       </a>
     </div>
   </div>
-  <p class="print-tip">
-    Tip: Click <strong>Download / Save as PDF</strong>, choose <strong>Save as PDF</strong> as the destination, and ensure <strong>Background graphics</strong> is checked for full color fidelity.
-  </p>
 
   <div class="pages-wrap">
     <!-- ==================== PAGE 1 ==================== -->
@@ -1067,7 +1064,7 @@
             <article class="exp-item">
               <div class="exp-header">
                 <div class="exp-org">AX Technologies Uganda (Founder &amp; Lead Software Developer)</div>
-                <div class="exp-date">2023 – Present</div>
+                <div class="exp-date">2023 &ndash; Present</div>
               </div>
               <div class="exp-role">Bushenyi, Uganda &bull; Multi-Tenant SaaS, Android Apps &amp; Institutional Systems</div>
               <ul class="exp-bullets">
@@ -1081,7 +1078,7 @@
             <article class="exp-item">
               <div class="exp-header">
                 <div class="exp-org">King Solomon&rsquo;s College Kyatega</div>
-                <div class="exp-date">Aug 2025 – Present</div>
+                <div class="exp-date">Aug 2025 &ndash; Present</div>
               </div>
               <div class="exp-role">Teacher of Mathematics (O-Level &amp; A-Level)</div>
               <ul class="exp-bullets">
@@ -1093,7 +1090,7 @@
             <article class="exp-item">
               <div class="exp-header">
                 <div class="exp-org">Soma Secondary School</div>
-                <div class="exp-date">Feb 2025 – Jun 2025</div>
+                <div class="exp-date">Feb 2025 &ndash; Jun 2025</div>
               </div>
               <div class="exp-role">Assistant Teacher of Mathematics &amp; Physics (O-Level &amp; A-Level)</div>
               <ul class="exp-bullets">
@@ -1105,7 +1102,7 @@
             <article class="exp-item">
               <div class="exp-header">
                 <div class="exp-org">Nyakabanga Secondary School</div>
-                <div class="exp-date">Feb 2021 – Aug 2022</div>
+                <div class="exp-date">Feb 2021 &ndash; Aug 2022</div>
               </div>
               <div class="exp-role">Assistant Teacher of Mathematics &amp; Physics (O-Level &amp; A-Level)</div>
               <ul class="exp-bullets">
@@ -1234,7 +1231,7 @@
             <div class="edu-item">
               <div class="edu-header">
                 <div class="edu-degree">Bachelor of Science with Education (Physics &amp; Mathematics)</div>
-                <div class="edu-year">2022 – 2025</div>
+                <div class="edu-year">2022 &ndash; 2025</div>
               </div>
               <div class="edu-school">Muni University, Uganda &nbsp;&bull;&nbsp; <strong>Second Class Honours (Upper Division)</strong></div>
             </div>
@@ -1242,7 +1239,7 @@
             <div class="edu-item">
               <div class="edu-header">
                 <div class="edu-degree">Uganda Advanced Certificate of Education (UACE)</div>
-                <div class="edu-year">2019 – 2020</div>
+                <div class="edu-year">2019 &ndash; 2020</div>
               </div>
               <div class="edu-school">St. Kana Secondary School, Uganda</div>
             </div>
@@ -1250,7 +1247,7 @@
             <div class="edu-item">
               <div class="edu-header">
                 <div class="edu-degree">Uganda Certificate of Education (UCE)</div>
-                <div class="edu-year">2015 – 2018</div>
+                <div class="edu-year">2015 &ndash; 2018</div>
               </div>
               <div class="edu-school">Nyakabanga Secondary School, Uganda</div>
             </div>
@@ -1267,7 +1264,7 @@
             <article class="exp-item">
               <div class="exp-header">
                 <div class="exp-org">Class Coordinator, Muni University</div>
-                <div class="exp-date">2022 – 2025</div>
+                <div class="exp-date">2022 &ndash; 2025</div>
               </div>
               <div class="exp-role">Faculty of Education (B.Sc. with Education Cohort)</div>
               <ul class="exp-bullets">
@@ -1352,16 +1349,5 @@
       </main>
     </div>
   </div>
-
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('download') === '1') {
-        window.addEventListener('load', function () {
-          setTimeout(function () { window.print(); }, 450);
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
