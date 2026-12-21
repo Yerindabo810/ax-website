@@ -939,34 +939,34 @@
 
         <!-- Technical Stack -->
         <section>
-          <h2 class="sidebar-section-title">Technical Stack</h2>
+          <h2 class="sidebar-section-title">Technical Skills</h2>
           <div class="tech-stack-group">
-            <div class="tech-stack-label">Backend &amp; Cloud</div>
+            <div class="tech-stack-label">Backend &amp; Databases</div>
             <div class="competency-pills">
-              <span class="pill">PHP / Laravel</span>
-              <span class="pill">Multi-Tenant SaaS</span>
-              <span class="pill">MySQL / SQL</span>
+              <span class="pill">PHP &amp; Laravel</span>
+              <span class="pill">MySQL &amp; SQL</span>
               <span class="pill">REST APIs</span>
-              <span class="pill">Mobile Money &amp; SMS APIs</span>
+              <span class="pill">Payment &amp; SMS APIs</span>
+              <span class="pill">Cloud Deployment</span>
             </div>
           </div>
           <div class="tech-stack-group">
-            <div class="tech-stack-label">Frontend &amp; Mobile</div>
+            <div class="tech-stack-label">Web &amp; Mobile</div>
             <div class="competency-pills">
               <span class="pill">React &amp; TypeScript</span>
-              <span class="pill">React Native (Android)</span>
               <span class="pill">JavaScript &amp; HTML5</span>
               <span class="pill">Tailwind CSS</span>
-              <span class="pill">Offline Sync</span>
+              <span class="pill">React Native (Android)</span>
+              <span class="pill">Responsive Design</span>
             </div>
           </div>
           <div class="tech-stack-group" style="margin-bottom: 0;">
-            <div class="tech-stack-label">Scientific &amp; EdTech</div>
+            <div class="tech-stack-label">Teaching &amp; Tools</div>
             <div class="competency-pills">
+              <span class="pill">Mathematics &amp; Physics</span>
               <span class="pill">LaTeX Typesetting</span>
-              <span class="pill">UNEB CBC Engines</span>
-              <span class="pill">QR PDF Reporting</span>
               <span class="pill">MS Office Suite</span>
+              <span class="pill">Educational Tech</span>
             </div>
           </div>
         </section>
