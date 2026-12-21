@@ -130,12 +130,35 @@ export default function SmartSchool() {
             {/* Showcase 3: SmartSchool Android App */}
             <FadeInUp delay={0.12}>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-sm">
-                <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-100 via-white to-blue-50 flex items-center justify-center p-4 shadow-xs">
-                  <img
-                    src={assetUrl('images/smartschool-mobile-preview.png?v=2')}
-                    alt="SmartSchool Android App interface"
-                    className="h-[280px] sm:h-[360px] lg:h-[420px] w-auto rounded-xl object-contain shadow-md"
-                  />
+                <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-100 via-blue-50/60 to-indigo-100/60 flex items-center justify-center py-8 px-4 shadow-xs">
+                  {/* Realistic Android Phone Frame */}
+                  <div className="relative mx-auto w-[235px] sm:w-[260px]">
+                    {/* Side hardware buttons */}
+                    <span className="pointer-events-none absolute -right-[4px] top-24 h-12 w-[4px] rounded-r-sm bg-slate-800" />
+                    <span className="pointer-events-none absolute -right-[4px] top-40 h-8 w-[4px] rounded-r-sm bg-slate-800" />
+                    <span className="pointer-events-none absolute -left-[4px] top-28 h-10 w-[4px] rounded-l-sm bg-slate-800" />
+
+                    {/* Outer chassis */}
+                    <div className="relative rounded-[2.6rem] border-[7px] border-slate-900 bg-slate-950 p-1.5 shadow-[0_24px_55px_-15px_rgba(15,23,42,0.45)] ring-1 ring-slate-700/80">
+                      {/* Top speaker & front camera punch-hole */}
+                      <div className="pointer-events-none absolute top-3 left-1/2 z-10 -translate-x-1/2 flex items-center gap-2 rounded-full bg-slate-950/90 px-3 py-1">
+                        <span className="h-1 w-8 rounded-full bg-slate-700" />
+                        <span className="h-2 w-2 rounded-full bg-slate-800 ring-1 ring-blue-400/40" />
+                      </div>
+
+                      {/* Inner rounded phone screen */}
+                      <div className="overflow-hidden rounded-[2.05rem] bg-white">
+                        <img
+                          src={assetUrl('images/smartschool-mobile-preview.png?v=2')}
+                          alt="SmartSchool Android App interface"
+                          className="w-full h-[410px] sm:h-[450px] object-cover object-top block"
+                        />
+                      </div>
+
+                      {/* Bottom Android gesture pill */}
+                      <div className="pointer-events-none mx-auto mt-1.5 mb-0.5 h-1 w-20 rounded-full bg-slate-700/80" />
+                    </div>
+                  </div>
                 </div>
                 <div className="lg:col-span-5 space-y-4">
                   <span className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
