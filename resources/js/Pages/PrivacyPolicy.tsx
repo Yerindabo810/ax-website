@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-16 bg-[#050814] overflow-x-clip">
+      <section className="py-10 sm:py-16 bg-transparent overflow-x-clip">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             <aside className="hidden lg:block lg:col-span-3 sticky top-24 rounded-2xl border border-white/10 bg-[#0B1224] p-5 shadow-lg">

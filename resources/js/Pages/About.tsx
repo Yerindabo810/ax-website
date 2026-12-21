@@ -55,7 +55,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-22 bg-[#050814] overflow-x-clip">
+      <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <FadeInUp direction="right" className="lg:col-span-6 space-y-5">

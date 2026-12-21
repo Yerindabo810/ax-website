@@ -29,7 +29,7 @@ export default function Systems() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-22 bg-[#050814] overflow-x-clip">
+      <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container space-y-6 sm:space-y-8">
           <FadeInUp yOffset={30}>
             <article className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8">

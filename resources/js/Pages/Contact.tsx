@@ -26,7 +26,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-22 bg-[#050814] overflow-x-clip">
+      <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             <FadeInUp direction="right" className="lg:col-span-5 ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">

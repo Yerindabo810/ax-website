@@ -33,7 +33,7 @@ export default function Downloads() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-22 bg-[#050814] overflow-x-clip">
+      <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container">
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             <StaggerItem>

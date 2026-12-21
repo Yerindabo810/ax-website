@@ -45,9 +45,8 @@ export default function Portfolio() {
 
   return (
     <MainLayout title="Mr. Anthony Yerindabo | Founder & Software Developer — AX Technologies Uganda">
-      <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[150px] sm:pb-22 overflow-x-clip bg-[#050814] border-b border-white/10">
-        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-55" />
-        <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px] ax-float-slow" />
+      <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[150px] sm:pb-22 overflow-x-clip bg-transparent border-b border-white/10">
+        <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-blue-600/18 blur-[120px] ax-float-slow" />
         <div className="relative container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <FadeInUp immediate direction="right" className="lg:col-span-7 space-y-5 sm:space-y-6">
@@ -119,7 +118,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-22 bg-[#070C1B] overflow-x-clip">
+      <section className="py-12 sm:py-22 bg-[#070C1B]/30 overflow-x-clip">
         <div className="container">
           <FadeInUp blur className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white">Featured Systems &amp; Work</h2>
@@ -150,7 +149,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-22 bg-[#050814] border-y border-white/10 overflow-x-clip">
+      <section className="py-12 sm:py-22 bg-transparent border-y border-white/10 overflow-x-clip">
         <div className="container">
           <FadeInUp blur className="text-center max-w-xl mx-auto mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white">What I Build</h2>
@@ -191,7 +190,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-22 bg-[#070C1B] overflow-x-clip">
+      <section className="py-12 sm:py-22 bg-[#070C1B]/30 overflow-x-clip">
         <div className="container space-y-8 sm:space-y-12">
           <FadeInUp blur className="text-center max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white">Background &amp; Credentials</h2>

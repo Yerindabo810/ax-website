@@ -1,40 +1,53 @@
 import * as React from 'react';
 
-interface WaveStrand {
-  yRatio: number;
+interface DiagonalStrand {
+  offsetRatio: number; // -0.55 to +0.55 across rotated diagonal height
   amplitude: number;
   amplitude2: number;
   frequency: number;
   frequency2: number;
   speed: number;
   phaseOffset: number;
-  dotSpacing: number;
-  dotRadius: number;
-  color: string;
+  lineWidth: number;
+  colorStart: string;
+  colorMid: string;
+  colorEnd: string;
   alpha: number;
-  lineAlpha: number;
 }
 
-const WAVE_RIBBONS: WaveStrand[] = [
-  // Upper cyan-sky wave ribbon (4 braided dotted strands)
-  { yRatio: 0.17, amplitude: 28, amplitude2: 12, frequency: 0.0032, frequency2: 0.0071, speed: 0.55, phaseOffset: 0.0, dotSpacing: 14, dotRadius: 1.55, color: '56, 189, 248', alpha: 0.44, lineAlpha: 0.14 },
-  { yRatio: 0.195, amplitude: 34, amplitude2: 14, frequency: 0.0030, frequency2: 0.0066, speed: 0.50, phaseOffset: 0.65, dotSpacing: 15, dotRadius: 1.45, color: '34, 211, 238', alpha: 0.38, lineAlpha: 0.11 },
-  { yRatio: 0.22, amplitude: 26, amplitude2: 11, frequency: 0.0034, frequency2: 0.0062, speed: 0.46, phaseOffset: 1.3, dotSpacing: 16, dotRadius: 1.35, color: '96, 165, 250', alpha: 0.32, lineAlpha: 0.10 },
-  { yRatio: 0.245, amplitude: 22, amplitude2: 10, frequency: 0.0029, frequency2: 0.0058, speed: 0.42, phaseOffset: 1.95, dotSpacing: 18, dotRadius: 1.2, color: '129, 140, 248', alpha: 0.26, lineAlpha: 0.08 },
+const TOTAL_STRANDS = 32;
 
-  // Center signature wave ribbon (5 braided dotted strands with subtle AX orange accent)
-  { yRatio: 0.48, amplitude: 36, amplitude2: 16, frequency: 0.0028, frequency2: 0.0064, speed: 0.52, phaseOffset: 0.4, dotSpacing: 14, dotRadius: 1.65, color: '56, 189, 248', alpha: 0.46, lineAlpha: 0.15 },
-  { yRatio: 0.505, amplitude: 42, amplitude2: 18, frequency: 0.0026, frequency2: 0.0059, speed: 0.48, phaseOffset: 1.05, dotSpacing: 15, dotRadius: 1.55, color: '99, 102, 241', alpha: 0.40, lineAlpha: 0.12 },
-  { yRatio: 0.53, amplitude: 38, amplitude2: 15, frequency: 0.0031, frequency2: 0.0068, speed: 0.58, phaseOffset: 1.75, dotSpacing: 16, dotRadius: 1.6, color: '249, 115, 22', alpha: 0.38, lineAlpha: 0.11 },
-  { yRatio: 0.555, amplitude: 30, amplitude2: 13, frequency: 0.0027, frequency2: 0.0061, speed: 0.44, phaseOffset: 2.35, dotSpacing: 16, dotRadius: 1.4, color: '34, 211, 238', alpha: 0.34, lineAlpha: 0.10 },
-  { yRatio: 0.58, amplitude: 24, amplitude2: 11, frequency: 0.0033, frequency2: 0.0055, speed: 0.40, phaseOffset: 2.95, dotSpacing: 18, dotRadius: 1.25, color: '56, 189, 248', alpha: 0.28, lineAlpha: 0.08 },
-
-  // Lower horizon wave ribbon (4 braided dotted strands)
-  { yRatio: 0.80, amplitude: 32, amplitude2: 14, frequency: 0.0030, frequency2: 0.0065, speed: 0.49, phaseOffset: 1.1, dotSpacing: 14, dotRadius: 1.6, color: '34, 211, 238', alpha: 0.44, lineAlpha: 0.14 },
-  { yRatio: 0.825, amplitude: 38, amplitude2: 16, frequency: 0.0027, frequency2: 0.0060, speed: 0.45, phaseOffset: 1.8, dotSpacing: 15, dotRadius: 1.5, color: '56, 189, 248', alpha: 0.38, lineAlpha: 0.12 },
-  { yRatio: 0.85, amplitude: 28, amplitude2: 12, frequency: 0.0033, frequency2: 0.0058, speed: 0.54, phaseOffset: 2.5, dotSpacing: 16, dotRadius: 1.4, color: '249, 115, 22', alpha: 0.34, lineAlpha: 0.10 },
-  { yRatio: 0.875, amplitude: 22, amplitude2: 10, frequency: 0.0029, frequency2: 0.0053, speed: 0.41, phaseOffset: 3.1, dotSpacing: 18, dotRadius: 1.25, color: '96, 165, 250', alpha: 0.28, lineAlpha: 0.08 },
+const PALETTES: Array<[string, string, string]> = [
+  ['56, 189, 248', '34, 211, 238', '99, 102, 241'],   // sky -> cyan -> indigo
+  ['37, 99, 235', '56, 189, 248', '34, 211, 238'],    // blue -> sky -> cyan
+  ['99, 102, 241', '56, 189, 248', '249, 115, 22'],   // indigo -> sky -> orange accent
+  ['34, 211, 238', '96, 165, 250', '129, 140, 248'],  // cyan -> light blue -> violet-indigo
 ];
+
+const DIAGONAL_STRANDS: DiagonalStrand[] = Array.from({ length: TOTAL_STRANDS }, (_, i) => {
+  const progress = i / (TOTAL_STRANDS - 1); // 0..1
+  // Cluster lightly into flowing bands while covering the entire diagonal canvas
+  const bandPull = Math.sin(progress * Math.PI * 5) * 0.018;
+  const offsetRatio = (progress - 0.5) * 1.12 + bandPull;
+  const palette = PALETTES[i % PALETTES.length];
+  const isAccent = i % 7 === 3;
+  const isPrimary = i % 3 === 0;
+
+  return {
+    offsetRatio,
+    amplitude: 22 + (i % 5) * 9,
+    amplitude2: 9 + (i % 4) * 4.5,
+    frequency: 0.0024 + (i % 6) * 0.00028,
+    frequency2: 0.0052 + (i % 5) * 0.00045,
+    speed: 0.36 + (i % 5) * 0.065,
+    phaseOffset: i * 0.42,
+    lineWidth: isAccent ? 1.55 : isPrimary ? 1.3 : 0.95,
+    colorStart: isAccent ? '249, 115, 22' : palette[0],
+    colorMid: palette[1],
+    colorEnd: palette[2],
+    alpha: isAccent ? 0.36 : isPrimary ? 0.32 : 0.2,
+  };
+});
 
 export function DottedWaveBackground() {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
@@ -83,63 +96,60 @@ export function DottedWaveBackground() {
     const drawFrame = (timeMs: number) => {
       const t = timeMs * 0.001;
       const isMobile = width < 640;
-      const ampScale = isMobile ? 0.62 : 1;
-      const spacingScale = isMobile ? 1.15 : 1;
+      const span = Math.hypot(width, height) * 1.28;
+      const halfSpan = span * 0.5;
+      const step = isMobile ? 22 : 18;
+      const ampScale = isMobile ? 0.68 : 1;
 
       ctx.clearRect(0, 0, width, height);
+      ctx.save();
+      // Rotate diagonally (bottom-left to top-right sweep across full viewport)
+      ctx.translate(width * 0.5, height * 0.5);
+      ctx.rotate(-0.46); // ~ -26.4 degrees
 
-      for (let i = 0; i < WAVE_RIBBONS.length; i++) {
-        const strand = WAVE_RIBBONS[i];
-        const step = Math.round(strand.dotSpacing * spacingScale);
-        const phase = t * strand.speed + strand.phaseOffset;
-        const scrollShift = (scrollY * (0.045 + (i % 3) * 0.015)) % 180;
-        const baseY = strand.yRatio * height + Math.sin(t * 0.35 + strand.phaseOffset) * (isMobile ? 8 : 14);
-        const amp1 = strand.amplitude * ampScale;
-        const amp2 = strand.amplitude2 * ampScale;
+      for (let i = 0; i < DIAGONAL_STRANDS.length; i++) {
+        const s = DIAGONAL_STRANDS[i];
+        const baseY =
+          s.offsetRatio * span +
+          Math.sin(t * 0.32 + s.phaseOffset) * (isMobile ? 10 : 18);
+        const phase = t * s.speed + s.phaseOffset;
+        const scrollShift = scrollY * (0.12 + (i % 4) * 0.025);
+        const amp1 = s.amplitude * ampScale;
+        const amp2 = s.amplitude2 * ampScale;
 
-        // Subtle dashed/dotted wave guide stroke
+        const grad = ctx.createLinearGradient(-halfSpan, baseY, halfSpan, baseY);
+        grad.addColorStop(0, `rgba(${s.colorStart}, ${(s.alpha * 0.35).toFixed(3)})`);
+        grad.addColorStop(0.28, `rgba(${s.colorStart}, ${s.alpha.toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(${s.colorMid}, ${(s.alpha * 1.15).toFixed(3)})`);
+        grad.addColorStop(0.82, `rgba(${s.colorEnd}, ${s.alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${s.colorEnd}, ${(s.alpha * 0.3).toFixed(3)})`);
+
         ctx.beginPath();
-        ctx.setLineDash([2, step - 2]);
-        ctx.lineDashOffset = -(t * 24 * strand.speed);
-        ctx.strokeStyle = `rgba(${strand.color}, ${strand.lineAlpha})`;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = s.lineWidth;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
-        for (let x = -step; x <= width + step; x += step) {
+        for (let x = -halfSpan; x <= halfSpan; x += step) {
           const y =
             baseY +
-            Math.sin((x + scrollShift) * strand.frequency + phase) * amp1 +
-            Math.cos((x - scrollShift * 0.6) * strand.frequency2 - phase * 0.72) * amp2;
-          if (x === -step) {
+            Math.sin((x + scrollShift) * s.frequency + phase) * amp1 +
+            Math.cos((x - scrollShift * 0.55) * s.frequency2 - phase * 0.68) * amp2;
+
+          if (x === -halfSpan) {
             ctx.moveTo(x, y);
           } else {
             ctx.lineTo(x, y);
           }
         }
         ctx.stroke();
-
-        // Crisp glowing wave dots moving smoothly along the path
-        ctx.setLineDash([]);
-        const driftOffset = (t * 20 * strand.speed) % step;
-        for (let x = -step + driftOffset; x <= width + step; x += step) {
-          const wave1 = Math.sin((x + scrollShift) * strand.frequency + phase);
-          const wave2 = Math.cos((x - scrollShift * 0.6) * strand.frequency2 - phase * 0.72);
-          const y = baseY + wave1 * amp1 + wave2 * amp2;
-
-          // Crest emphasis: dots glow slightly brighter & larger at wave peaks
-          const crest = (wave1 + 1) * 0.5;
-          const r = strand.dotRadius * (0.78 + crest * 0.42);
-          const a = strand.alpha * (0.58 + crest * 0.52);
-
-          ctx.fillStyle = `rgba(${strand.color}, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
       }
+
+      ctx.restore();
     };
 
     if (prefersReducedMotion) {
-      drawFrame(1200);
+      drawFrame(1800);
     } else {
       const loop = (now: number) => {
         if (!isHidden) {
@@ -162,7 +172,7 @@ export function DottedWaveBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[25] h-full w-full select-none"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full select-none"
     />
   );
 }

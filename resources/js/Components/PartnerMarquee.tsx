@@ -5,7 +5,7 @@ export function PartnerMarquee() {
   const { assetUrl } = useRoutes();
 
   return (
-    <section className="border-y border-white/10 bg-[#070C1B] py-10 sm:py-14 overflow-hidden relative">
+    <section className="border-y border-white/10 bg-[#070C1B]/30 py-10 sm:py-14 overflow-hidden relative">
       <div className="container text-center mb-6 sm:mb-9">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -16,10 +16,7 @@ export function PartnerMarquee() {
         </h2>
       </div>
 
-      <div className="marquee-container relative w-full overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-36 bg-gradient-to-r from-[#070C1B] to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-36 bg-gradient-to-l from-[#070C1B] to-transparent z-10" />
-
+      <div className="marquee-container relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         <div className="marquee-track flex w-max items-center gap-3.5 sm:gap-5 animate-marquee">
           {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((logo, idx) => (
             <div

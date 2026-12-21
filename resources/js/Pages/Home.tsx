@@ -20,10 +20,9 @@ export default function Home() {
   return (
     <MainLayout title="AX Technologies Uganda | Web Application Development & Software Systems">
       {/* FULL-BLEED CINEMATIC DARK TECH HERO */}
-      <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[144px] sm:pb-24 overflow-x-clip bg-[#050814]">
-        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-70" />
-        <div className="pointer-events-none absolute -top-32 left-1/4 h-[340px] sm:h-[420px] w-[340px] sm:w-[420px] rounded-full bg-blue-600/20 blur-[120px] ax-float-slow" />
-        <div className="pointer-events-none absolute bottom-0 right-1/4 h-[260px] sm:h-[340px] w-[260px] sm:w-[340px] rounded-full bg-orange-500/15 blur-[110px] ax-float-reverse" />
+      <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[144px] sm:pb-24 overflow-x-clip bg-transparent">
+        <div className="pointer-events-none absolute -top-32 left-1/4 h-[340px] sm:h-[420px] w-[340px] sm:w-[420px] rounded-full bg-blue-600/18 blur-[120px] ax-float-slow" />
+        <div className="pointer-events-none absolute bottom-0 right-1/4 h-[260px] sm:h-[340px] w-[260px] sm:w-[340px] rounded-full bg-orange-500/14 blur-[110px] ax-float-reverse" />
 
         <div className="pointer-events-none hidden xl:block absolute inset-y-0 left-10 w-px bg-white/10" />
         <div className="pointer-events-none hidden xl:block absolute inset-y-0 right-10 w-px bg-white/10" />
@@ -98,13 +97,13 @@ export default function Home() {
             stagger={0.08}
           >
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/95 p-4 sm:p-6 hover:bg-white/[0.04] transition-colors">
+              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-[#F97316]">SmartSchool</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Flagship Cloud ERP</div>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/95 p-4 sm:p-6 hover:bg-white/[0.04] transition-colors">
+              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-sky-400">
                   <AnimatedCounter to={15} suffix="+" />
                 </div>
@@ -112,13 +111,13 @@ export default function Home() {
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/95 p-4 sm:p-6 hover:bg-white/[0.04] transition-colors">
+              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-emerald-400">CBC &amp; UNEB</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Primary, O &amp; A-Level</div>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="h-full bg-[#070C1B]/95 p-4 sm:p-6 hover:bg-white/[0.04] transition-colors">
+              <div className="h-full bg-[#070C1B]/45 backdrop-blur-sm p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-white">Bushenyi</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Uganda HQ &amp; Support</div>
               </div>
@@ -128,7 +127,7 @@ export default function Home() {
       </section>
 
       {/* INTERACTIVE LIVE PLATFORM SHOWCASE SECTION */}
-      <section className="relative py-14 sm:py-24 bg-[#050814] border-t border-white/10 overflow-x-clip">
+      <section className="relative py-14 sm:py-24 bg-transparent border-t border-white/10 overflow-x-clip">
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-px w-2/3 bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" />
         <div className="container relative">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
@@ -151,8 +150,7 @@ export default function Home() {
       <PartnerMarquee />
 
       {/* FLAGSHIP SCHOOL SYSTEM SPOTLIGHT */}
-      <section className="relative py-14 sm:py-24 bg-[#050814] overflow-x-clip">
-        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-50" />
+      <section className="relative py-14 sm:py-24 bg-transparent overflow-x-clip">
         <div className="container relative">
           <FadeInUp blur className="max-w-2xl mb-8 sm:mb-12">
             <span className="inline-flex items-center rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
@@ -237,7 +235,7 @@ export default function Home() {
       </section>
 
       {/* SCHOOL WEBSITES & CUSTOM PLATFORMS */}
-      <section className="py-14 sm:py-24 bg-[#070C1B] border-y border-white/10 overflow-x-clip">
+      <section className="py-14 sm:py-24 bg-[#070C1B]/30 border-y border-white/10 overflow-x-clip">
         <div className="container">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
             <span className="inline-flex items-center rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
@@ -280,8 +278,7 @@ export default function Home() {
       </section>
 
       {/* IDEA LAB & PARTNERSHIPS */}
-      <section className="py-14 sm:py-24 bg-[#050814] relative overflow-x-clip">
-        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-45" />
+      <section className="py-14 sm:py-24 bg-transparent relative overflow-x-clip">
         <div className="container relative">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
             <span className="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">

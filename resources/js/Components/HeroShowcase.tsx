@@ -115,7 +115,7 @@ export function HeroShowcase() {
                   </div>
                 </div>
               ) : row.isPhone ? (
-                <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224] via-[#0F1D3D] to-[#050814] flex items-center justify-center py-5 sm:py-8 px-3 sm:px-4">
+                <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224]/35 via-[#0F1D3D]/30 to-[#050814]/35 flex items-center justify-center py-5 sm:py-8 px-3 sm:px-4">
                   <ParallaxFloat offset={14}>
                     <RevealImage
                       src={assetUrl(row.image)}
@@ -128,7 +128,7 @@ export function HeroShowcase() {
                   </ParallaxFloat>
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] flex items-center justify-center p-3 sm:p-5">
+                <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A]/35 via-[#0B1224]/30 to-[#050814]/35 flex items-center justify-center p-3 sm:p-5">
                   <RevealImage
                     src={assetUrl(row.image)}
                     alt={row.alt}

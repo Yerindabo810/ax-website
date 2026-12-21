@@ -47,24 +47,22 @@
 
 .ax-dark-banner {
   position: relative;
-  background-color: #050814;
+  background-color: rgba(7, 13, 30, 0.34);
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.2), transparent 46%),
-    radial-gradient(circle at 82% 76%, rgba(249, 115, 22, 0.18), transparent 44%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(135deg, #050814 0%, #0b1430 52%, #0a2559 100%);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px, 100% 100%;
+    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.18), transparent 46%),
+    radial-gradient(circle at 82% 76%, rgba(249, 115, 22, 0.16), transparent 44%),
+    linear-gradient(135deg, rgba(5, 8, 20, 0.35) 0%, rgba(11, 20, 48, 0.32) 52%, rgba(10, 37, 89, 0.34) 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
   color: #ffffff;
 }
 
-/* Dark enterprise glass panel (Modal / Qumulo aesthetic) */
+/* Dark enterprise translucent glass panel so diagonal waves stay visible behind cards */
 .ax-glass-card {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 14, 28, 0.82) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(13, 21, 42, 0.38) 0%, rgba(7, 12, 26, 0.50) 100%);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.32s ease,
               box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);

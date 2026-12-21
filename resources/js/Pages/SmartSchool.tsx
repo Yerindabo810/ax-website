@@ -62,7 +62,7 @@ export default function SmartSchool() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 bg-[#050814] border-b border-white/10 overflow-x-clip">
+      <section className="py-14 sm:py-20 bg-transparent border-b border-white/10 overflow-x-clip">
         <div className="container">
           <FadeInUp blur className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-14 gap-4">
             <div className="inline-flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
@@ -214,7 +214,7 @@ export default function SmartSchool() {
         </div>
       </section>
 
-      <section className="py-20 bg-[#070C1B]">
+      <section className="py-20 bg-[#070C1B]/30">
         <div className="container">
           <FadeInUp direction="scale">
             <div className="ax-glass-card rounded-3xl p-8 sm:p-12 text-center">
