@@ -121,6 +121,80 @@
   animation: ax-float-reverse 8.5s ease-in-out infinite;
 }
 
+/* Infinite 360-degree 3D Glass Cube Rotations */
+@keyframes ax-cube-spin-1 {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
+
+@keyframes ax-cube-spin-2 {
+  0% {
+    transform: rotateX(360deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
+
+@keyframes ax-cube-spin-3 {
+  0% {
+    transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(0deg) rotateZ(360deg);
+  }
+}
+
+@keyframes ax-cube-spin-4 {
+  0% {
+    transform: rotateX(45deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(405deg) rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+@keyframes ax-plate-spin {
+  0% {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+.ax-cube-spin-1 {
+  animation: ax-cube-spin-1 18s linear infinite;
+}
+
+.ax-cube-spin-2 {
+  animation: ax-cube-spin-2 22s linear infinite;
+}
+
+.ax-cube-spin-3 {
+  animation: ax-cube-spin-3 16s linear infinite;
+}
+
+.ax-cube-spin-4 {
+  animation: ax-cube-spin-4 25s linear infinite;
+}
+
+.ax-cube-spin-fast {
+  animation: ax-cube-spin-1 11s linear infinite;
+}
+
+.ax-cube-spin-fast-rev {
+  animation: ax-cube-spin-2 13s linear infinite;
+}
+
+.ax-plate-spin {
+  animation: ax-plate-spin 28s linear infinite;
+}
+
 /* Animated gradient text */
 @keyframes ax-gradient-shift {
   0%, 100% {
@@ -185,7 +259,14 @@
   .ax-shimmer,
   .ax-float-slow,
   .ax-float-reverse,
-  .ax-gradient-text {
+  .ax-gradient-text,
+  .ax-cube-spin-1,
+  .ax-cube-spin-2,
+  .ax-cube-spin-3,
+  .ax-cube-spin-4,
+  .ax-cube-spin-fast,
+  .ax-cube-spin-fast-rev,
+  .ax-plate-spin {
     animation: none !important;
   }
   .ax-card-hover:hover,

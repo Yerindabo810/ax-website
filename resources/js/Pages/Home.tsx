@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
-import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Sparkles } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { HeroCubes3D } from '@/Components/HeroCubes3D';
 import { HeroShowcase } from '@/Components/HeroShowcase';
 import { PartnerMarquee } from '@/Components/PartnerMarquee';
 import {
@@ -28,86 +28,73 @@ export default function Home() {
         <div className="pointer-events-none absolute -top-32 left-1/4 h-[420px] w-[420px] rounded-full bg-blue-600/20 blur-[130px] ax-float-slow" />
         <div className="pointer-events-none absolute bottom-0 right-1/4 h-[340px] w-[340px] rounded-full bg-orange-500/15 blur-[120px] ax-float-reverse" />
 
-        {/* Full-bleed 3D Dark Architectural Artwork on right side */}
-        <motion.div
-          initial={{ opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-0 flex justify-end overflow-hidden"
-        >
-          <div className="relative w-full lg:w-[78%] h-full">
-            <img
-              src={assetUrl('images/ax-hero-3d.jpg')}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-cover object-right opacity-55 lg:opacity-95 ax-float-slow"
-            />
-            {/* Seamless radial/linear blend into #050814 */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050814] via-[#050814]/75 lg:via-[#050814]/45 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050814] via-transparent to-[#050814]/65" />
-          </div>
-        </motion.div>
-
         {/* Architectural vertical & horizontal guide rules (Satalia-style) */}
         <div className="pointer-events-none hidden xl:block absolute inset-y-0 left-10 w-px bg-white/10" />
         <div className="pointer-events-none hidden xl:block absolute inset-y-0 right-10 w-px bg-white/10" />
 
         <div className="container relative z-10">
-          <div className="max-w-2xl lg:max-w-[660px] py-4 sm:py-10">
-            <FadeInUp immediate yOffset={16} duration={0.55}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300 backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
-                Cloud Software Engineering &bull; Bushenyi, Uganda
-              </span>
-            </FadeInUp>
-
-            <FadeInUp immediate delay={0.08} yOffset={28} blur>
-              <h1 className="mt-6 text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-white leading-[1.03]">
-                Build{' '}
-                <span className="bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#F97316] bg-clip-text text-transparent ax-gradient-text">
-                  anything
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+            <div className="lg:col-span-6 xl:col-span-7 py-2 sm:py-8">
+              <FadeInUp immediate yOffset={16} duration={0.55}>
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300 backdrop-blur-md">
+                  <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
+                  Cloud Software Engineering &bull; Bushenyi, Uganda
                 </span>
-                <br />
-                for modern institutions.
-              </h1>
-            </FadeInUp>
+              </FadeInUp>
 
-            <FadeInUp immediate delay={0.16} yOffset={20}>
-              <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-                High-reliability school ERPs, custom web applications, and Android mobile platforms engineered in Uganda for schools, colleges, and ambitious organizations.
-              </p>
-            </FadeInUp>
-
-            {/* Modal + Satalia Circular-Arrow CTA Buttons */}
-            <FadeInUp immediate delay={0.24} yOffset={20}>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link
-                  href={routeUrl('/systems/smartschool')}
-                  className="ax-btn-sheen group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#1D4ED8] pl-6 pr-2.5 py-2.5 text-sm font-bold text-white shadow-[0_12px_35px_rgba(37,99,235,0.45)] transition-all hover:scale-[1.03] hover:shadow-[0_16px_45px_rgba(56,189,248,0.45)]"
-                >
-                  <span>Explore SmartSchool.ug</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-950 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="h-4 w-4" />
+              <FadeInUp immediate delay={0.08} yOffset={28} blur>
+                <h1 className="mt-6 text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-white leading-[1.03]">
+                  Build{' '}
+                  <span className="bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#F97316] bg-clip-text text-transparent ax-gradient-text">
+                    anything
                   </span>
-                </Link>
+                  <br />
+                  for modern institutions.
+                </h1>
+              </FadeInUp>
 
-                <Link
-                  href={routeUrl('/contact')}
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:border-sky-400/50 hover:bg-white/10"
-                >
-                  <span>Book a Demo</span>
-                  <ArrowRight className="h-4 w-4 text-sky-400 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
+              <FadeInUp immediate delay={0.16} yOffset={20}>
+                <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+                  High-reliability school ERPs, custom web applications, and Android mobile platforms engineered in Uganda for schools, colleges, and ambitious organizations.
+                </p>
+              </FadeInUp>
 
-                <a
-                  href="https://school.axtechnologies.net/"
-                  className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors"
-                >
-                  <span>Live Portal</span>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400" />
-                </a>
-              </div>
-            </FadeInUp>
+              {/* Modal + Satalia Circular-Arrow CTA Buttons */}
+              <FadeInUp immediate delay={0.24} yOffset={20}>
+                <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <Link
+                    href={routeUrl('/systems/smartschool')}
+                    className="ax-btn-sheen group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#1D4ED8] pl-6 pr-2.5 py-2.5 text-sm font-bold text-white shadow-[0_12px_35px_rgba(37,99,235,0.45)] transition-all hover:scale-[1.03] hover:shadow-[0_16px_45px_rgba(56,189,248,0.45)]"
+                  >
+                    <span>Explore SmartSchool.ug</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-950 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+
+                  <Link
+                    href={routeUrl('/contact')}
+                    className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:border-sky-400/50 hover:bg-white/10"
+                  >
+                    <span>Book a Demo</span>
+                    <ArrowRight className="h-4 w-4 text-sky-400 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+
+                  <a
+                    href="https://school.axtechnologies.net/"
+                    className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                  >
+                    <span>Live Portal</span>
+                    <ArrowUpRight className="h-4 w-4 text-slate-400" />
+                  </a>
+                </div>
+              </FadeInUp>
+            </div>
+
+            {/* Interactive 360-Degree Infinitely Rotating 3D Glass Cubes */}
+            <div className="lg:col-span-6 xl:col-span-5">
+              <HeroCubes3D />
+            </div>
           </div>
 
           {/* Architectural Hairline Metrics Strip */}
