@@ -1,51 +1,50 @@
 import * as React from 'react';
 
-interface DiagonalStrand {
-  offsetRatio: number; // -0.55 to +0.55 across rotated diagonal height
-  amplitude: number;
-  amplitude2: number;
-  frequency: number;
-  frequency2: number;
-  speed: number;
-  phaseOffset: number;
-  lineWidth: number;
-  colorStart: string;
-  colorMid: string;
-  colorEnd: string;
-  alpha: number;
+const STRAND_COUNT = 38;
+
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
 }
 
-const TOTAL_STRANDS = 32;
+function getStrandRgb(norm: number): [number, number, number] {
+  // Smooth ribbon color gradient across strands:
+  // indigo -> royal blue -> sky blue -> cyan -> subtle AX orange edge
+  if (norm < 0.35) {
+    const k = norm / 0.35;
+    return [
+      Math.round(lerp(99, 56, k)),
+      Math.round(lerp(102, 189, k)),
+      Math.round(lerp(241, 248, k)),
+    ];
+  }
+  if (norm < 0.78) {
+    const k = (norm - 0.35) / 0.43;
+    return [
+      Math.round(lerp(56, 34, k)),
+      Math.round(lerp(189, 211, k)),
+      Math.round(lerp(248, 238, k)),
+    ];
+  }
+  const k = (norm - 0.78) / 0.22;
+  return [
+    Math.round(lerp(34, 249, k)),
+    Math.round(lerp(211, 115, k)),
+    Math.round(lerp(238, 22, k)),
+  ];
+}
 
-const PALETTES: Array<[string, string, string]> = [
-  ['56, 189, 248', '34, 211, 238', '99, 102, 241'],   // sky -> cyan -> indigo
-  ['37, 99, 235', '56, 189, 248', '34, 211, 238'],    // blue -> sky -> cyan
-  ['99, 102, 241', '56, 189, 248', '249, 115, 22'],   // indigo -> sky -> orange accent
-  ['34, 211, 238', '96, 165, 250', '129, 140, 248'],  // cyan -> light blue -> violet-indigo
-];
-
-const DIAGONAL_STRANDS: DiagonalStrand[] = Array.from({ length: TOTAL_STRANDS }, (_, i) => {
-  const progress = i / (TOTAL_STRANDS - 1); // 0..1
-  // Cluster lightly into flowing bands while covering the entire diagonal canvas
-  const bandPull = Math.sin(progress * Math.PI * 5) * 0.018;
-  const offsetRatio = (progress - 0.5) * 1.12 + bandPull;
-  const palette = PALETTES[i % PALETTES.length];
-  const isAccent = i % 7 === 3;
-  const isPrimary = i % 3 === 0;
-
+const STRANDS = Array.from({ length: STRAND_COUNT }, (_, i) => {
+  const norm = i / (STRAND_COUNT - 1); // 0..1
+  const s = norm * 2 - 1; // -1..+1
+  const [r, g, b] = getStrandRgb(norm);
+  // Subtle emphasis on edge & core strands for crisp mesh definition
+  const edgeBoost = 1 - Math.abs(s) * 0.28;
   return {
-    offsetRatio,
-    amplitude: 22 + (i % 5) * 9,
-    amplitude2: 9 + (i % 4) * 4.5,
-    frequency: 0.0024 + (i % 6) * 0.00028,
-    frequency2: 0.0052 + (i % 5) * 0.00045,
-    speed: 0.36 + (i % 5) * 0.065,
-    phaseOffset: i * 0.42,
-    lineWidth: isAccent ? 1.55 : isPrimary ? 1.3 : 0.95,
-    colorStart: isAccent ? '249, 115, 22' : palette[0],
-    colorMid: palette[1],
-    colorEnd: palette[2],
-    alpha: isAccent ? 0.36 : isPrimary ? 0.32 : 0.2,
+    norm,
+    s,
+    rgb: `${r}, ${g}, ${b}`,
+    baseAlpha: (0.17 + edgeBoost * 0.24),
+    lineWidth: i % 5 === 0 ? 1.35 : 0.95,
   };
 });
 
@@ -96,60 +95,76 @@ export function DottedWaveBackground() {
     const drawFrame = (timeMs: number) => {
       const t = timeMs * 0.001;
       const isMobile = width < 640;
-      const span = Math.hypot(width, height) * 1.28;
-      const halfSpan = span * 0.5;
-      const step = isMobile ? 22 : 18;
-      const ampScale = isMobile ? 0.68 : 1;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.save();
-      // Rotate diagonally (bottom-left to top-right sweep across full viewport)
-      ctx.translate(width * 0.5, height * 0.5);
-      ctx.rotate(-0.46); // ~ -26.4 degrees
 
-      for (let i = 0; i < DIAGONAL_STRANDS.length; i++) {
-        const s = DIAGONAL_STRANDS[i];
-        const baseY =
-          s.offsetRatio * span +
-          Math.sin(t * 0.32 + s.phaseOffset) * (isMobile ? 10 : 18);
-        const phase = t * s.speed + s.phaseOffset;
-        const scrollShift = scrollY * (0.12 + (i % 4) * 0.025);
-        const amp1 = s.amplitude * ampScale;
-        const amp2 = s.amplitude2 * ampScale;
+      // Diagonal spine from Top-Right down to Bottom-Left
+      // Leaves Top-Left completely clean & free of waves
+      const startX = width * (isMobile ? 1.04 : 0.97);
+      const startY = -height * 0.08;
+      const endX = width * (isMobile ? 0.08 : 0.14);
+      const endY = height * 1.12;
 
-        const grad = ctx.createLinearGradient(-halfSpan, baseY, halfSpan, baseY);
-        grad.addColorStop(0, `rgba(${s.colorStart}, ${(s.alpha * 0.35).toFixed(3)})`);
-        grad.addColorStop(0.28, `rgba(${s.colorStart}, ${s.alpha.toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(${s.colorMid}, ${(s.alpha * 1.15).toFixed(3)})`);
-        grad.addColorStop(0.82, `rgba(${s.colorEnd}, ${s.alpha.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${s.colorEnd}, ${(s.alpha * 0.3).toFixed(3)})`);
+      const dx = endX - startX;
+      const dy = endY - startY;
+      const spineLen = Math.hypot(dx, dy) || 1;
+      // Unit normal perpendicular to the diagonal spine
+      const nx = -dy / spineLen;
+      const ny = dx / spineLen;
+
+      const maxSpread = Math.min(width, height) * (isMobile ? 0.2 : 0.18);
+      const spineWaveAmp = Math.min(width, height) * (isMobile ? 0.05 : 0.065);
+      const samples = isMobile ? 68 : 96;
+      const scrollPhase = scrollY * 0.0014;
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      for (let i = 0; i < STRANDS.length; i++) {
+        const strand = STRANDS[i];
+        const s = strand.s;
+
+        // 3D depth shading based on strand phase so overlapping crossings feel interlocked
+        const depthFactor = 0.65 + 0.35 * Math.cos(t * 0.7 + s * Math.PI);
+        const alpha = strand.baseAlpha * depthFactor;
 
         ctx.beginPath();
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = s.lineWidth;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
+        ctx.strokeStyle = `rgba(${strand.rgb}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = strand.lineWidth;
 
-        for (let x = -halfSpan; x <= halfSpan; x += step) {
-          const y =
-            baseY +
-            Math.sin((x + scrollShift) * s.frequency + phase) * amp1 +
-            Math.cos((x - scrollShift * 0.55) * s.frequency2 - phase * 0.68) * amp2;
+        for (let k = 0; k <= samples; k++) {
+          const u = k / samples; // 0 (top-right) -> 1 (bottom-left)
 
-          if (x === -halfSpan) {
-            ctx.moveTo(x, y);
+          // Flowing S-curve of the entire diagonal spine
+          const spineUndulation =
+            Math.sin(u * Math.PI * 2.1 - t * 0.72 + scrollPhase) * spineWaveAmp;
+
+          // Interlocking 3D ribbon twist: strands converge, weave across each other, and fan out
+          const twistAngle = u * Math.PI * 2.75 - t * 0.62 + scrollPhase * 0.8 + s * 0.35;
+          const braidOffset = Math.sin(twistAngle) * s * maxSpread;
+
+          // Traveling wave ripples along every strand so the mesh flows like real waves
+          const waveRipple =
+            Math.sin(u * Math.PI * 5.2 - t * 1.55 + s * 2.25 + scrollPhase) * (maxSpread * 0.34) +
+            Math.cos(u * Math.PI * 3.1 - t * 1.05 - s * 1.45) * (maxSpread * 0.16);
+
+          const perp = spineUndulation + braidOffset + waveRipple;
+
+          const px = startX + dx * u + nx * perp;
+          const py = startY + dy * u + ny * perp;
+
+          if (k === 0) {
+            ctx.moveTo(px, py);
           } else {
-            ctx.lineTo(x, y);
+            ctx.lineTo(px, py);
           }
         }
         ctx.stroke();
       }
-
-      ctx.restore();
     };
 
     if (prefersReducedMotion) {
-      drawFrame(1800);
+      drawFrame(2200);
     } else {
       const loop = (now: number) => {
         if (!isHidden) {
