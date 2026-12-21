@@ -785,11 +785,20 @@
       font-size: 8.5pt;
       font-weight: 700;
       color: var(--navy-dark);
-      min-height: 7mm;
+      min-height: 11mm;
       border-bottom: 0.8pt solid #94A3B8;
       padding-bottom: 0.6mm;
       display: flex;
       align-items: flex-end;
+    }
+
+    .sig-img {
+      height: 11mm;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      margin-bottom: -1mm;
     }
 
     .sig-label {
@@ -1326,7 +1335,9 @@
                 <div class="sig-label">Full Name</div>
               </div>
               <div class="sig-col">
-                <div class="sig-value" style="font-style: italic; font-weight: 600; color: #1E3A8A;">A. Yerindabo</div>
+                <div class="sig-value">
+                  <img class="sig-img" src="{{ asset('images/anthony-signature.png') }}" alt="Signature of Anthony Yerindabo" />
+                </div>
                 <div class="sig-label">Signature</div>
               </div>
               <div class="sig-col">
