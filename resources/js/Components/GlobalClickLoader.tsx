@@ -2,8 +2,6 @@ import * as React from 'react';
 import { router } from '@inertiajs/react';
 
 export function GlobalClickLoader() {
-  const [routeLoading, setRouteLoading] = React.useState(false);
-
   React.useEffect(() => {
     let activeEl: HTMLElement | null = null;
     let resetTimer: number | null = null;
@@ -39,7 +37,12 @@ export function GlobalClickLoader() {
       const clickable = target.closest('a[href], button') as HTMLElement | null;
       if (!clickable) return;
 
-      // Skip disabled controls, form submit buttons (they render their own spinner), and menu/dropdown toggles
+      // Never show button loader inside the top header bar, nav menus, or mobile drawer
+      if (clickable.closest('header, nav, aside')) {
+        return;
+      }
+
+      // Skip disabled controls, form submit buttons (they render their own spinner), and toggles
       if (
         clickable.hasAttribute('disabled') ||
         clickable.hasAttribute('aria-expanded') ||
@@ -56,7 +59,6 @@ export function GlobalClickLoader() {
         return;
       }
 
-      // Anchor links
       const anchor = clickable as HTMLAnchorElement;
       const rawHref = (anchor.getAttribute('href') || '').trim();
       if (
@@ -69,7 +71,6 @@ export function GlobalClickLoader() {
         return;
       }
 
-      // Skip brand logo or image-only wrapper links without button styling
       const isButtonLike =
         anchor.classList.contains('rounded-full') ||
         anchor.classList.contains('rounded-xl') ||
@@ -82,7 +83,6 @@ export function GlobalClickLoader() {
       const isDownload = anchor.hasAttribute('download');
       const isNewTab = anchor.target === '_blank';
 
-      // Brief tactile spinner for file downloads & new tabs; full navigation spinner for same-tab navigations
       if (isDownload || isNewTab) {
         setLoadingElement(anchor, 1500);
       } else {
@@ -90,47 +90,20 @@ export function GlobalClickLoader() {
       }
     };
 
-    const offStart = router.on('start', () => {
-      setRouteLoading(true);
-    });
-
-    const offFinish = router.on('finish', () => {
-      setRouteLoading(false);
-      clearActive();
-    });
-
-    const offError = router.on('error', () => {
-      setRouteLoading(false);
-      clearActive();
-    });
-
-    const handlePageShow = () => {
-      setRouteLoading(false);
-      clearActive();
-    };
+    const offFinish = router.on('finish', clearActive);
+    const offError = router.on('error', clearActive);
 
     document.addEventListener('click', handleClick, true);
-    window.addEventListener('pageshow', handlePageShow);
+    window.addEventListener('pageshow', clearActive);
 
     return () => {
       clearActive();
-      offStart();
       offFinish();
       offError();
       document.removeEventListener('click', handleClick, true);
-      window.removeEventListener('pageshow', handlePageShow);
+      window.removeEventListener('pageshow', clearActive);
     };
   }, []);
 
-  if (!routeLoading) return null;
-
-  return (
-    <div
-      aria-live="polite"
-      aria-label="Loading page"
-      className="pointer-events-none fixed top-0 left-0 right-0 z-[120] h-[3px] overflow-hidden bg-sky-500/15"
-    >
-      <div className="ax-top-loader-bar h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-[#F97316] shadow-[0_0_12px_rgba(56,189,248,0.85)]" />
-    </div>
-  );
+  return null;
 }
