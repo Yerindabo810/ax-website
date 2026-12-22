@@ -120,7 +120,7 @@ export default function Home() {
             </StaggerItem>
             <StaggerItem>
               <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
-                <div className="font-display text-xl sm:text-3xl font-extrabold text-emerald-400">99.9%</div>
+                <div className="font-display text-xl sm:text-3xl font-extrabold text-amber-400">99.9%</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Managed Cloud Uptime</div>
               </div>
             </StaggerItem>
@@ -187,7 +187,7 @@ export default function Home() {
 
             <StaggerItem>
               <div className="ax-glass-card h-full rounded-2xl p-6 sm:p-7 space-y-3.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-400">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-400/25 text-amber-400">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-extrabold text-white">Isolated Multi-Tenant Security</h3>
@@ -220,8 +220,8 @@ export default function Home() {
                     className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl border border-white/15 bg-white p-1.5 object-contain shrink-0"
                   />
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
                       Core EdTech Platform
                     </div>
                     <h3 className="text-xl sm:text-3xl font-extrabold">
@@ -235,10 +235,10 @@ export default function Home() {
                 </p>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-200 pt-1">
-                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Primary, O-Level CBC &amp; A-Level</li>
-                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Vector PDF report cards with QR</li>
-                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Fees ledgers, payroll &amp; Mobile Money</li>
-                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Native Android app &amp; SMS alerts</li>
+                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-[#F97316] shrink-0"><Check className="h-3.5 w-3.5" /></span> Primary, O-Level CBC &amp; A-Level</li>
+                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-[#F97316] shrink-0"><Check className="h-3.5 w-3.5" /></span> Vector PDF report cards with QR</li>
+                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-[#F97316] shrink-0"><Check className="h-3.5 w-3.5" /></span> Fees ledgers, payroll &amp; Mobile Money</li>
+                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-[#F97316] shrink-0"><Check className="h-3.5 w-3.5" /></span> Native Android app &amp; SMS alerts</li>
                 </ul>
               </div>
 
@@ -287,7 +287,7 @@ export default function Home() {
               />
             </div>
             <FadeInUp direction="left" delay={0.08} className="lg:col-span-5 space-y-4">
-              <span className="inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">
+              <span className="inline-flex rounded-full bg-orange-500/15 border border-orange-400/30 px-3 py-1 text-xs font-bold text-orange-300">
                 Institutional Web Design
               </span>
               <h3 className="text-xl sm:text-3xl font-extrabold text-white">
@@ -310,7 +310,7 @@ export default function Home() {
       <section className="py-14 sm:py-24 bg-transparent relative overflow-x-clip">
         <div className="container relative">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
-            <span className="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+            <span className="inline-flex items-center rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
               Engineering Partnerships
             </span>
             <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white tracking-tight">

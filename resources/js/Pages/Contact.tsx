@@ -85,7 +85,7 @@ export default function Contact() {
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-orange-400/35 bg-orange-500/15 py-3 text-sm font-bold text-orange-300 hover:bg-orange-500/25 transition-colors"
               >
                 Chat with Us on WhatsApp
               </a>

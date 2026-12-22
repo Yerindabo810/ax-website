@@ -131,7 +131,7 @@ export function PricingInteractive() {
                 <ul className="mt-4 space-y-2.5">
                   {tier.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5 text-xs text-slate-700">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F97316]" />
                       <span>{feat}</span>
                     </li>
                   ))}

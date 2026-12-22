@@ -108,7 +108,7 @@ export default function Services() {
                     <ul className="mt-4 sm:mt-5 space-y-2 text-sm text-slate-200 border-t border-white/10 pt-4">
                       {srv.points.map((pt) => (
                         <li key={pt} className="flex items-center gap-2.5">
-                          <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                          <Check className="h-4 w-4 text-[#F97316] shrink-0" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -151,7 +151,7 @@ export default function Services() {
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies,%20I%20would%20like%20to%20discuss%20a%20project.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-500/15 px-6 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-orange-400/35 bg-orange-500/15 px-6 py-3 text-sm font-bold text-orange-300 hover:bg-orange-500/25 transition-colors"
               >
                 WhatsApp ({SITE_INFO.primaryPhoneDisplay})
               </a>

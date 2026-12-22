@@ -167,14 +167,14 @@ export function ContactForm() {
           className={cn(
             'flex items-start gap-2.5 rounded-xl border p-4 text-sm',
             status.type === 'success'
-              ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
-              : 'border-rose-400/35 bg-rose-500/15 text-rose-200'
+              ? 'border-blue-400/35 bg-blue-500/15 text-blue-100'
+              : 'border-orange-400/40 bg-orange-500/15 text-orange-200'
           )}
         >
           {status.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-5 w-5 text-blue-400 shrink-0 mt-0.5" />
           ) : (
-            <AlertCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
+            <AlertCircle className="h-5 w-5 text-[#F97316] shrink-0 mt-0.5" />
           )}
           <div>
             {status.type === 'success' ? (

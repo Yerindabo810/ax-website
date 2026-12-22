@@ -49,7 +49,7 @@ export default function Downloads() {
                 </div>
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">
+                    <span className="inline-flex rounded-full bg-blue-500/15 border border-blue-400/30 px-3 py-1 text-xs font-bold text-blue-300">
                       Android App (.APK)
                     </span>
                     <h2 className="mt-3 text-lg sm:text-xl font-extrabold text-white">SmartSchool Mobile App</h2>
@@ -61,7 +61,7 @@ export default function Downloads() {
                     <a
                       href="https://school.axtechnologies.net/download-app"
                       download="SmartSchool.apk"
-                      className="ax-btn-sheen flex w-full items-center justify-center rounded-full bg-emerald-500 py-3 text-sm font-bold text-slate-950 shadow-sm hover:bg-emerald-400 transition-all hover:-translate-y-0.5"
+                      className="ax-btn-sheen flex w-full items-center justify-center rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3 text-sm font-bold text-white shadow-sm hover:opacity-95 transition-all hover:-translate-y-0.5"
                     >
                       Download SmartSchool.apk
                     </a>

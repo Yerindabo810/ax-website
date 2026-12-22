@@ -47,7 +47,7 @@ export default function SmartSchool() {
               <a
                 href="https://school.axtechnologies.net/download-app"
                 download="SmartSchool.apk"
-                className="ax-btn-sheen inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:bg-emerald-400 transition-all hover:-translate-y-0.5"
+                className="ax-btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:opacity-95 transition-all hover:-translate-y-0.5"
               >
                 Download Android App (APK)
               </a>
@@ -76,8 +76,8 @@ export default function SmartSchool() {
             </div>
 
             <div className="flex items-center gap-3 flex-wrap justify-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 text-xs font-bold text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live in Production
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 px-3.5 py-1 text-xs font-bold text-orange-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" /> Live in Production
               </span>
               <a href="https://school.axtechnologies.net/" className="rounded-full border border-sky-400/30 bg-sky-500/15 px-4 py-1.5 text-xs font-bold text-sky-300 hover:bg-sky-500/25 transition-colors">
                 Launch SmartSchool Landing Page &rarr;
@@ -107,9 +107,9 @@ export default function SmartSchool() {
                     See your whole school at a glance—learner enrollment, attendance, fees collected, and pending balances in real time.
                   </p>
                   <ul className="space-y-2.5 text-sm text-slate-200">
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Live enrollment, staff, and daily attendance counts</li>
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Termly fees collections and balance summaries</li>
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Quick access to every school module from one menu</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Live enrollment, staff, and daily attendance counts</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Termly fees collections and balance summaries</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Quick access to every school module from one menu</li>
                   </ul>
                 </FadeInUp>
               </div>
@@ -129,9 +129,9 @@ export default function SmartSchool() {
                     Generate clean, print-ready A4 PDF report cards for Primary, O-Level CBC, and A-Level in one click—no manual calculations.
                   </p>
                   <ul className="space-y-2.5 text-xs sm:text-sm text-slate-200">
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Automatic grading, divisions, and teacher comments</li>
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Built-in QR code for instant report verification</li>
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Bulk printing for whole classes and streams</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Automatic grading, divisions, and teacher comments</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Built-in QR code for instant report verification</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Bulk printing for whole classes and streams</li>
                   </ul>
                 </FadeInUp>
                 <div className="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1224] to-[#050814] flex items-center justify-center p-3 sm:p-5">
@@ -162,7 +162,7 @@ export default function SmartSchool() {
                   </ParallaxFloat>
                 </div>
                 <FadeInUp direction="left" delay={0.1} className="lg:col-span-5 space-y-4">
-                  <span className="inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">
+                  <span className="inline-flex rounded-full bg-blue-500/15 border border-blue-400/30 px-3 py-1 text-xs font-bold text-blue-300">
                     Mobile Companion
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
@@ -172,9 +172,9 @@ export default function SmartSchool() {
                     Keep parents, teachers, and school leaders connected right from their phones—fast, lightweight, and built for Uganda.
                   </p>
                   <ul className="space-y-2.5 text-sm text-slate-200">
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Parents view results, fees balances, and notices instantly</li>
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Teachers enter marks, take attendance, and view marksheets</li>
-                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Instant push notifications for school updates</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Parents view results, fees balances, and notices instantly</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Teachers enter marks, take attendance, and view marksheets</li>
+                    <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Instant push notifications for school updates</li>
                   </ul>
                 </FadeInUp>
               </div>
@@ -198,14 +198,14 @@ export default function SmartSchool() {
             </StaggerItem>
             <StaggerItem>
               <div className="ax-glass-card h-full rounded-2xl p-6">
-                <div className="mb-3 inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">Finance</div>
+                <div className="mb-3 inline-flex rounded-full bg-orange-500/15 border border-orange-400/30 px-3 py-1 text-xs font-bold text-orange-300">Finance</div>
                 <h3 className="text-base font-extrabold text-white">Fees &amp; Receipts</h3>
                 <p className="mt-1.5 text-sm text-slate-400">Track fees paid, student balances, receipts, and daily inflow.</p>
               </div>
             </StaggerItem>
             <StaggerItem>
               <div className="ax-glass-card h-full rounded-2xl p-6">
-                <div className="mb-3 inline-flex rounded-full bg-indigo-500/15 border border-indigo-400/30 px-3 py-1 text-xs font-bold text-indigo-300">Messaging</div>
+                <div className="mb-3 inline-flex rounded-full bg-blue-500/15 border border-blue-400/30 px-3 py-1 text-xs font-bold text-blue-300">Messaging</div>
                 <h3 className="text-base font-extrabold text-white">Parent SMS Alerts</h3>
                 <p className="mt-1.5 text-sm text-slate-400">Notify parents instantly on fee payments and released results.</p>
               </div>
@@ -233,7 +233,7 @@ export default function SmartSchool() {
                   href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda,%20we%20want%20to%20onboard%20our%20school%20onto%20SmartSchool.ug.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-6 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                  className="rounded-full border border-orange-400/35 bg-orange-500/15 px-6 py-3 text-sm font-bold text-orange-300 hover:bg-orange-500/25 transition-colors"
                 >
                   Chat on WhatsApp ({SITE_INFO.primaryPhoneDisplay})
                 </a>

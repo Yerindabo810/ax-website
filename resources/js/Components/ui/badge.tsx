@@ -9,7 +9,7 @@ const badgeVariants = cva(
       variant: {
         default: 'border-blue-200 bg-blue-50 text-[#0B4FB8]',
         orange: 'border-orange-200 bg-orange-50 text-orange-700',
-        emerald: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        emerald: 'border-amber-200 bg-amber-50 text-amber-800',
         navy: 'border-slate-700 bg-slate-900 text-white',
       },
     },

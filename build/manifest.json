@@ -1,16 +1,16 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-BmnjX5nx.css",
+    "file": "assets/app-CTTapN8t.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-BY9_MRj0.js",
+    "file": "assets/app-j0_NDzLL.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
     "css": [
-      "assets/app-BmnjX5nx.css"
+      "assets/app-CTTapN8t.css"
     ]
   }
 }

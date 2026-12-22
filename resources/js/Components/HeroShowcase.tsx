@@ -40,7 +40,7 @@ const SHOWCASE_ROWS = [
   {
     id: 'fees-billing',
     tag: 'Bursar Ledger',
-    tagColor: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
+    tagColor: 'bg-blue-500/15 border-blue-400/30 text-blue-300',
     title: 'Fees Recording & Billing Ledger',
     image: 'images/smartschool-fees-finance.png',
     alt: 'SmartSchool.ug Fees Recording and Billing Ledger',
@@ -57,7 +57,7 @@ const SHOWCASE_ROWS = [
   {
     id: 'mobile-app',
     tag: 'Android Companion App',
-    tagColor: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
+    tagColor: 'bg-orange-500/15 border-orange-400/30 text-orange-300',
     title: 'SmartSchool Android Mobile App',
     image: 'images/smartschool-mobile-framed.png',
     alt: 'SmartSchool Android App framed mobile preview with full navigation',
@@ -149,7 +149,7 @@ export function HeroShowcase() {
               <ul className="space-y-2 sm:space-y-2.5 pt-1 text-xs sm:text-sm text-slate-200">
                 {row.points.map((pt) => (
                   <li key={pt} className="flex items-start sm:items-center gap-2.5">
-                    <span className="mt-0.5 sm:mt-0 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
+                    <span className="mt-0.5 sm:mt-0 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-[#F97316] shrink-0">
                       <Check className="h-3.5 w-3.5" />
                     </span>
                     <span>{pt}</span>

@@ -88,7 +88,7 @@ export default function About() {
                 </StaggerItem>
                 <StaggerItem>
                   <div className="ax-glass-card rounded-xl p-3 sm:p-3.5 text-center">
-                    <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400">Daily</div>
+                    <div className="font-display text-xl sm:text-2xl font-extrabold text-amber-400">Daily</div>
                     <div className="text-[11px] font-bold text-slate-400">Backups</div>
                   </div>
                 </StaggerItem>

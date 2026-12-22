@@ -259,7 +259,7 @@ export function SiteHeader() {
                 aria-expanded={openDropdown === 'portals'}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-sky-400/40 hover:bg-white/10 hover:text-white"
               >
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-[#F97316] animate-pulse" />
                 Client Portals
                 <ChevronDown className={cn('h-3.5 w-3.5 text-slate-400 transition-transform duration-200', openDropdown === 'portals' && 'rotate-180')} />
               </button>
@@ -400,7 +400,7 @@ export function SiteHeader() {
                         href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 py-2 text-xs font-bold text-emerald-300"
+                        className="flex items-center justify-center gap-1.5 rounded-full border border-orange-400/35 bg-orange-500/15 py-2 text-xs font-bold text-orange-300"
                       >
                         <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                       </a>
@@ -456,7 +456,7 @@ function DropdownPanel({
                       {item.label}
                     </span>
                     {item.badge && (
-                      <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300 shrink-0">
+                      <span className="rounded-full bg-orange-500/15 border border-orange-400/30 px-2 py-0.5 text-[10px] font-bold text-orange-300 shrink-0">
                         {item.badge}
                       </span>
                     )}

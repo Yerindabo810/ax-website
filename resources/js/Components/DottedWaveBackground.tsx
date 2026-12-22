@@ -7,27 +7,27 @@ function lerp(a: number, b: number, t: number) {
 }
 
 function getStrandRgb(norm: number): [number, number, number] {
-  if (norm < 0.35) {
-    const k = norm / 0.35;
+  if (norm < 0.45) {
+    const k = norm / 0.45;
     return [
-      Math.round(lerp(99, 56, k)),
-      Math.round(lerp(102, 189, k)),
-      Math.round(lerp(241, 248, k)),
+      Math.round(lerp(29, 59, k)),
+      Math.round(lerp(78, 130, k)),
+      Math.round(lerp(216, 246, k)),
     ];
   }
   if (norm < 0.78) {
-    const k = (norm - 0.35) / 0.43;
+    const k = (norm - 0.45) / 0.33;
     return [
-      Math.round(lerp(56, 34, k)),
-      Math.round(lerp(189, 211, k)),
-      Math.round(lerp(248, 238, k)),
+      Math.round(lerp(59, 147, k)),
+      Math.round(lerp(130, 197, k)),
+      Math.round(lerp(246, 253, k)),
     ];
   }
   const k = (norm - 0.78) / 0.22;
   return [
-    Math.round(lerp(34, 249, k)),
-    Math.round(lerp(211, 115, k)),
-    Math.round(lerp(238, 22, k)),
+    Math.round(lerp(245, 249, k)),
+    Math.round(lerp(158, 115, k)),
+    Math.round(lerp(11, 22, k)),
   ];
 }
 

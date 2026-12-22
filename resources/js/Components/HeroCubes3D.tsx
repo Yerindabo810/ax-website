@@ -7,7 +7,7 @@ interface CubeSpec {
   x: string;
   y: string;
   spinClass: string;
-  accent: 'cyan' | 'orange' | 'prism' | 'emerald';
+  accent: 'blue' | 'orange' | 'prism' | 'gold';
   delay?: string;
 }
 
@@ -21,12 +21,12 @@ const CUBES: CubeSpec[] = [
     accent: 'prism',
   },
   {
-    id: 'cyan-mid',
+    id: 'blue-mid',
     size: 92,
     x: '25%',
     y: '54%',
     spinClass: 'ax-cube-spin-2',
-    accent: 'cyan',
+    accent: 'blue',
     delay: '-4s',
   },
   {
@@ -44,16 +44,16 @@ const CUBES: CubeSpec[] = [
     x: '24%',
     y: '16%',
     spinClass: 'ax-cube-spin-4',
-    accent: 'cyan',
+    accent: 'blue',
     delay: '-2s',
   },
   {
-    id: 'emerald-low',
+    id: 'gold-low',
     size: 62,
     x: '75%',
     y: '72%',
     spinClass: 'ax-cube-spin-2',
-    accent: 'emerald',
+    accent: 'gold',
     delay: '-5s',
   },
   {
@@ -62,7 +62,7 @@ const CUBES: CubeSpec[] = [
     x: '50%',
     y: '73%',
     spinClass: 'ax-cube-spin-4',
-    accent: 'cyan',
+    accent: 'blue',
     delay: '-3s',
   },
   {
@@ -99,24 +99,24 @@ const ACCENT_STYLES: Record<
   { bg: string; border: string; innerGlow: string }
 > = {
   prism: {
-    bg: 'linear-gradient(135deg, rgba(125,211,252,0.28) 0%, rgba(15,23,42,0.52) 48%, rgba(249,115,22,0.24) 100%)',
-    border: 'rgba(186, 230, 253, 0.62)',
-    innerGlow: 'inset 0 0 18px rgba(56,189,248,0.22)',
+    bg: 'linear-gradient(135deg, rgba(147,197,253,0.26) 0%, rgba(15,23,42,0.54) 48%, rgba(249,115,22,0.24) 100%)',
+    border: 'rgba(219, 234, 254, 0.58)',
+    innerGlow: 'inset 0 0 18px rgba(59,130,246,0.22)',
   },
-  cyan: {
-    bg: 'linear-gradient(145deg, rgba(56,189,248,0.3) 0%, rgba(15,23,42,0.55) 55%, rgba(37,99,235,0.28) 100%)',
-    border: 'rgba(125, 211, 252, 0.58)',
-    innerGlow: 'inset 0 0 16px rgba(56,189,248,0.26)',
+  blue: {
+    bg: 'linear-gradient(145deg, rgba(59,130,246,0.32) 0%, rgba(15,23,42,0.56) 55%, rgba(29,78,216,0.3) 100%)',
+    border: 'rgba(147, 197, 253, 0.56)',
+    innerGlow: 'inset 0 0 16px rgba(59,130,246,0.26)',
   },
   orange: {
-    bg: 'linear-gradient(135deg, rgba(251,146,60,0.3) 0%, rgba(15,23,42,0.52) 55%, rgba(56,189,248,0.2) 100%)',
+    bg: 'linear-gradient(135deg, rgba(249,115,22,0.32) 0%, rgba(15,23,42,0.54) 55%, rgba(37,99,235,0.22) 100%)',
     border: 'rgba(253, 186, 116, 0.62)',
     innerGlow: 'inset 0 0 16px rgba(249,115,22,0.25)',
   },
-  emerald: {
-    bg: 'linear-gradient(135deg, rgba(52,211,153,0.28) 0%, rgba(15,23,42,0.52) 55%, rgba(56,189,248,0.22) 100%)',
-    border: 'rgba(110, 231, 183, 0.56)',
-    innerGlow: 'inset 0 0 16px rgba(52,211,153,0.24)',
+  gold: {
+    bg: 'linear-gradient(135deg, rgba(245,158,11,0.3) 0%, rgba(15,23,42,0.54) 55%, rgba(249,115,22,0.24) 100%)',
+    border: 'rgba(252, 211, 77, 0.58)',
+    innerGlow: 'inset 0 0 16px rgba(245,158,11,0.24)',
   },
 };
 

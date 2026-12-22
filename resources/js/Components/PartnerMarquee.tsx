@@ -8,7 +8,7 @@ export function PartnerMarquee() {
     <section className="border-y border-white/10 bg-[#070C1B]/30 py-10 sm:py-14 overflow-hidden relative">
       <div className="container text-center mb-6 sm:mb-9">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
           Trusted Production Network
         </span>
         <h2 className="mt-2.5 sm:mt-3 text-lg sm:text-2xl font-extrabold text-white tracking-tight">

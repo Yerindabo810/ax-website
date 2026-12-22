@@ -72,7 +72,7 @@ function SkillIcon({ id }: { id: string }) {
   switch (id) {
     case 'laravel':
       return (
-        <svg className="h-4 w-4 shrink-0 text-[#FF4D4F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 7.5 8 5l5 2.5v6L8 16l-5-2.5v-6Z" />
           <path d="M13 10.5 17.5 8 21 9.8v5.2L16.5 17.5 13 15.7" />
           <path d="M8 16v3.5l5 2.5 5-2.5V16" />
@@ -81,9 +81,9 @@ function SkillIcon({ id }: { id: string }) {
     case 'mysql':
       return <Database className="h-4 w-4 shrink-0 text-sky-400" />;
     case 'api':
-      return <Webhook className="h-4 w-4 shrink-0 text-indigo-400" />;
+      return <Webhook className="h-4 w-4 shrink-0 text-blue-400" />;
     case 'payments':
-      return <MessageSquare className="h-4 w-4 shrink-0 text-emerald-400" />;
+      return <MessageSquare className="h-4 w-4 shrink-0 text-[#F97316]" />;
     case 'security':
       return <ShieldCheck className="h-4 w-4 shrink-0 text-amber-400" />;
     case 'cloud':
@@ -100,7 +100,7 @@ function SkillIcon({ id }: { id: string }) {
     case 'js':
       return (
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#FACC15" />
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#F59E0B" />
           <text x="12" y="16.5" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#0F172A" fontFamily="system-ui, sans-serif">JS</text>
         </svg>
       );
@@ -119,7 +119,7 @@ function SkillIcon({ id }: { id: string }) {
       );
     case 'android':
       return (
-        <svg className="h-4 w-4 shrink-0 text-[#34D399]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.122 8.95C15.59 8.244 13.85 7.84 12 7.84c-1.85 0-3.59.404-5.122 1.11L4.84 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.344-4.102-2.688-7.574-6.118-9.439Z" />
         </svg>
       );
@@ -131,7 +131,7 @@ function SkillIcon({ id }: { id: string }) {
       return <Atom className="h-4 w-4 shrink-0 text-sky-400" />;
     case 'latex':
       return (
-        <svg className="h-4 w-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-amber-300" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="3.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
           <text x="12" y="15" textAnchor="middle" fontSize="8.2" fontWeight="800" fill="currentColor" fontFamily="Georgia, serif">TeX</text>
         </svg>
@@ -171,9 +171,9 @@ const SKILL_GROUPS = [
   {
     title: 'Web & Mobile Development',
     icon: Smartphone,
-    accent: 'text-cyan-400',
-    iconBg: 'bg-cyan-500/15 border-cyan-400/30 text-cyan-400',
-    badgeClass: 'bg-cyan-500/10 border-cyan-400/25 text-slate-100 hover:border-cyan-400/50 hover:bg-cyan-500/15',
+    accent: 'text-blue-400',
+    iconBg: 'bg-blue-500/15 border-blue-400/30 text-blue-400',
+    badgeClass: 'bg-blue-500/10 border-blue-400/25 text-slate-100 hover:border-blue-400/50 hover:bg-blue-500/15',
     skills: [
       { id: 'react', label: 'React & TypeScript' },
       { id: 'js', label: 'JavaScript (ES6+)' },
@@ -338,7 +338,7 @@ export default function Portfolio() {
                   <MapPin className="h-3.5 w-3.5 text-sky-400 shrink-0" /> Bushenyi / Kyegegwa, Uganda
                 </span>
                 <a href={SITE_INFO.primaryTel} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 hover:border-sky-400/40 hover:text-white transition-colors">
-                  <Phone className="h-3.5 w-3.5 text-emerald-400 shrink-0" /> {SITE_INFO.primaryPhoneDisplay}
+                  <Phone className="h-3.5 w-3.5 text-[#F97316] shrink-0" /> {SITE_INFO.primaryPhoneDisplay}
                 </a>
                 <a href="mailto:anthonyerindabo01@gmail.com" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 hover:border-sky-400/40 hover:text-white transition-colors break-all sm:break-normal">
                   <Mail className="h-3.5 w-3.5 text-[#F97316] shrink-0" /> anthonyerindabo01@gmail.com
@@ -385,7 +385,7 @@ export default function Portfolio() {
                   className="w-full aspect-[4/4.4] object-cover object-top"
                 />
                 <div className="mt-2.5 sm:mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#050814]/90 border border-white/10 px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-white text-center">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F97316] animate-pulse" />
                   <span>Open for Software &amp; International Education Roles</span>
                 </div>
               </div>
@@ -412,7 +412,7 @@ export default function Portfolio() {
             </StaggerItem>
             <StaggerItem>
               <div className="ax-glass-card rounded-2xl p-4 sm:p-5 h-full">
-                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-emerald-400">2nd Upper</strong>
+                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-amber-400">2nd Upper</strong>
                 <span className="mt-0.5 block text-xs text-slate-400">B.Sc. Ed (Physics &amp; Math)</span>
               </div>
             </StaggerItem>
@@ -524,7 +524,7 @@ export default function Portfolio() {
       <section className="py-12 sm:py-20 bg-transparent overflow-x-clip border-b border-white/10">
         <div className="container">
           <FadeInUp className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
               <Briefcase className="h-3.5 w-3.5" /> Career Track Record
             </span>
             <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-white">Professional Experience</h2>
@@ -670,7 +670,7 @@ export default function Portfolio() {
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-300">
                       <span>{edu.school}</span>
                       {edu.distinction && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/15 border border-orange-400/30 px-2.5 py-0.5 text-xs font-bold text-orange-300">
                           <Award className="h-3.5 w-3.5" /> {edu.distinction}
                         </span>
                       )}
@@ -739,7 +739,7 @@ export default function Portfolio() {
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20Mr.%20Anthony%20Yerindabo,%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20connect.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-500/15 px-6 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-orange-400/35 bg-orange-500/15 px-6 py-3 text-sm font-bold text-orange-300 hover:bg-orange-500/25 transition-colors"
               >
                 Chat on WhatsApp
               </a>

@@ -34,8 +34,8 @@ export default function Systems() {
           <FadeInUp yOffset={30}>
             <article className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8">
               <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300 mb-3">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live in Production
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 px-3 py-1 text-xs font-bold text-orange-300 mb-3">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" /> Live in Production
                 </span>
                 <div className="relative block w-full overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-[#070B18]">
                   <RevealImage
@@ -63,10 +63,10 @@ export default function Systems() {
                   Primary &amp; Secondary school system with UNEB CBC grading, QR report cards, fees ledgers, and parent SMS alerts.
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-200">
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Primary &amp; Secondary curricula support</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Automated report cards with verification QR</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Bursar fee ledgers &amp; collection receipts</li>
-                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400 shrink-0" /> Parent SMS notification gateway</li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Primary &amp; Secondary curricula support</li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Automated report cards with verification QR</li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Bursar fee ledgers &amp; collection receipts</li>
+                  <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#F97316] shrink-0" /> Parent SMS notification gateway</li>
                 </ul>
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                   <a href="https://school.axtechnologies.net/" className="ax-btn-sheen inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-md hover:bg-sky-50 transition-all hover:-translate-y-0.5">
