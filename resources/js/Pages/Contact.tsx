@@ -32,7 +32,7 @@ export default function Contact() {
       <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-            <FadeInUp direction="left" delay={0.1} className="min-w-0 lg:col-span-7 ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl text-white">
+            <FadeInUp direction="left" delay={0.1} className="min-w-0 lg:col-span-7 ax-glass-card rounded-2xl sm:rounded-3xl py-5 pl-5 pr-10 sm:py-8 sm:pl-8 lg:pr-8 shadow-2xl text-white">
               <h2 className="text-xl sm:text-2xl font-extrabold text-white">{demo ? 'Demo request' : 'Send an inquiry'}</h2>
               <p className="mt-1.5 text-sm text-slate-400 mb-5 sm:mb-6">
                 Fill out the form below and our engineering team will reply promptly.

@@ -59,7 +59,7 @@ export function DottedWaveBackground() {
     const staticBackground =
       typeof window !== 'undefined' &&
       window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches;
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -217,7 +217,7 @@ export function DottedWaveBackground() {
       ref={canvasRef}
       aria-hidden="true"
       style={{ transform: 'translateZ(0)', willChange: 'transform' }}
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full select-none opacity-20 lg:opacity-40"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full select-none opacity-60 lg:opacity-40"
     />
   );
 }
