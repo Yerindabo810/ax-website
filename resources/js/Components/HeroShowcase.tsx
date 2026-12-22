@@ -1,4 +1,4 @@
-import { Check, Lock } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { FadeInUp, ParallaxFloat, RevealImage } from '@/Components/MotionPrimitives';
 import { useRoutes } from '@/lib/utils';
 
@@ -8,17 +8,16 @@ const SHOWCASE_ROWS = [
     tag: 'Production Live',
     tagColor: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
     title: 'SmartSchool Executive Dashboard',
-    url: 'https://school.axtechnologies.net/ax-secondary-school/',
     image: 'images/smartschool-executive-dashboard.png',
     alt: 'SmartSchool.ug Academic and Fees Executive Dashboard',
     description:
-      'Command your entire institution from one real-time dashboard—learner enrollment, daily attendance, termly fees collections, and staff insights.',
+      'Oversee your entire institution from one real-time executive workspace covering learner enrollment, daily attendance, termly fees collections, and departmental reporting.',
     points: [
-      'Live learner enrollment & class breakdown',
-      'Real-time fees collected vs pending balances',
-      'Instant access to every department module',
+      'Live learner enrollment and class stream summaries',
+      'Real-time fees collections against outstanding balances',
+      'Role-scoped navigation across every school department',
     ],
-    browserFrame: true,
+    isPhone: false,
     contain: false,
   },
   {
@@ -26,17 +25,16 @@ const SHOWCASE_ROWS = [
     tag: 'UNEB & CBC Compliant',
     tagColor: 'bg-orange-500/15 border-orange-400/30 text-orange-300',
     title: 'Official UNEB & CBC Report Cards',
-    url: 'https://school.axtechnologies.net/',
     image: 'images/smartschool-report-card-student.jpg',
     alt: 'Student holding official SmartSchool.ug CBC report card',
     description:
-      'Generate crisp, print-ready A4 PDF report cards for Primary, O-Level CBC, and A-Level in one click—complete with automatic grades, comments, and QR verification.',
+      'Generate print-ready A4 vector PDF report cards for Primary, O-Level CBC, and A-Level in one click, complete with automated grading, teacher remarks, and QR verification.',
     points: [
-      'Primary, Lower Secondary CBC & A-Level grading',
-      'Built-in QR code for authenticity verification',
-      'Bulk class & stream PDF generation in seconds',
+      'Primary, Lower Secondary CBC, and A-Level grading engines',
+      'Built-in QR code for instant authenticity verification',
+      'Bulk class and stream PDF generation in seconds',
     ],
-    browserFrame: false,
+    isPhone: false,
     contain: true,
   },
   {
@@ -44,17 +42,16 @@ const SHOWCASE_ROWS = [
     tag: 'Bursar Ledger',
     tagColor: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
     title: 'Fees Recording & Billing Ledger',
-    url: 'https://school.axtechnologies.net/',
     image: 'images/smartschool-fees-finance.png',
     alt: 'SmartSchool.ug Fees Recording and Billing Ledger',
     description:
-      'Eliminate manual fee books with automated student ledgers, instant receipts, termly balance tracking, and Mobile Money / SchoolPay reconciliation.',
+      'Replace paper fee registers with auditable student ledgers, instant receipts, termly balance tracking, and Mobile Money or SchoolPay reconciliation.',
     points: [
-      'Instant printable fee receipts & balance tracking',
-      'Daily collections inflow & bursar summaries',
-      'Automatic parent SMS confirmation on payment',
+      'Instant printable fee receipts and live balance statements',
+      'Daily collections inflow and bursar audit summaries',
+      'Automated parent SMS confirmation on every payment',
     ],
-    browserFrame: true,
+    isPhone: false,
     contain: false,
   },
   {
@@ -62,19 +59,17 @@ const SHOWCASE_ROWS = [
     tag: 'Android Companion App',
     tagColor: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
     title: 'SmartSchool Android Mobile App',
-    url: 'https://school.axtechnologies.net/download-app',
     image: 'images/smartschool-mobile-framed.png',
     alt: 'SmartSchool Android App framed mobile preview with full navigation',
     description:
-      'Keep parents, teachers, and school administrators connected on Android—view marks, check fee balances, enter scores, and receive instant school notices.',
+      'Keep parents, teachers, Heads of Department, and school administrators connected on Android for attendance, marks entry, report cards, fees, and instant circulars.',
     points: [
-      'Parent portal: results, fees, attendance & notices',
-      'Teacher portal: marks entry, marksheets & conduct',
-      'Lightweight Android APK built for Ugandan networks',
+      'Parent portal for results, fees, attendance, and notices',
+      'Staff workspace for attendance, marks entry, and approvals',
+      'Optimized Android app engineered for Ugandan networks',
     ],
-    browserFrame: false,
-    contain: true,
     isPhone: true,
+    contain: true,
   },
 ];
 
@@ -93,28 +88,7 @@ export function HeroShowcase() {
           >
             {/* Image Column */}
             <div className={imageRight ? 'lg:col-span-7 lg:order-2 min-w-0' : 'lg:col-span-7 lg:order-1 min-w-0'}>
-              {row.browserFrame ? (
-                <div className="rounded-xl sm:rounded-2xl border border-white/15 bg-[#0B1224]/95 p-1.5 sm:p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-sky-400/15">
-                  <div className="flex items-center gap-2 sm:gap-3 rounded-t-lg sm:rounded-t-xl border-b border-white/10 bg-[#0F172A] px-2.5 sm:px-3.5 py-1.5 sm:py-2">
-                    <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-rose-400/90" />
-                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-amber-400/90" />
-                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-400/90" />
-                    </div>
-                    <div className="flex flex-1 min-w-0 items-center gap-1.5 sm:gap-2 rounded-md sm:rounded-lg border border-white/10 bg-black/40 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-medium text-slate-300 truncate">
-                      <Lock className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-emerald-400 shrink-0" />
-                      <span className="truncate">{row.url}</span>
-                    </div>
-                  </div>
-                  <div className="overflow-hidden rounded-b-lg sm:rounded-b-xl bg-[#050814]">
-                    <RevealImage
-                      src={assetUrl(row.image)}
-                      alt={row.alt}
-                      className="w-full h-auto sm:h-[340px] lg:h-[390px] object-contain sm:object-cover sm:object-top"
-                    />
-                  </div>
-                </div>
-              ) : row.isPhone ? (
+              {row.isPhone ? (
                 <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B1224]/35 via-[#0F1D3D]/30 to-[#050814]/35 flex items-center justify-center py-5 sm:py-8 px-3 sm:px-4">
                   <ParallaxFloat offset={14}>
                     <RevealImage
@@ -127,7 +101,7 @@ export function HeroShowcase() {
                     />
                   </ParallaxFloat>
                 </div>
-              ) : (
+              ) : row.contain ? (
                 <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172A]/35 via-[#0B1224]/30 to-[#050814]/35 flex items-center justify-center p-3 sm:p-5">
                   <RevealImage
                     src={assetUrl(row.image)}
@@ -135,6 +109,14 @@ export function HeroShowcase() {
                     transparentBg
                     containerClassName="flex items-center justify-center w-full"
                     className="max-h-[300px] sm:max-h-none sm:h-[360px] lg:h-[420px] max-w-full w-auto rounded-xl object-contain shadow-2xl"
+                  />
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-[#050814] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+                  <RevealImage
+                    src={assetUrl(row.image)}
+                    alt={row.alt}
+                    className="w-full h-auto sm:h-[350px] lg:h-[400px] object-contain sm:object-cover sm:object-top"
                   />
                 </div>
               )}

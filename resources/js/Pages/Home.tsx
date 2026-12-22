@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight, ArrowUpRight, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Cpu, Headphones, ShieldCheck } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import { HeroCubes3D } from '@/Components/HeroCubes3D';
 import { HeroShowcase } from '@/Components/HeroShowcase';
@@ -40,16 +40,16 @@ export default function Home() {
             <div className="lg:col-span-6 xl:col-span-7 py-2 sm:py-8">
               <FadeInUp immediate yOffset={16} duration={0.55}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-sky-300">
-                  <Sparkles className="h-3.5 w-3.5 text-[#F97316] shrink-0" />
-                  Cloud Software Engineering &bull; Bushenyi, Uganda
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] shrink-0" />
+                  Enterprise Software Engineering &bull; Uganda
                 </span>
               </FadeInUp>
 
               <FadeInUp immediate delay={0.08} yOffset={28} blur>
-                <h1 className="mt-5 sm:mt-6 text-[34px] sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.03]">
-                  Build{' '}
+                <h1 className="mt-5 sm:mt-6 text-[34px] sm:text-6xl lg:text-[62px] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.04]">
+                  Enterprise{' '}
                   <span className="bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#F97316] bg-clip-text text-transparent ax-gradient-text">
-                    anything
+                    software
                   </span>
                   <br />
                   for modern institutions.
@@ -58,7 +58,7 @@ export default function Home() {
 
               <FadeInUp immediate delay={0.16} yOffset={20}>
                 <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-                  High-reliability school ERPs, custom web applications, and Android mobile platforms engineered in Uganda for schools, colleges, and ambitious organizations.
+                  We architect multi-tenant school ERP systems, institutional web portals, and Android companion apps trusted by schools, colleges, and organizations across Uganda.
                 </p>
               </FadeInUp>
 
@@ -78,7 +78,7 @@ export default function Home() {
                     href={routeUrl('/contact')}
                     className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white transition-all hover:border-sky-400/50 hover:bg-white/10"
                   >
-                    <span>Book a Demo</span>
+                    <span>Schedule a Consultation</span>
                     <ArrowRight className="h-4 w-4 text-sky-400 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
 
@@ -86,7 +86,7 @@ export default function Home() {
                     href="https://school.axtechnologies.net/"
                     className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors"
                   >
-                    <span>Live Portal</span>
+                    <span>Client Portal</span>
                     <ArrowUpRight className="h-4 w-4 text-slate-400" />
                   </a>
                 </div>
@@ -106,28 +106,28 @@ export default function Home() {
           >
             <StaggerItem>
               <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
-                <div className="font-display text-xl sm:text-3xl font-extrabold text-[#F97316]">SmartSchool</div>
-                <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Flagship Cloud ERP</div>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
                 <div className="font-display text-xl sm:text-3xl font-extrabold text-sky-400">
                   <AnimatedCounter to={15} suffix="+" />
                 </div>
-                <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Partner Schools</div>
+                <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Partner Institutions</div>
               </div>
             </StaggerItem>
             <StaggerItem>
               <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
-                <div className="font-display text-xl sm:text-3xl font-extrabold text-emerald-400">CBC &amp; UNEB</div>
+                <div className="font-display text-xl sm:text-3xl font-extrabold text-[#F97316]">CBC &amp; UNEB</div>
                 <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Primary, O &amp; A-Level</div>
               </div>
             </StaggerItem>
             <StaggerItem>
               <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
-                <div className="font-display text-xl sm:text-3xl font-extrabold text-white">Bushenyi</div>
-                <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Uganda HQ &amp; Support</div>
+                <div className="font-display text-xl sm:text-3xl font-extrabold text-emerald-400">99.9%</div>
+                <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Managed Cloud Uptime</div>
+              </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="h-full bg-[#070C1B]/55 p-4 sm:p-6 hover:bg-white/[0.06] transition-colors">
+                <div className="font-display text-xl sm:text-3xl font-extrabold text-white">Web + Android</div>
+                <div className="mt-1 text-[11px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Unified School Platform</div>
               </div>
             </StaggerItem>
           </StaggerGrid>
@@ -140,14 +140,14 @@ export default function Home() {
         <div className="container relative">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
             <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
-              Live Production Preview
+              Platform Architecture
             </span>
             <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white tracking-tight">
               One Unified Platform.{' '}
               <span className="text-slate-400">Web &amp; Mobile.</span>
             </h2>
             <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-slate-400">
-              Explore every live screen of SmartSchool.ug—web portal, report cards, fees ledger, and Android mobile app.
+              Explore live production modules across SmartSchool.ug, from executive analytics and CBC report cards to fees ledgers and the Android companion app.
             </p>
           </FadeInUp>
 
@@ -157,44 +157,62 @@ export default function Home() {
 
       <PartnerMarquee />
 
-      {/* FLAGSHIP SCHOOL SYSTEM SPOTLIGHT */}
+      {/* ENGINEERING STANDARDS & SMARTSCHOOL SUMMARY */}
       <section className="relative py-14 sm:py-24 bg-transparent overflow-x-clip">
         <div className="container relative">
-          <FadeInUp blur className="max-w-2xl mb-8 sm:mb-12">
+          <FadeInUp blur className="max-w-2xl mb-10 sm:mb-12">
             <span className="inline-flex items-center rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
-              Flagship Software System
+              Why AX Technologies
             </span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white">
-              SmartSchool.ug Cloud ERP
+            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Engineered for Reliability, Security &amp; Scale
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-slate-400">
-              Built from the ground up for Primary, O-Level CBC, and A-Level schools across Uganda.
+              Every platform we deploy is designed around strict data governance, Ugandan academic standards, and responsive engineering support.
             </p>
           </FadeInUp>
 
-          <FadeInUp yOffset={30}>
-            <article className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10">
-              <div className="lg:col-span-5 min-w-0">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Live in Production
-                  </span>
-                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">EdTech Cloud</span>
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12" stagger={0.08}>
+            <StaggerItem>
+              <div className="ax-glass-card h-full rounded-2xl p-6 sm:p-7 space-y-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/25 text-sky-400">
+                  <Cpu className="h-5 w-5" />
                 </div>
-                <div className="relative block w-full overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-[#070B18]">
-                  <RevealImage
-                    src={assetUrl('images/smartschool-executive-dashboard.png')}
-                    alt="SmartSchool.ug Dashboard Preview"
-                    className="w-full h-auto sm:h-64 object-contain sm:object-cover sm:object-top"
-                  />
-                  <span className="absolute bottom-2.5 left-2.5 z-20 rounded-lg bg-[#050814]/90 border border-white/15 px-2.5 py-1 text-[11px] font-bold text-white">
-                    Executive Dashboard
-                  </span>
-                </div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">Curriculum-Native Architecture</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Purpose-built grading engines for Ugandan Primary, O-Level CBC, and A-Level (both New and Old systems) with automated divisions, aggregates, and QR-verified report cards.
+                </p>
               </div>
+            </StaggerItem>
 
-              <div className="lg:col-span-7 flex flex-col justify-between space-y-5 min-w-0">
+            <StaggerItem>
+              <div className="ax-glass-card h-full rounded-2xl p-6 sm:p-7 space-y-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-400">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">Isolated Multi-Tenant Security</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Each school operates in an isolated database environment with granular role-based access control, encrypted cloud document storage, and automated daily backups.
+                </p>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="ax-glass-card h-full rounded-2xl p-6 sm:p-7 space-y-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/15 border border-orange-400/25 text-orange-400">
+                  <Headphones className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">Dedicated Local Onboarding</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Direct training and continuous technical support from our engineering team in Bushenyi, ensuring smooth staff adoption from day one through every examination cycle.
+                </p>
+              </div>
+            </StaggerItem>
+          </StaggerGrid>
+
+          <FadeInUp yOffset={24}>
+            <article className="ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
                 <div className="flex items-center gap-3.5 sm:gap-4">
                   <img
                     src={assetUrl('logo.png?v=c0dde1dc')}
@@ -202,40 +220,43 @@ export default function Home() {
                     className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl border border-white/15 bg-white p-1.5 object-contain shrink-0"
                   />
                   <div>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Core EdTech Platform
+                    </div>
                     <h3 className="text-xl sm:text-3xl font-extrabold text-white">
                       <span className="text-sky-400">Smart</span><span className="text-[#F97316]">School</span><span className="text-white">.ug</span>
                     </h3>
-                    <div className="text-xs sm:text-sm font-semibold text-slate-400">Primary &amp; Secondary School Management Platform</div>
                   </div>
                 </div>
 
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Complete multi-role ERP uniting Headteacher, Director of Studies, Bursar, Teachers, and Parents—featuring automated UNEB CBC &amp; A-Level grading, instant QR report cards, fees ledgers, and parent SMS notifications.
+                  A unified institutional ERP connecting Headteachers, Directors of Studies, Heads of Department, Class Teachers, Bursars, Librarians, Nurses, and Parents across web and Android.
                 </p>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs sm:text-sm text-slate-200">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-200 pt-1">
                   <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Primary, O-Level CBC &amp; A-Level</li>
-                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Instant PDF report cards with QR</li>
-                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Fees tracking &amp; Mobile Money</li>
-                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Dedicated Android app &amp; SMS alerts</li>
+                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Vector PDF report cards with QR</li>
+                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Fees ledgers, payroll &amp; Mobile Money</li>
+                  <li className="flex items-center gap-2.5"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0"><Check className="h-3.5 w-3.5" /></span> Native Android app &amp; SMS alerts</li>
                 </ul>
+              </div>
 
-                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                  <a
-                    href="https://school.axtechnologies.net/"
-                    className="ax-btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-lg hover:bg-sky-50 transition-all hover:-translate-y-0.5"
-                  >
-                    <span>Launch SmartSchool Portal</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <Link
-                    href={routeUrl('/systems/smartschool')}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors"
-                  >
-                    <span>Explore Features</span>
-                    <ArrowRight className="h-4 w-4 text-sky-400" />
-                  </Link>
-                </div>
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+                <a
+                  href="https://school.axtechnologies.net/"
+                  className="ax-btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:bg-sky-50 transition-all hover:-translate-y-0.5"
+                >
+                  <span>Launch SmartSchool Portal</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <Link
+                  href={routeUrl('/systems/smartschool')}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+                >
+                  <span>View Platform Details</span>
+                  <ArrowRight className="h-4 w-4 text-sky-400" />
+                </Link>
               </div>
             </article>
           </FadeInUp>
@@ -247,13 +268,13 @@ export default function Home() {
         <div className="container">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
             <span className="inline-flex items-center rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
-              Beyond School ERP
+              Digital Presence &amp; Bespoke Systems
             </span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white">
+            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white tracking-tight">
               Websites &amp; Custom Software Solutions
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-slate-400">
-              Tailored websites, institutional portals, and enterprise tools engineered in Uganda.
+              High-performance institutional websites, admissions portals, and tailored enterprise applications engineered in Uganda.
             </p>
           </FadeInUp>
 
@@ -267,13 +288,13 @@ export default function Home() {
             </div>
             <FadeInUp direction="left" delay={0.08} className="lg:col-span-5 space-y-4">
               <span className="inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">
-                Custom Design
+                Institutional Web Design
               </span>
               <h3 className="text-xl sm:text-3xl font-extrabold text-white">
                 Modern School &amp; Institutional Websites
               </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Fast, trustworthy websites tailored for Ugandan schools, colleges, and growing organizations—with admissions portals and direct SmartSchool integration.
+                Responsive, search-optimized websites designed for Ugandan schools, colleges, and growing organizations, complete with online admissions and direct SmartSchool portal integration.
               </p>
               <div className="pt-1">
                 <Link href={routeUrl('/services')} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 transition-colors">
@@ -285,18 +306,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* IDEA LAB & PARTNERSHIPS */}
+      {/* CUSTOM SYSTEMS & PARTNERSHIPS */}
       <section className="py-14 sm:py-24 bg-transparent relative overflow-x-clip">
         <div className="container relative">
           <FadeInUp blur className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
             <span className="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">
-              Technology With Purpose
+              Engineering Partnerships
             </span>
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white">
-              Turning Real-World Problems Into Software
+            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Software Built for Long-Term Impact
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-slate-400">
-              Custom software ideas turned into reliable products in Bushenyi and across East Africa.
+              From bespoke institutional workflows to multi-branch operational platforms, we build systems that last.
             </p>
           </FadeInUp>
 
@@ -311,15 +332,15 @@ export default function Home() {
                 <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="text-lg sm:text-2xl font-extrabold text-white">
-                      Have an Idea? Let&rsquo;s Build It
+                      Custom Web &amp; Android Platforms
                     </h3>
                     <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-                      Turn your institutional workflow or startup idea into a fast, secure web portal or Android app.
+                      Transform your institutional operations or software concept into a secure, production-ready web portal or mobile application.
                     </p>
                   </div>
                   <div className="mt-5 sm:mt-6 flex flex-wrap gap-3">
                     <Link href={routeUrl('/contact')} className="ax-btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] px-5 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5">
-                      Share Your Idea <ArrowUpRight className="h-4 w-4" />
+                      Discuss Your Project <ArrowUpRight className="h-4 w-4" />
                     </Link>
                     <Link href={routeUrl('/services')} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10 transition-colors">
                       View Services
@@ -342,7 +363,7 @@ export default function Home() {
                       Institutional Partnerships
                     </h3>
                     <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-                      We partner closely with schools, vocational colleges, and organizations across Uganda for long-term digital transformation.
+                      We work directly with school directors, vocational institutes, and enterprise teams across Uganda on structured digital transformation.
                     </p>
                   </div>
                   <div className="mt-5 sm:mt-6">
@@ -361,20 +382,20 @@ export default function Home() {
       <section className="py-16 sm:py-24 ax-dark-banner text-white overflow-x-clip border-t border-white/10">
         <FadeInUp direction="scale" className="container text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
-            Direct Developer Support
+            Direct Engineering Support
           </span>
           <h2 className="mt-4 sm:mt-5 text-2xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Ready to Deploy Our Systems?
+            Partner With AX Technologies Uganda
           </h2>
           <p className="mt-3 sm:mt-4 text-slate-300 text-sm sm:text-lg max-w-xl mx-auto">
-            Let&rsquo;s onboard your school onto SmartSchool.ug or engineer a tailored cloud platform for your institution.
+            Onboard your school onto SmartSchool.ug or commission a custom cloud platform engineered for your institution.
           </p>
           <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
             <Link
               href={routeUrl('/contact')}
               className="ax-btn-sheen inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_35px_rgba(249,115,22,0.4)] hover:scale-[1.03] transition-all"
             >
-              <span>Get Started Today</span>
+              <span>Request a Consultation</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <a
