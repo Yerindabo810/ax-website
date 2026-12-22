@@ -327,3 +327,13 @@
     transform: none !important;
   }
 }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+  .animate-pulse, .animate-ping { animation: none; }
+}

@@ -327,7 +327,7 @@ export default function Portfolio() {
                 Mr. Anthony <span className="text-sky-400">Yerindabo</span>
               </h1>
 
-              <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
                 Founder &amp; Lead Software Developer at <strong className="text-white">AX Technologies Uganda</strong> and Secondary School <strong className="text-white">Mathematics &amp; Physics Educator</strong> (B.Sc. with Education, Second Class Honours Upper Division, Muni University). Combining{' '}
                 <strong className="text-white"><AnimatedCounter to={3} suffix="+" /> years of full-stack software engineering</strong> with real classroom &amp; UNEB curriculum expertise to build reliable cloud ERPs, Android apps, and institutional platforms.
               </p>

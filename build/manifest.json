@@ -1,16 +1,195 @@
 {
+  "_MainLayout-CxgRwQ1O.js": {
+    "file": "assets/MainLayout-CxgRwQ1O.js",
+    "name": "MainLayout",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_PartnerMarquee-Di3MF6gj.js": {
+    "file": "assets/PartnerMarquee-Di3MF6gj.js",
+    "name": "PartnerMarquee",
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
+  "_check-aRJHbOqT.js": {
+    "file": "assets/check-aRJHbOqT.js",
+    "name": "check",
+    "imports": [
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
+  "_index-btSaoile.js": {
+    "file": "assets/index-btSaoile.js",
+    "name": "index",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_shield-check-B7OQw8Yt.js": {
+    "file": "assets/shield-check-B7OQw8Yt.js",
+    "name": "shield-check",
+    "imports": [
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
+  "_sparkles-B_3RhS-s.js": {
+    "file": "assets/sparkles-B_3RhS-s.js",
+    "name": "sparkles",
+    "imports": [
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
   "resources/css/app.css": {
-    "file": "assets/app-CTTapN8t.css",
+    "file": "assets/app-BvesSghB.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
+  "resources/js/Pages/About.tsx": {
+    "file": "assets/About-D40XKmUo.js",
+    "name": "About",
+    "src": "resources/js/Pages/About.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js",
+      "_PartnerMarquee-Di3MF6gj.js"
+    ]
+  },
+  "resources/js/Pages/Contact.tsx": {
+    "file": "assets/Contact-DhsPvxZp.js",
+    "name": "Contact",
+    "src": "resources/js/Pages/Contact.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
+  "resources/js/Pages/Downloads.tsx": {
+    "file": "assets/Downloads-CKhoIwVs.js",
+    "name": "Downloads",
+    "src": "resources/js/Pages/Downloads.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
+  "resources/js/Pages/Home.tsx": {
+    "file": "assets/Home-UZZCZBwi.js",
+    "name": "Home",
+    "src": "resources/js/Pages/Home.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js",
+      "_index-btSaoile.js",
+      "_check-aRJHbOqT.js",
+      "_PartnerMarquee-Di3MF6gj.js",
+      "_shield-check-B7OQw8Yt.js"
+    ]
+  },
+  "resources/js/Pages/Portfolio.tsx": {
+    "file": "assets/Portfolio-DMIOdIyk.js",
+    "name": "Portfolio",
+    "src": "resources/js/Pages/Portfolio.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js",
+      "_sparkles-B_3RhS-s.js",
+      "_shield-check-B7OQw8Yt.js"
+    ]
+  },
+  "resources/js/Pages/Pricing.tsx": {
+    "file": "assets/Pricing-DyWYWm2n.js",
+    "name": "Pricing",
+    "src": "resources/js/Pages/Pricing.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js",
+      "_index-btSaoile.js",
+      "_sparkles-B_3RhS-s.js",
+      "_check-aRJHbOqT.js"
+    ]
+  },
+  "resources/js/Pages/PrivacyPolicy.tsx": {
+    "file": "assets/PrivacyPolicy-XQzpBRRX.js",
+    "name": "PrivacyPolicy",
+    "src": "resources/js/Pages/PrivacyPolicy.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
+  "resources/js/Pages/Services.tsx": {
+    "file": "assets/Services-BTiNrM5D.js",
+    "name": "Services",
+    "src": "resources/js/Pages/Services.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js",
+      "_check-aRJHbOqT.js"
+    ]
+  },
+  "resources/js/Pages/SmartSchool.tsx": {
+    "file": "assets/SmartSchool-BuHeAZOh.js",
+    "name": "SmartSchool",
+    "src": "resources/js/Pages/SmartSchool.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js",
+      "_check-aRJHbOqT.js"
+    ]
+  },
+  "resources/js/Pages/Systems.tsx": {
+    "file": "assets/Systems-CCIQyiM4.js",
+    "name": "Systems",
+    "src": "resources/js/Pages/Systems.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js",
+      "_check-aRJHbOqT.js"
+    ]
+  },
+  "resources/js/Pages/TermsOfService.tsx": {
+    "file": "assets/TermsOfService-Bj-rrjWt.js",
+    "name": "TermsOfService",
+    "src": "resources/js/Pages/TermsOfService.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_MainLayout-CxgRwQ1O.js"
+    ]
+  },
   "resources/js/app.tsx": {
-    "file": "assets/app-j0_NDzLL.js",
+    "file": "assets/app-B13l2R94.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/About.tsx",
+      "resources/js/Pages/Contact.tsx",
+      "resources/js/Pages/Downloads.tsx",
+      "resources/js/Pages/Home.tsx",
+      "resources/js/Pages/Portfolio.tsx",
+      "resources/js/Pages/Pricing.tsx",
+      "resources/js/Pages/PrivacyPolicy.tsx",
+      "resources/js/Pages/Services.tsx",
+      "resources/js/Pages/SmartSchool.tsx",
+      "resources/js/Pages/Systems.tsx",
+      "resources/js/Pages/TermsOfService.tsx"
+    ],
     "css": [
-      "assets/app-CTTapN8t.css"
+      "assets/app-BvesSghB.css"
     ]
   }
 }

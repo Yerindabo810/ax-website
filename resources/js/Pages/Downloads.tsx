@@ -16,7 +16,7 @@ export default function Downloads() {
       <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[150px] sm:pb-22 overflow-x-clip ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-3xl mx-auto">
           <FadeInUp immediate yOffset={16}>
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-xs font-bold uppercase tracking-[0.16em] text-orange-300">
               Official Resources
             </span>
           </FadeInUp>
@@ -26,7 +26,7 @@ export default function Downloads() {
             </h1>
           </FadeInUp>
           <FadeInUp immediate delay={0.14}>
-            <p className="mt-3 text-slate-300 text-sm sm:text-lg">
+            <p className="mt-3 text-slate-300 text-base sm:text-lg">
               Android installers, printable company posters, and live web portal links.
             </p>
           </FadeInUp>

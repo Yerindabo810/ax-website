@@ -19,7 +19,7 @@ export default function SmartSchool() {
       <section className="relative -mt-[78px] pt-[108px] pb-14 sm:pt-[150px] sm:pb-24 overflow-x-clip ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-4xl mx-auto">
           <FadeInUp immediate yOffset={16}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-orange-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-orange-300">
               EdTech Cloud ERP &bull; Primary &amp; Secondary Schools
             </span>
           </FadeInUp>
@@ -31,7 +31,7 @@ export default function SmartSchool() {
           </FadeInUp>
 
           <FadeInUp immediate delay={0.14}>
-            <p className="mt-3 sm:mt-4 text-slate-300 text-sm sm:text-lg max-w-xl mx-auto">
+            <p className="mt-3 sm:mt-4 text-slate-300 text-base sm:text-lg max-w-xl mx-auto">
               UNEB CBC grading, QR report cards, fees tracking, and parent SMS in one unified cloud school portal.
             </p>
           </FadeInUp>

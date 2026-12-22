@@ -56,10 +56,10 @@ export function DottedWaveBackground() {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const prefersReducedMotion =
+    const staticBackground =
       typeof window !== 'undefined' &&
       window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -124,7 +124,7 @@ export function DottedWaveBackground() {
     };
 
     resize();
-    window.addEventListener('resize', resize, { passive: true });
+
     document.addEventListener('visibilitychange', onVisibility);
 
     // Precomputed per-frame spine undulation to avoid redundant Math.sin calls
@@ -183,7 +183,13 @@ export function DottedWaveBackground() {
       }
     };
 
-    if (prefersReducedMotion) {
+    const handleResize = () => {
+      resize();
+      if (staticBackground) drawFrame(2.2);
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    if (staticBackground) {
       drawFrame(2.2);
     } else {
       const loop = (now: number) => {
@@ -201,7 +207,7 @@ export function DottedWaveBackground() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
@@ -211,7 +217,7 @@ export function DottedWaveBackground() {
       ref={canvasRef}
       aria-hidden="true"
       style={{ transform: 'translateZ(0)', willChange: 'transform' }}
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full select-none"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full select-none opacity-20 lg:opacity-40"
     />
   );
 }

@@ -1,26 +1,29 @@
+import { usePage } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
 import { ContactForm } from '@/Components/ContactForm';
 import { FadeInUp } from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 
 export default function Contact() {
+  const { url } = usePage();
+  const demo = new URLSearchParams(url.split('?')[1]).get('demo') === 'smartschool';
   return (
     <MainLayout title="Contact AX Technologies Uganda | Bushenyi, Uganda">
       <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[150px] sm:pb-22 overflow-x-clip ax-dark-banner border-b border-white/10">
         <div className="container text-center max-w-3xl mx-auto">
           <FadeInUp immediate yOffset={16}>
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
-              We Solve Real-World Problems With Technology
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-xs font-bold uppercase tracking-[0.16em] text-orange-300">
+              Bushenyi, Uganda
             </span>
           </FadeInUp>
           <FadeInUp immediate delay={0.08} blur>
             <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white leading-tight">
-              Contact <span className="text-[#F97316]">AX Technologies</span>
+              {demo ? 'Request a SmartSchool demo' : 'Contact AX Technologies'}
             </h1>
           </FadeInUp>
           <FadeInUp immediate delay={0.14}>
-            <p className="mt-3 sm:mt-4 text-slate-300 text-sm sm:text-lg leading-relaxed">
-              Have an idea? Contact us with any idea and we put it into play. We also actively welcome partnerships with schools, vocational colleges, and institutions across Uganda.
+            <p className="mt-3 sm:mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+              {demo ? 'Tell us about your school and which features you would like to see.' : 'Talk to our team about school software, a custom project or a partnership.'}
             </p>
           </FadeInUp>
         </div>
@@ -29,7 +32,15 @@ export default function Contact() {
       <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-            <FadeInUp direction="right" className="lg:col-span-5 ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">
+            <FadeInUp direction="left" delay={0.1} className="min-w-0 lg:col-span-7 ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl text-white">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white">{demo ? 'Demo request' : 'Send an inquiry'}</h2>
+              <p className="mt-1.5 text-sm text-slate-400 mb-5 sm:mb-6">
+                Fill out the form below and our engineering team will reply promptly.
+              </p>
+              <ContactForm key={String(demo)} demo={demo} />
+            </FadeInUp>
+
+            <FadeInUp direction="right" className="min-w-0 break-words lg:col-span-5 ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6">
               <div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-white">Reach Us Directly</h2>
                 <p className="mt-1.5 text-sm text-slate-400">
@@ -89,14 +100,6 @@ export default function Contact() {
               >
                 Chat with Us on WhatsApp
               </a>
-            </FadeInUp>
-
-            <FadeInUp direction="left" delay={0.1} className="lg:col-span-7 ax-glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl text-white">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-white">Send an Inquiry or Idea</h2>
-              <p className="mt-1.5 text-sm text-slate-400 mb-5 sm:mb-6">
-                Fill out the form below and our engineering team will reply promptly.
-              </p>
-              <ContactForm />
             </FadeInUp>
           </div>
         </div>

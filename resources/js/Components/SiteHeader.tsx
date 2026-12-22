@@ -276,7 +276,7 @@ export function SiteHeader() {
 
             <Link
               href={routeUrl('/contact')}
-              className="ax-btn-sheen hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#3B82F6] pl-4 pr-2 py-1.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.03] hover:shadow-blue-500/45"
+              className="ax-btn-sheen hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 pl-4 pr-2 py-1.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.03] hover:shadow-blue-500/45"
             >
               <span>Get Started</span>
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-slate-950">
@@ -289,7 +289,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open Navigation Menu"
               aria-expanded={mobileOpen}
-              className="inline-flex lg:hidden h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 text-white hover:bg-white/15"
+              className="inline-flex lg:hidden h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 text-white hover:bg-white/15"
             >
               <Menu className="h-4 w-4 shrink-0" />
               <span className="text-xs font-bold">Menu</span>

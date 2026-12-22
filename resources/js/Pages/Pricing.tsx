@@ -12,7 +12,7 @@ export default function Pricing() {
           <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white">
             <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span> <span className="text-white">Pricing</span>
           </h1>
-          <p className="mt-3 text-slate-200 text-sm sm:text-lg">
+          <p className="mt-3 text-slate-200 text-base sm:text-lg">
             Affordable annual school management plans built for schools across Uganda.
           </p>
         </div>

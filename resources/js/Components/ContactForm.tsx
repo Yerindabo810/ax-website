@@ -13,7 +13,7 @@ function getXsrfCookie(): string {
   return match ? decodeURIComponent(match[1]) : '';
 }
 
-export function ContactForm() {
+export function ContactForm({ demo = false }: { demo?: boolean }) {
   const { routeUrl } = useRoutes();
   const [submitting, setSubmitting] = React.useState(false);
   const [status, setStatus] = React.useState<{ type: 'success' | 'error'; text: string; name?: string } | null>(null);
@@ -82,7 +82,7 @@ export function ContactForm() {
             name="name"
             required
             placeholder="e.g. Alex Mugisha"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
@@ -96,7 +96,7 @@ export function ContactForm() {
             name="email"
             required
             placeholder="e.g. alex@example.com"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
@@ -109,7 +109,7 @@ export function ContactForm() {
             id="phone"
             name="phone"
             placeholder="e.g. 0772 000 000"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
@@ -119,8 +119,9 @@ export function ContactForm() {
           </label>
           <select
             id="service"
+            defaultValue={demo ? 'SmartSchool.ug Onboarding' : undefined}
             name="service"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22] px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-white/15 bg-[#080F22] px-3.5 py-2.5 text-base text-white focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           >
             <option value="I Have An Idea - Put It Into Play" className="bg-[#080F22] text-white">I Have An Idea &bull; Put It Into Play</option>
             <option value="Strategic Partnership Proposal" className="bg-[#080F22] text-white">Strategic Partnership Proposal</option>
@@ -137,11 +138,12 @@ export function ContactForm() {
         </label>
         <textarea
           id="message"
+          defaultValue={demo ? 'I would like to request a SmartSchool.ug demonstration for my school. ' : undefined}
           name="message"
           rows={5}
           required
           placeholder="Tell us about your school, institution, or custom project requirements..."
-          className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+          className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
         />
       </div>
 
