@@ -14,6 +14,28 @@ export const SITE_INFO = {
   whatsappBase: 'https://wa.me/256772651444',
   founderName: 'Mr. Anthony Yerindabo',
   founderRole: 'Founder & Lead Software Developer',
+  socials: {
+    tiktok: {
+      label: 'TikTok',
+      handle: '@axtechnologiesuganda',
+      href: 'https://www.tiktok.com/@axtechnologiesuganda',
+    },
+    twitter: {
+      label: 'X (Twitter)',
+      handle: '@axtechug',
+      href: 'https://x.com/axtechug',
+    },
+    linkedin: {
+      label: 'LinkedIn',
+      handle: 'Anthony Yerindabo',
+      href: 'https://www.linkedin.com/in/anthony-yerindabo-5b7832302',
+    },
+    whatsapp: {
+      label: 'WhatsApp',
+      handle: '+256 772 651 444',
+      href: 'https://wa.me/256772651444',
+    },
+  },
 };
 
 export interface NavSubItem {
