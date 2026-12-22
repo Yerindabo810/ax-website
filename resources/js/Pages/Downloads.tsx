@@ -84,19 +84,28 @@ export default function Downloads() {
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="inline-flex rounded-full bg-orange-500/15 border border-orange-400/30 px-3 py-1 text-xs font-bold text-orange-300">
-                      Printable Brochure
+                      Official PDF Brochure
                     </span>
-                    <h2 className="mt-3 text-lg sm:text-xl font-extrabold text-white">AX Software Poster</h2>
+                    <h2 className="mt-3 text-lg sm:text-xl font-extrabold text-white">Company &amp; SmartSchool Brochure</h2>
                     <p className="mt-1.5 text-sm text-slate-400">
-                      One-page printable overview for school boards and WhatsApp sharing.
+                      Printable 1-page A4 landscape tri-fold brochure for school directors, boards, and WhatsApp sharing.
                     </p>
                   </div>
                   <div className="mt-5 flex flex-col gap-2">
                     <a
-                      href={routeUrl('/poster')}
+                      href={routeUrl('/brochure/download')}
+                      download="AX_Technologies_Uganda_Brochure.pdf"
                       className="ax-btn-sheen flex w-full items-center justify-center rounded-full bg-white py-3 text-sm font-bold text-slate-950 hover:bg-sky-50 transition-all hover:-translate-y-0.5"
                     >
-                      Open Printable Poster / PDF
+                      Download Brochure (PDF)
+                    </a>
+                    <a
+                      href={routeUrl('/brochure')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-center text-xs font-bold text-sky-400 hover:underline"
+                    >
+                      Preview Full Brochure &rarr;
                     </a>
                   </div>
                 </div>

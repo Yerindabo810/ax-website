@@ -134,6 +134,17 @@ class SiteController extends Controller
         return view('poster');
     }
 
+    public function downloadBrochure()
+    {
+        $path = base_path('files/AX_Technologies_Uganda_Brochure.pdf');
+        abort_unless(file_exists($path), 404);
+
+        return response()->download($path, 'AX_Technologies_Uganda_Brochure.pdf', [
+            'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
+    }
+
     public function resume()
     {
         return view('resume');

@@ -20,6 +20,8 @@ Route::post('/contact', [InquiryController::class, 'store'])->name('contact.subm
 Route::get('/privacy-policy', [SiteController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/terms-of-service', [SiteController::class, 'termsOfService'])->name('terms-of-service');
 Route::get('/poster', [SiteController::class, 'poster'])->name('poster');
+Route::get('/brochure', [SiteController::class, 'poster'])->name('brochure');
+Route::get('/brochure/download', [SiteController::class, 'downloadBrochure'])->name('brochure.download');
 
 // Backward-compatible 301 redirects for legacy .html URLs
 Route::redirect('/index.html', '/', 301);
