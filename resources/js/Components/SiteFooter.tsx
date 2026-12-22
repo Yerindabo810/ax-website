@@ -100,6 +100,82 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+
+      {/* Full-width orange dot-matrix brand wordmark */}
+      <div
+        className="relative w-full border-t border-white/5 pt-4 sm:pt-6 pb-3 sm:pb-5 px-3 sm:px-6 select-none overflow-hidden"
+        aria-label="AX TECHNOLOGIES Inc."
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-36 bg-gradient-to-t from-[#F97316]/15 via-[#F97316]/5 to-transparent blur-2xl"
+        />
+        <svg
+          viewBox="0 0 1400 165"
+          className="relative w-full h-auto max-w-[1440px] mx-auto block"
+          role="img"
+          aria-label="AX TECHNOLOGIES Inc."
+        >
+          <defs>
+            <pattern
+              id="ax-footer-orange-dots"
+              width="7"
+              height="7"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="3.5" cy="3.5" r="2.35" fill="#F97316" />
+            </pattern>
+            <linearGradient id="ax-footer-fade-mask" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="70%" stopColor="#ffffff" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.45" />
+            </linearGradient>
+            <mask id="ax-footer-word-mask">
+              <rect x="0" y="0" width="1400" height="165" fill="url(#ax-footer-fade-mask)" />
+            </mask>
+          </defs>
+
+          <g mask="url(#ax-footer-word-mask)">
+            {/* Subtle warm orange glow underlay */}
+            <text
+              x="700"
+              y="92"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="#F97316"
+              fillOpacity="0.1"
+              stroke="#FB923C"
+              strokeOpacity="0.22"
+              strokeWidth="1.2"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+                fontWeight: 900,
+                fontSize: '102px',
+                letterSpacing: '0.02em',
+              }}
+            >
+              AX TECHNOLOGIES Inc.
+            </text>
+
+            {/* Primary crisp orange dot-matrix fill */}
+            <text
+              x="700"
+              y="92"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="url(#ax-footer-orange-dots)"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+                fontWeight: 900,
+                fontSize: '102px',
+                letterSpacing: '0.02em',
+              }}
+            >
+              AX TECHNOLOGIES Inc.
+            </text>
+          </g>
+        </svg>
+      </div>
     </footer>
   );
 }
