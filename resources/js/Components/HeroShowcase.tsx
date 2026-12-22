@@ -1,4 +1,3 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/Components/ui/tabs';
 import { Check } from 'lucide-react';
 import { FadeInUp, ParallaxFloat, RevealImage } from '@/Components/MotionPrimitives';
 import { useRoutes } from '@/lib/utils';
@@ -6,8 +5,7 @@ import { useRoutes } from '@/lib/utils';
 const SHOWCASE_ROWS = [
   {
     id: 'smartschool-dashboard',
-    label: 'Dashboard',
-    tag: 'School overview',
+    tag: 'Production Live',
     tagColor: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
     title: 'SmartSchool Executive Dashboard',
     image: 'images/smartschool-executive-dashboard.png',
@@ -24,7 +22,6 @@ const SHOWCASE_ROWS = [
   },
   {
     id: 'cbc-report-cards',
-    label: 'Report cards',
     tag: 'UNEB & CBC Compliant',
     tagColor: 'bg-orange-500/15 border-orange-400/30 text-orange-300',
     title: 'Official UNEB & CBC Report Cards',
@@ -42,7 +39,6 @@ const SHOWCASE_ROWS = [
   },
   {
     id: 'fees-billing',
-    label: 'Fees',
     tag: 'Bursar Ledger',
     tagColor: 'bg-blue-500/15 border-blue-400/30 text-blue-300',
     title: 'Fees Recording & Billing Ledger',
@@ -60,7 +56,6 @@ const SHOWCASE_ROWS = [
   },
   {
     id: 'mobile-app',
-    label: 'Android',
     tag: 'Android Companion App',
     tagColor: 'bg-orange-500/15 border-orange-400/30 text-orange-300',
     title: 'SmartSchool Android Mobile App',
@@ -82,20 +77,12 @@ export function HeroShowcase() {
   const { assetUrl } = useRoutes();
 
   return (
-    <Tabs defaultValue={SHOWCASE_ROWS[0].id}>
-      <TabsList aria-label="SmartSchool features" className="mx-auto grid max-w-xl grid-cols-2 border-white/15 bg-slate-900 text-slate-200 sm:grid-cols-4">
-        {SHOWCASE_ROWS.map(row => (
-          <TabsTrigger key={row.id} value={row.id} className="min-h-11 px-2 hover:bg-white/10 data-[state=active]:bg-blue-600 data-[state=active]:text-white">
-            {row.label}
-          </TabsTrigger>
-        ))}
-      </TabsList>
+    <div className="space-y-8 sm:space-y-14 lg:space-y-16">
       {SHOWCASE_ROWS.map((row, idx) => {
         const imageRight = idx % 2 === 1;
 
         return (
-          <TabsContent
-            value={row.id}
+          <div
             key={row.id}
             className="ax-glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center overflow-hidden"
           >
@@ -129,7 +116,7 @@ export function HeroShowcase() {
                   <RevealImage
                     src={assetUrl(row.image)}
                     alt={row.alt}
-                    className="w-full h-auto sm:h-[350px] lg:h-[400px] object-contain"
+                    className="w-full h-auto sm:h-[350px] lg:h-[400px] object-contain sm:object-cover sm:object-top"
                   />
                 </div>
               )}
@@ -145,8 +132,8 @@ export function HeroShowcase() {
                 <span className="font-display text-xs font-extrabold tracking-[0.2em] text-slate-500">
                   0{idx + 1}
                 </span>
-                <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${row.tagColor}`}>
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] sm:text-xs font-bold ${row.tagColor}`}>
+                  <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
                   {row.tag}
                 </span>
               </div>
@@ -155,11 +142,11 @@ export function HeroShowcase() {
                 {row.title}
               </h3>
 
-              <p className="text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {row.description}
               </p>
 
-              <ul className="space-y-2 sm:space-y-2.5 pt-1 text-sm text-slate-200">
+              <ul className="space-y-2 sm:space-y-2.5 pt-1 text-xs sm:text-sm text-slate-200">
                 {row.points.map((pt) => (
                   <li key={pt} className="flex items-start sm:items-center gap-2.5">
                     <span className="mt-0.5 sm:mt-0 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/20 text-[#F97316] shrink-0">
@@ -170,9 +157,9 @@ export function HeroShowcase() {
                 ))}
               </ul>
             </FadeInUp>
-          </TabsContent>
+          </div>
         );
       })}
-    </Tabs>
+    </div>
   );
 }
