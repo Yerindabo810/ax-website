@@ -590,7 +590,9 @@ export default function Portfolio() {
                 </div>
                 <div className="lg:col-span-5 space-y-3.5 sm:space-y-4">
                   <span className="text-xs font-bold uppercase tracking-wider text-sky-400">Flagship Multi-Tenant SaaS &amp; Android App</span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white">SmartSchool.ug</h3>
+                  <h3 className="text-xl sm:text-2xl font-extrabold">
+                    <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span>
+                  </h3>
                   <p className="text-sm text-slate-300 leading-relaxed">
                     Complete cloud school management ERP for Primary &amp; Secondary schools featuring automated UNEB/CBC &amp; A-Level report cards, continuous assessment, bursar fees &amp; Mobile Money tracking, SMS alerts, and an offline-capable Android app.
                   </p>

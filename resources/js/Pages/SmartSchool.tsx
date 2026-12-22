@@ -26,7 +26,7 @@ export default function SmartSchool() {
 
           <FadeInUp immediate delay={0.08} blur>
             <h1 className="mt-4 sm:mt-5 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight">
-              <span className="text-sky-400">Smart</span><span className="text-[#F97316]">School</span><span className="text-white">.ug</span>
+              <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span>
             </h1>
           </FadeInUp>
 
@@ -69,7 +69,7 @@ export default function SmartSchool() {
               <img src={assetUrl('logo.png?v=c0dde1dc')} alt="SmartSchool.ug Logo" className="h-14 w-14 sm:h-16 sm:w-16 object-contain rounded-2xl border border-white/15 p-1.5 bg-white" />
               <div className="text-center sm:text-left">
                 <h2 className="text-xl sm:text-3xl font-extrabold text-white">
-                  <span className="text-sky-400">Smart</span><span className="text-[#F97316]">School</span><span className="text-white">.ug</span> &mdash; Complete School Management
+                  <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span> &mdash; Complete School Management
                 </h2>
                 <p className="text-xs sm:text-sm font-semibold text-slate-400">Tailored for Ugandan Primary &amp; Secondary Curricula</p>
               </div>

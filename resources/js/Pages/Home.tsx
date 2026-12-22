@@ -224,8 +224,8 @@ export default function Home() {
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Core EdTech Platform
                     </div>
-                    <h3 className="text-xl sm:text-3xl font-extrabold text-white">
-                      <span className="text-sky-400">Smart</span><span className="text-[#F97316]">School</span><span className="text-white">.ug</span>
+                    <h3 className="text-xl sm:text-3xl font-extrabold">
+                      <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span>
                     </h3>
                   </div>
                 </div>

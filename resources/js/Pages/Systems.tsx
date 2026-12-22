@@ -53,8 +53,8 @@ export default function Systems() {
                 <div className="flex items-center gap-3.5 sm:gap-4">
                   <img src={assetUrl('logo.png?v=c0dde1dc')} alt="SmartSchool.ug Logo" className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-2xl border border-white/15 bg-white p-1.5 object-contain" />
                   <div className="min-w-0">
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-white">
-                      <span className="text-sky-400">Smart</span><span className="text-[#F97316]">School</span><span className="text-white">.ug</span>
+                    <h2 className="text-xl sm:text-2xl font-extrabold">
+                      <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span>
                     </h2>
                     <div className="text-xs sm:text-sm font-semibold text-slate-400">Primary &amp; Secondary School ERP</div>
                   </div>

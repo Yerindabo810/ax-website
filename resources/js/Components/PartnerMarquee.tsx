@@ -12,7 +12,7 @@ export function PartnerMarquee() {
           Trusted Production Network
         </span>
         <h2 className="mt-2.5 sm:mt-3 text-lg sm:text-2xl font-extrabold text-white tracking-tight">
-          Schools Powered by SmartSchool.ug Across Uganda
+          Schools Powered by <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span> Across Uganda
         </h2>
       </div>
 
