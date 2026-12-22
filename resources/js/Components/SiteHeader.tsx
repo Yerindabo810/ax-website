@@ -181,7 +181,7 @@ export function SiteHeader() {
                 currentPath={currentPath}
                 routeUrl={routeUrl}
                 onClose={() => setOpenDropdown(null)}
-                widthClass="w-[340px]"
+                widthClass="w-[260px]"
               />
             </div>
 
@@ -211,7 +211,7 @@ export function SiteHeader() {
                 currentPath={currentPath}
                 routeUrl={routeUrl}
                 onClose={() => setOpenDropdown(null)}
-                widthClass="w-[360px]"
+                widthClass="w-[270px]"
               />
             </div>
 
@@ -241,7 +241,7 @@ export function SiteHeader() {
                 currentPath={currentPath}
                 routeUrl={routeUrl}
                 onClose={() => setOpenDropdown(null)}
-                widthClass="w-[340px]"
+                widthClass="w-[260px]"
               />
             </div>
           </nav>
@@ -270,7 +270,7 @@ export function SiteHeader() {
                 routeUrl={routeUrl}
                 onClose={() => setOpenDropdown(null)}
                 alignRight
-                widthClass="w-[300px]"
+                widthClass="w-[250px]"
               />
             </div>
 
@@ -443,27 +443,24 @@ function DropdownPanel({
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           className={cn('absolute top-full pt-3 z-50', alignRight ? 'right-0' : 'left-0', widthClass)}
         >
-          <div className="rounded-2xl border border-white/12 bg-[#0B1224]/95 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl">
+          <div className="rounded-2xl border border-white/10 bg-[#0B1224]/95 p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl">
             {items.map((item) => {
               const isActive = !item.external && currentPath === item.href;
               const content = (
                 <>
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/12 text-sky-400 border border-sky-400/20 group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 border border-sky-400/20 group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
                     <NavIcon name={item.iconName} />
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-display text-sm font-bold text-white group-hover:text-sky-300 transition-colors">
-                        {item.label}
+                  <div className="min-w-0 flex-1 flex items-center gap-2">
+                    <span className="font-display text-sm font-semibold text-white group-hover:text-sky-300 transition-colors truncate">
+                      {item.label}
+                    </span>
+                    {item.badge && (
+                      <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300 shrink-0">
+                        {item.badge}
                       </span>
-                      {item.badge && (
-                        <span className="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-                          {item.badge}
-                        </span>
-                      )}
-                      {item.external && <ExternalLink className="h-3 w-3 text-slate-400 ml-auto shrink-0" />}
-                    </div>
-                    <p className="mt-0.5 text-xs text-slate-400 leading-snug line-clamp-2">{item.description}</p>
+                    )}
+                    {item.external && <ExternalLink className="h-3.5 w-3.5 text-slate-400 ml-auto shrink-0" />}
                   </div>
                 </>
               );
@@ -476,7 +473,7 @@ function DropdownPanel({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="flex items-start gap-3 rounded-xl p-2.5 transition-colors group hover:bg-white/8"
+                    className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors group hover:bg-white/10"
                   >
                     {content}
                   </a>
@@ -489,8 +486,8 @@ function DropdownPanel({
                   href={routeUrl(item.href)}
                   onClick={onClose}
                   className={cn(
-                    'flex items-start gap-3 rounded-xl p-2.5 transition-colors group',
-                    isActive ? 'bg-sky-500/15' : 'hover:bg-white/8'
+                    'flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors group',
+                    isActive ? 'bg-sky-500/15' : 'hover:bg-white/10'
                   )}
                 >
                   {content}
