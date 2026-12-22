@@ -72,8 +72,8 @@ export function SiteFooter() {
                 href={SITE_INFO.socials.whatsapp.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`WhatsApp ${SITE_INFO.socials.whatsapp.handle}`}
-                title={`WhatsApp (${SITE_INFO.socials.whatsapp.handle})`}
+                aria-label="WhatsApp Channel"
+                title="WhatsApp Channel"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/5 text-slate-300 hover:border-emerald-400/60 hover:bg-emerald-500/15 hover:text-emerald-200 transition-all hover:-translate-y-0.5"
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -31,9 +31,9 @@ export const SITE_INFO = {
       href: 'https://www.linkedin.com/in/anthony-yerindabo-5b7832302',
     },
     whatsapp: {
-      label: 'WhatsApp',
-      handle: '+256 772 651 444',
-      href: 'https://wa.me/256772651444',
+      label: 'WhatsApp Channel',
+      handle: 'WhatsApp Channel',
+      href: 'https://whatsapp.com/channel/0029VbDAIUF05MUccQkYZ93t',
     },
   },
 };
