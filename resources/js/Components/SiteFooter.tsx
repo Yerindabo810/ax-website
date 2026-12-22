@@ -123,7 +123,7 @@ export function SiteFooter() {
               height="7"
               patternUnits="userSpaceOnUse"
             >
-              <circle cx="3.5" cy="3.5" r="2.35" fill="#F97316" />
+              <circle cx="3.5" cy="3.5" r="2.45" fill="#F97316" />
             </pattern>
             <linearGradient id="ax-footer-fade-mask" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
@@ -136,28 +136,7 @@ export function SiteFooter() {
           </defs>
 
           <g mask="url(#ax-footer-word-mask)">
-            {/* Subtle warm orange glow underlay */}
-            <text
-              x="700"
-              y="92"
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fill="#F97316"
-              fillOpacity="0.1"
-              stroke="#FB923C"
-              strokeOpacity="0.22"
-              strokeWidth="1.2"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
-                fontWeight: 900,
-                fontSize: '102px',
-                letterSpacing: '0.02em',
-              }}
-            >
-              AX TECHNOLOGIES Inc.
-            </text>
-
-            {/* Primary crisp orange dot-matrix fill */}
+            {/* Pure orange dot-matrix fill (no letter outlines) */}
             <text
               x="700"
               y="92"
