@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/systems', [SiteController::class, 'systems'])->name('systems');
 Route::get('/systems/smartschool', [SiteController::class, 'smartschool'])->name('smartschool');
+Route::get('/systems/open-books', [SiteController::class, 'openBooks'])->name('open-books');
 Route::redirect('/systems/campusdesk', '/systems/smartschool', 301);
 Route::get('/services', [SiteController::class, 'services'])->name('services');
 Route::redirect('/pricing', '/systems/smartschool', 301);

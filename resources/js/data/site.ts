@@ -70,9 +70,8 @@ export const NAV_PRODUCTS: NavSubItem[] = [
   {
     label: 'Open Books Uganda',
     description: 'Free online digital library & Ugandan curriculum textbooks',
-    href: 'https://ebooks.axtechnologies.net',
+    href: '/systems/open-books',
     badge: 'Free Library',
-    external: true,
     iconName: 'book',
   },
   {

@@ -45,6 +45,16 @@ class SiteController extends Controller
         ]);
     }
 
+    public function openBooks(): Response
+    {
+        return $this->renderPage('OpenBooks', [
+            'title' => 'Open Books Uganda | Free Online Digital Library by AX Technologies',
+            'description' => 'Explore 400+ free Ugandan O-Level and A-Level textbooks and educational resources on Open Books Uganda (ebooks.axtechnologies.net), managed by AX Technologies.',
+            'canonical' => 'https://axtechnologies.net/systems/open-books',
+            'ogImage' => 'https://axtechnologies.net/images/open-books-desktop-hero.png',
+        ]);
+    }
+
     public function services(): Response
     {
         return $this->renderPage('Services', [

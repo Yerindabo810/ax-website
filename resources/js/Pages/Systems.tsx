@@ -180,6 +180,12 @@ export default function Systems() {
                   >
                     Open Digital Library <ArrowUpRight className="h-4 w-4" />
                   </a>
+                  <Link
+                    href={routeUrl('/systems/open-books')}
+                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+                  >
+                    Details
+                  </Link>
                 </div>
               </div>
             </article>
