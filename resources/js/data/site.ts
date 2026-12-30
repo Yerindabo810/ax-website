@@ -68,8 +68,16 @@ export const NAV_PRODUCTS: NavSubItem[] = [
     iconName: 'graduation',
   },
   {
+    label: 'Open Books Uganda',
+    description: 'Free online digital library & Ugandan curriculum textbooks',
+    href: 'https://ebooks.axtechnologies.net',
+    badge: 'Free Library',
+    external: true,
+    iconName: 'book',
+  },
+  {
     label: 'All Systems & Solutions',
-    description: 'SmartSchool.ug platform and custom software engineering',
+    description: 'SmartSchool.ug, Open Books Uganda & custom software engineering',
     href: '/systems',
     iconName: 'layers',
   },
@@ -130,6 +138,13 @@ export const CLIENT_PORTALS: NavSubItem[] = [
     href: 'https://school.axtechnologies.net/',
     external: true,
     iconName: 'graduation',
+  },
+  {
+    label: 'Open Books Uganda',
+    description: 'ebooks.axtechnologies.net',
+    href: 'https://ebooks.axtechnologies.net',
+    external: true,
+    iconName: 'book',
   },
 ];
 
