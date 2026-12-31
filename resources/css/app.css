@@ -22,6 +22,36 @@
   background-size: 44px 44px;
 }
 
+.site-navigation {
+  --nav-header: rgba(8, 14, 28, 0.95);
+  --nav-panel: #0b1224;
+  --nav-inset: #080e1c;
+  --nav-text: #f8fafc;
+  --nav-muted: #cbd5e1;
+  --nav-border: rgba(255, 255, 255, 0.15);
+  --nav-hover: rgba(255, 255, 255, 0.1);
+  --nav-selected: rgba(56, 189, 248, 0.15);
+  --nav-accent: #7dd3fc;
+  --nav-brand: #f97316;
+  --nav-warm: #fdba74;
+  --nav-warm-bg: rgba(249, 115, 22, 0.15);
+}
+
+.site-navigation[data-theme="light"] {
+  --nav-header: #eaf1f9;
+  --nav-panel: #ffffff;
+  --nav-inset: #f6f8fb;
+  --nav-text: #0f172a;
+  --nav-muted: #334155;
+  --nav-border: #cbd5e1;
+  --nav-hover: #e2e8f0;
+  --nav-selected: #dbeafe;
+  --nav-accent: #1d4ed8;
+  --nav-brand: #9a3412;
+  --nav-warm: #9a3412;
+  --nav-warm-bg: #ffedd5;
+}
+
 .bg-grid-dark {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),

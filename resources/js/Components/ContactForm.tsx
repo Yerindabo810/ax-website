@@ -150,7 +150,7 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
       <button
         type="submit"
         disabled={submitting}
-        className="ax-btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#1D4ED8] py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.4)] transition-all hover:scale-[1.01] disabled:opacity-60"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
       >
         {submitting ? (
           <>
@@ -158,7 +158,7 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
           </>
         ) : (
           <>
-            <Send className="h-4 w-4" /> Send Message
+            <Send className="h-4 w-4" /> {demo ? 'Request demo' : 'Send message'}
           </>
         )}
       </button>

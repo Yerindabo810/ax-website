@@ -13,12 +13,16 @@ interface MainLayoutProps {
   children: React.ReactNode;
   title?: string;
   whatsappMessage?: string;
+  showBackgroundMotion?: boolean;
+  lightNavigation?: boolean;
 }
 
 export function MainLayout({
   children,
   title,
   whatsappMessage = 'Hello AX Technologies Uganda, I would like to inquire about your software services.',
+  showBackgroundMotion = true,
+  lightNavigation = false,
 }: MainLayoutProps) {
   const page = usePage<SharedPageProps>();
   const resolvedTitle = title || page.props.seo?.title || 'AX Technologies Uganda';
@@ -28,10 +32,10 @@ export function MainLayout({
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#050814] text-slate-100 relative">
         <Head title={resolvedTitle} />
-        <DottedWaveBackground />
+        {showBackgroundMotion && <DottedWaveBackground />}
         <GlobalClickLoader />
-        <ScrollProgressBar />
-        <SiteHeader />
+        {showBackgroundMotion && <ScrollProgressBar />}
+        <SiteHeader light={lightNavigation} />
 
         <main className="flex-1 relative z-10">
           <PageTransition pageKey={page.url || resolvedTitle}>

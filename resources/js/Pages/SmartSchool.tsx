@@ -13,52 +13,35 @@ import { useRoutes } from '@/lib/utils';
 
 export default function SmartSchool() {
   const { routeUrl, assetUrl } = useRoutes();
+  const demoUrl = routeUrl('/contact?demo=smartschool');
 
   return (
-    <MainLayout title="SmartSchool.ug | Primary & Secondary School Management System Uganda">
-      <section className="relative -mt-[78px] pt-[108px] pb-14 sm:pt-[150px] sm:pb-24 overflow-x-clip ax-dark-banner border-b border-white/10">
-        <div className="container text-center max-w-4xl mx-auto">
-          <FadeInUp immediate yOffset={16}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-orange-300">
-              EdTech Cloud ERP &bull; Primary &amp; Secondary Schools
-            </span>
-          </FadeInUp>
-
-          <FadeInUp immediate delay={0.08} blur>
-            <h1 className="mt-4 sm:mt-5 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight">
-              <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span>
-            </h1>
-          </FadeInUp>
-
-          <FadeInUp immediate delay={0.14}>
-            <p className="mt-3 sm:mt-4 text-slate-300 text-base sm:text-lg max-w-xl mx-auto">
-              UNEB CBC grading, QR report cards, fees tracking, and parent SMS in one unified cloud school portal.
-            </p>
-          </FadeInUp>
-
-          <FadeInUp immediate delay={0.2}>
-            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5">
-              <a
-                href="https://school.axtechnologies.net/"
-                className="ax-btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/35 hover:scale-[1.03] transition-all"
-              >
-                Open SmartSchool.ug Portal <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href="https://school.axtechnologies.net/download-app"
-                download="SmartSchool.apk"
-                className="ax-btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:opacity-95 transition-all hover:-translate-y-0.5"
-              >
-                Download Android App (APK)
-              </a>
-              <a
-                href="https://school.axtechnologies.net/register-school"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-bold text-white backdrop-blur hover:bg-white/10 transition-all"
-              >
-                Register Your School
-              </a>
-            </div>
-          </FadeInUp>
+    <MainLayout title="SmartSchool.ug | Primary & Secondary School Management System Uganda" showBackgroundMotion={false}>
+      <section className="border-b border-white/10 bg-[#080e1c] py-12 sm:py-16 lg:py-20">
+        <div className="container mx-auto max-w-4xl text-center">
+          <p className="text-sm font-semibold text-sky-300">For Ugandan primary and secondary schools</p>
+          <h1 className="mt-3 text-4xl font-bold text-blue-400 sm:text-6xl">
+            Smart<span className="text-red-400">School</span>.ug
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Track attendance and fees, prepare report cards and send parent SMS from one school portal.
+          </p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href={demoUrl} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
+              Request a demo
+            </Link>
+            <a href="https://school.axtechnologies.net/register-school" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+              Register your school
+            </a>
+          </div>
+          <div className="mt-3 flex flex-wrap justify-center gap-x-5 text-sm font-medium text-slate-300">
+            <a href="https://school.axtechnologies.net/" className="inline-flex min-h-11 items-center gap-1 hover:text-white hover:underline">
+              SmartSchool sign-in <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+            <a href="https://school.axtechnologies.net/download-app" download="SmartSchool.apk" className="inline-flex min-h-11 items-center hover:text-white hover:underline">
+              Download Android app (APK)
+            </a>
+          </div>
         </div>
       </section>
 
@@ -226,8 +209,8 @@ export default function SmartSchool() {
                 <a href="https://school.axtechnologies.net/" className="ax-btn-sheen rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-lg hover:scale-[1.03] transition-all">
                   Go to SmartSchool.ug Landing Page
                 </a>
-                <Link href={routeUrl('/contact')} className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors">
-                  Request School Onboarding
+                <Link href={demoUrl} className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors">
+                  Request a demo
                 </Link>
                 <a
                   href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda,%20we%20want%20to%20onboard%20our%20school%20onto%20SmartSchool.ug.`}
