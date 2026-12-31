@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import { FadeInUp, RevealImage } from '@/Components/MotionPrimitives';
 import { useRoutes } from '@/lib/utils';
 
@@ -33,25 +34,25 @@ export default function Systems() {
 
   return (
     <MainLayout title="Enterprise Systems & Software Products | AX Technologies Uganda">
-      <section className="ax-page-hero overflow-x-clip">
-        <div className="container text-center max-w-3xl mx-auto">
+      <PageHero>
+        <div className="text-center max-w-3xl mx-auto">
           <FadeInUp immediate yOffset={16}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 sm:px-4 py-1 text-xs font-bold uppercase tracking-[0.16em] text-orange-800">
+            <span className="ax-hero-kicker">
               Production &amp; Enterprise Platforms
             </span>
           </FadeInUp>
           <FadeInUp immediate delay={0.08} blur>
-            <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-slate-950 leading-tight">
-              Our Software <span className="text-orange-800">Systems</span>
+            <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white leading-tight">
+              Our Software <span className="text-sky-200">Systems</span>
             </h1>
           </FadeInUp>
           <FadeInUp immediate delay={0.14}>
-            <p className="mt-3 text-slate-700 text-base sm:text-lg">
+            <p className="mt-3 text-blue-50 text-base sm:text-lg">
               SmartSchool.ug, Open Books Uganda, and custom software systems engineered in Bushenyi, Uganda.
             </p>
           </FadeInUp>
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container space-y-6 sm:space-y-8">

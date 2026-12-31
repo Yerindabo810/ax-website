@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import { PartnerMarquee } from '@/Components/PartnerMarquee';
 import {
   AnimatedCounter,
@@ -35,25 +36,25 @@ export default function About() {
 
   return (
     <MainLayout title="About AX Technologies Uganda | Bushenyi">
-      <section className="ax-page-hero overflow-x-clip">
-        <div className="container text-center max-w-3xl mx-auto">
+      <PageHero>
+        <div className="text-center max-w-3xl mx-auto">
           <FadeInUp immediate yOffset={16}>
-            <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 sm:px-4 py-1 text-xs font-bold uppercase tracking-[0.16em] text-orange-800">
+            <span className="ax-hero-kicker">
               Bushenyi, Western Uganda
             </span>
           </FadeInUp>
           <FadeInUp immediate delay={0.08} blur>
-            <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-slate-950 leading-tight">
-              About <span className="text-orange-800">AX Technologies</span> Uganda
+            <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white leading-tight">
+              About <span className="text-sky-200">AX Technologies</span> Uganda
             </h1>
           </FadeInUp>
           <FadeInUp immediate delay={0.14}>
-            <p className="mt-3 text-slate-700 text-base sm:text-lg">
+            <p className="mt-3 text-blue-50 text-base sm:text-lg">
               Software engineered in Uganda for schools, colleges, and growing institutions.
             </p>
           </FadeInUp>
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-12 sm:py-22 bg-transparent overflow-x-clip">
         <div className="container">

@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import {
   FadeInUp,
   ParallaxFloat,
@@ -17,33 +18,33 @@ export default function SmartSchool() {
 
   return (
     <MainLayout title="SmartSchool.ug | Primary & Secondary School Management System Uganda">
-      <section className="ax-page-hero">
-        <div className="container mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold text-blue-700">For Ugandan primary and secondary schools</p>
-          <h1 className="mt-3 font-display text-4xl font-bold text-blue-700 sm:text-6xl">
+      <PageHero>
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-sm font-semibold text-blue-100">For Ugandan primary and secondary schools</p>
+          <h1 className="mt-3 inline-flex rounded-lg bg-white px-3 py-2 font-display text-[clamp(1.875rem,8vw,3.75rem)] font-bold leading-none text-blue-700 sm:px-5">
             Smart<span className="text-red-700">School</span>.ug
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-blue-50 sm:text-lg">
             Track attendance and fees, prepare report cards and send parent SMS from one school portal.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href={demoUrl} className="inline-flex min-h-12 items-center justify-center rounded-lg ax-button-primary">
+            <Link href={demoUrl} className="inline-flex min-h-12 items-center justify-center rounded-lg ax-button-light">
               Request a demo
             </Link>
-            <a href="https://school.axtechnologies.net/register-school" className="ax-button-outline inline-flex min-h-12 items-center justify-center px-6 py-3 text-sm font-semibold">
+            <a href="https://school.axtechnologies.net/register-school" className="ax-button-on-blue inline-flex min-h-12 items-center justify-center px-6 py-3 text-sm font-semibold">
               Register your school
             </a>
           </div>
-          <div className="mt-3 flex flex-wrap justify-center gap-x-5 text-sm font-medium text-slate-700">
-            <a href="https://school.axtechnologies.net/" className="inline-flex min-h-11 items-center gap-1 hover:text-slate-950 hover:underline">
+          <div className="mt-3 flex flex-wrap justify-center gap-x-5 text-sm font-medium text-blue-50">
+            <a href="https://school.axtechnologies.net/" className="inline-flex min-h-11 items-center gap-1 hover:text-white hover:underline focus-visible:outline-white">
               SmartSchool sign-in <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
-            <a href="https://school.axtechnologies.net/download-app" download="SmartSchool.apk" className="inline-flex min-h-11 items-center hover:text-slate-950 hover:underline">
+            <a href="https://school.axtechnologies.net/download-app" download="SmartSchool.apk" className="inline-flex min-h-11 items-center hover:text-white hover:underline focus-visible:outline-white">
               Download Android app (APK)
             </a>
           </div>
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-14 sm:py-20 bg-transparent border-b border-slate-200 overflow-x-clip">
         <div className="container">

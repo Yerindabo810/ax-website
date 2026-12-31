@@ -24,8 +24,9 @@ const benefits = [
   },
 ];
 
-const primaryButton = 'ax-button-primary inline-flex min-h-12 items-center justify-center gap-2';
 const secondaryButton = 'ax-button-outline inline-flex min-h-12 items-center justify-center gap-2';
+const lightButton = 'ax-button-light min-h-12 gap-2';
+const glassButton = 'ax-button-on-blue min-h-12 gap-2';
 
 export default function Home() {
   const { routeUrl, assetUrl } = useRoutes();
@@ -35,33 +36,33 @@ export default function Home() {
 
   return (
     <MainLayout title="AX Technologies Uganda | Web Application Development & Software Systems">
-      <section className="overflow-hidden bg-white py-12 sm:py-16 lg:py-24">
-        <div className="container grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+      <section className="container py-4 sm:py-6">
+        <div className="ax-blue-surface grid items-center gap-8 overflow-hidden rounded-2xl px-5 py-9 text-white sm:rounded-3xl sm:px-9 sm:py-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:p-12 xl:p-14">
           <div>
-            <p className="font-display text-base font-bold text-blue-700">
+            <p className="inline-flex rounded-md bg-white px-3 py-1.5 font-display text-sm font-bold text-blue-700">
               Smart<span className="text-red-700">School</span>.ug
             </p>
-            <h1 className="mt-4 text-balance text-[clamp(2.125rem,9.25vw,4.125rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-slate-950 lg:text-[clamp(2.875rem,4.55vw,4.125rem)]">
+            <h1 className="mt-5 text-balance text-[clamp(1.875rem,8.6vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] lg:text-[clamp(2.625rem,4.2vw,3.75rem)]">
               <span className="block">School management</span>{' '}
-              <span className="block text-blue-700">made simpler</span>
+              <span className="block text-sky-200">made simpler</span>
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-blue-50 sm:text-lg">
               Manage attendance, fees and report cards in one place. Built for Ugandan schools, available on web and Android.
             </p>
             <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
-              <Link href={demoUrl} className={primaryButton}>
+              <Link href={demoUrl} className={lightButton}>
                 Request a demo <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
-              <Link href={routeUrl('/systems/smartschool')} className={secondaryButton}>
+              <Link href={routeUrl('/systems/smartschool')} className={glassButton}>
                 Explore SmartSchool
               </Link>
             </div>
-            <a href="https://school.axtechnologies.net/" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-blue-800 hover:underline">
+            <a href="https://school.axtechnologies.net/" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-sky-100 hover:underline focus-visible:outline-white">
               SmartSchool sign-in <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="mx-auto w-full max-w-2xl rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-100 p-4 sm:rounded-3xl sm:p-7">
+          <div className="mx-auto w-full max-w-2xl rounded-xl border border-white/25 bg-gradient-to-br from-sky-300/30 via-white/15 to-blue-950/15 p-3 shadow-lg shadow-blue-950/10 sm:rounded-2xl sm:p-6">
             <div className="relative">
               <img
                 src={assetUrl('images/smartschool-executive-dashboard.png')}
@@ -85,7 +86,7 @@ export default function Home() {
 
       <PartnerMarquee light />
 
-      <section className="bg-ax-canvas py-12 sm:py-16 lg:py-20">
+      <section className="bg-ax-mist py-12 sm:py-16 lg:py-20">
         <div className="container">
           <FadeInUp yOffset={12} duration={0.4}>
             <h2 className="text-4xl font-semibold text-slate-950 sm:text-5xl">What your school can do</h2>
@@ -93,10 +94,10 @@ export default function Home() {
               Get staff training and ongoing support from our team in Bushenyi.
             </p>
           </FadeInUp>
-          <div className="mt-9 grid gap-6 sm:grid-cols-3 lg:gap-10">
+          <div className="mt-9 grid gap-4 sm:grid-cols-3 lg:gap-6">
             {benefits.map(({ title, description, icon: Icon }, index) => (
               <FadeInUp key={title} yOffset={12} duration={0.4} delay={index * 0.05}>
-                <article className="h-full border-t border-slate-200 pt-5 sm:pt-6">
+                <article className="h-full rounded-2xl border border-blue-100 bg-white p-5 sm:p-6">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </span>
@@ -133,14 +134,14 @@ export default function Home() {
 
       <section className="bg-white py-10 sm:py-16">
         <div className="container">
-          <FadeInUp yOffset={12} duration={0.4} className="flex flex-col gap-6 rounded-2xl border border-blue-100 bg-ax-mist p-6 focus-within:!opacity-100 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <FadeInUp yOffset={12} duration={0.4} className="flex flex-col gap-6 rounded-2xl bg-blue-900 p-6 text-white focus-within:!opacity-100 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-4xl font-semibold text-slate-950 sm:text-5xl">See SmartSchool in action</h2>
-              <p className="mt-3 leading-relaxed text-slate-700">Tell us about your school and what you’d like to see in a demo.</p>
+              <h2 className="text-4xl font-semibold sm:text-5xl">See SmartSchool in action</h2>
+              <p className="mt-3 leading-relaxed text-blue-50">Tell us about your school and what you’d like to see in a demo.</p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
-              <Link href={demoUrl} className={primaryButton}>Request a demo</Link>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
+              <Link href={demoUrl} className={lightButton}>Request a demo</Link>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={glassButton}>
                 Ask on WhatsApp <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </a>
             </div>

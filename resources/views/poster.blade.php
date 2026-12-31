@@ -634,12 +634,13 @@
     @media screen {
       html, body { background: #f6f8fb; }
       .toolbar {
-        background: #fff;
-        border-bottom: 1px solid #cbd5e1;
+        background: #172e70;
+        border-bottom: 1px solid #1a4093;
       }
       .tb-btn { border-radius: 8px; }
-      .tb-primary, .tb-accent { background: #1d4ed8; color: #fff; }
-      .tb-ghost { background: #fff; border-color: #94a3b8; color: #0f172a; }
+      .tb-primary, .tb-accent { background: #fff; color: #172e70; }
+      .tb-ghost { background: rgba(255, 255, 255, 0.1); border-color: #a8b9de; color: #fff; }
+      .toolbar :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

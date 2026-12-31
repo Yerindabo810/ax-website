@@ -14,7 +14,7 @@ export function SiteFooter({ light = false }: { light?: boolean }) {
               <img
                 src={assetUrl('ax-logo.png')}
                 alt="AX Technologies Uganda Logo"
-                className="h-11 w-11 rounded-xl bg-[var(--site-panel)] p-1 object-contain border border-[color:var(--site-border)]"
+                className="h-11 w-11 rounded-xl border border-[color:var(--site-border)] bg-white p-1 object-contain"
               />
               <div className="font-display text-base font-extrabold tracking-tight text-[color:var(--site-text)]">
                 AX <span className="text-[color:var(--site-brand)]">TECHNOLOGIES</span>

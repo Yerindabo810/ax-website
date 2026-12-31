@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import { ContactForm } from '@/Components/ContactForm';
 import { SITE_INFO } from '@/data/site';
 
@@ -8,16 +9,14 @@ export default function Contact() {
   const demo = new URLSearchParams(url.split('?')[1]).get('demo') === 'smartschool';
   return (
     <MainLayout title={demo ? 'Request a SmartSchool demo | AX Technologies Uganda' : 'Contact AX Technologies Uganda | Bushenyi, Uganda'}>
-      <section className="border-b border-slate-200 bg-white py-9 sm:py-12">
-        <div className="container">
-          <h1 className="text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl">
-            {demo ? 'Request a SmartSchool demo' : 'Contact AX Technologies'}
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
-            {demo ? 'Tell us about your school and what you’d like to see.' : 'Talk to our team about school software, a custom project or a partnership.'}
-          </p>
-        </div>
-      </section>
+      <PageHero>
+        <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
+          {demo ? 'Request a SmartSchool demo' : 'Contact AX Technologies'}
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-blue-50 sm:text-lg">
+          {demo ? 'Tell us about your school and what you’d like to see.' : 'Talk to our team about school software, a custom project or a partnership.'}
+        </p>
+      </PageHero>
 
       <section className="overflow-x-clip py-8 sm:py-12">
         <div className="container">

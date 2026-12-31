@@ -29,6 +29,7 @@ import {
   Webhook,
 } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import {
   AnimatedCounter,
   FadeInUp,
@@ -309,27 +310,22 @@ export default function Portfolio() {
   return (
     <MainLayout title="Mr. Anthony Yerindabo | Software Engineer & Educator Resume | AX Technologies Uganda">
       {/* HERO & EXECUTIVE HEADER */}
-      <section className="ax-page-hero relative overflow-x-clip">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.18) 0%, rgba(37,99,235,0) 70%)' }}
-        />
-        <div className="relative container">
+      <PageHero>
+        <div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <FadeInUp immediate direction="right" className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3 sm:px-3.5 py-1 text-[11px] sm:text-xs font-bold text-blue-700">
-                <Sparkles className="h-3.5 w-3.5 text-orange-800 shrink-0" />
+              <span className="ax-hero-kicker">
+                <Sparkles className="h-3.5 w-3.5 text-sky-200 shrink-0" />
                 Full-Stack Software Engineer &bull; Mathematics &amp; Physics Educator
               </span>
 
-              <h1 className="text-[32px] sm:text-5xl lg:text-6xl font-extrabold text-slate-950 leading-[1.08]">
-                Mr. Anthony <span className="text-blue-700">Yerindabo</span>
+              <h1 className="text-[32px] sm:text-5xl lg:text-6xl font-extrabold leading-[1.08]">
+                Mr. Anthony <span className="text-sky-200">Yerindabo</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
-                Founder &amp; Lead Software Developer at <strong className="text-slate-950">AX Technologies Uganda</strong> and Secondary School <strong className="text-slate-950">Mathematics &amp; Physics Educator</strong> (B.Sc. with Education, Second Class Honours Upper Division, Muni University). Combining{' '}
-                <strong className="text-slate-950"><AnimatedCounter to={3} suffix="+" /> years of full-stack software engineering</strong> with real classroom &amp; UNEB curriculum expertise to build reliable cloud ERPs, Android apps, and institutional platforms.
+              <p className="text-base sm:text-lg text-blue-50 leading-relaxed max-w-2xl">
+                Founder &amp; Lead Software Developer at <strong className="text-white">AX Technologies Uganda</strong> and Secondary School <strong className="text-white">Mathematics &amp; Physics Educator</strong> (B.Sc. with Education, Second Class Honours Upper Division, Muni University). Combining{' '}
+                <strong className="text-white"><AnimatedCounter to={3} suffix="+" /> years of full-stack software engineering</strong> with real classroom &amp; UNEB curriculum expertise to build reliable cloud ERPs, Android apps, and institutional platforms.
               </p>
 
               {/* Quick Contact & Credential Chips */}
@@ -353,7 +349,7 @@ export default function Portfolio() {
                 <a
                   href={routeUrl('/resume/download')}
                   download="Anthony_Yerindabo_Resume.pdf"
-                  className="ax-button-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 text-sm font-bold"
+                  className="ax-button-light inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 text-sm font-bold"
                 >
                   <Download className="h-4 w-4" />
                   Download Resume (PDF)
@@ -362,14 +358,14 @@ export default function Portfolio() {
                   href={routeUrl('/resume')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/15 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-sky-500/25 transition-colors"
+                  className="ax-button-on-blue w-full gap-2 px-5 py-3 sm:w-auto"
                 >
                   <FileText className="h-4 w-4" />
                   View A4 Resume
                 </a>
                 <Link
                   href={routeUrl('/contact')}
-                  className="ax-button-outline inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 text-sm font-bold"
+                  className="ax-button-on-blue inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 text-sm font-bold"
                 >
                   Discuss a Project <ArrowUpRight className="h-4 w-4" />
                 </Link>
@@ -424,7 +420,7 @@ export default function Portfolio() {
             </StaggerItem>
           </StaggerGrid>
         </div>
-      </section>
+      </PageHero>
 
       {/* TECHNICAL SKILLS, COMPETENCIES & LANGUAGES */}
       <section className="py-12 sm:py-20 bg-ax-mist overflow-x-clip border-b border-slate-200">

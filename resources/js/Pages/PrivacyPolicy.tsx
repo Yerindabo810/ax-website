@@ -1,4 +1,5 @@
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import { SITE_INFO } from '@/data/site';
 
 const SECTIONS = [
@@ -18,17 +19,17 @@ export default function PrivacyPolicy() {
       title="Privacy Policy | AX Technologies Uganda"
       whatsappMessage="Hello AX Technologies Uganda, I have an inquiry regarding your Privacy Policy."
     >
-      <section className="ax-page-hero overflow-x-clip">
-        <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-700">
+      <PageHero>
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="ax-hero-kicker">
             Uganda DPPA 2019 Compliant &bull; Version 2.4
           </span>
-          <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-slate-950">Privacy Policy</h1>
-          <p className="mt-3 text-slate-700 text-xs sm:text-base">
+          <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white">Privacy Policy</h1>
+          <p className="mt-3 text-blue-50 text-xs sm:text-base">
             Effective Date: October 2026 &bull; AX Technologies Uganda, Bushenyi
           </p>
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-10 sm:py-16 bg-transparent overflow-x-clip">
         <div className="container">

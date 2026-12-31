@@ -20,8 +20,19 @@
 }
 
 @layer components {
-  .ax-page-hero {
-    @apply border-b border-slate-200 bg-white py-10 sm:py-16;
+  .ax-blue-surface {
+    background-color: #153e91;
+    background-image:
+      radial-gradient(ellipse at 100% 0%, rgba(56, 189, 248, 0.28), transparent 56%),
+      linear-gradient(125deg, #172e70 12%, #1b449f 62%, #125faa 100%);
+  }
+
+  .ax-hero-kicker {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold text-blue-50;
+  }
+
+  .ax-blue-surface :where(a, button):focus-visible {
+    outline-color: #ffffff;
   }
 
   .ax-panel {
@@ -29,7 +40,9 @@
   }
 
   .ax-button-primary,
-  .ax-button-outline {
+  .ax-button-outline,
+  .ax-button-light,
+  .ax-button-on-blue {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors;
   }
 
@@ -39,6 +52,14 @@
 
   .ax-button-outline {
     @apply border border-slate-400 bg-white text-slate-900 hover:border-blue-700 hover:bg-blue-50;
+  }
+
+  .ax-button-light {
+    @apply bg-white text-blue-950 hover:bg-blue-50 focus-visible:outline-white;
+  }
+
+  .ax-button-on-blue {
+    @apply border border-white/60 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-white;
   }
 }
 
@@ -67,7 +88,6 @@
 
 .site-chrome[data-theme="light"] {
   --site-header: #ffffff;
-  --site-footer: #ffffff;
   --site-panel: #ffffff;
   --site-inset: #f8fafc;
   --site-text: #0f172a;
@@ -79,6 +99,25 @@
   --site-brand: #9a3412;
   --site-warm: #9a3412;
   --site-warm-bg: #ffedd5;
+}
+
+footer.site-chrome[data-theme="light"] {
+  --site-footer: #172e70;
+  --site-panel: rgba(255, 255, 255, 0.08);
+  --site-text: #ffffff;
+  --site-muted: #e0eaff;
+  --site-border: rgba(255, 255, 255, 0.22);
+  --site-hover: rgba(255, 255, 255, 0.16);
+  --site-selected: rgba(191, 219, 254, 0.2);
+  --site-accent: #bae6fd;
+  --site-brand: #fed7aa;
+  --site-warm: #fed7aa;
+  --site-warm-bg: rgba(254, 215, 170, 0.14);
+  background-image: linear-gradient(118deg, #172e70 18%, #1a4093 100%);
+}
+
+footer.site-chrome[data-theme="light"] a:focus-visible {
+  outline-color: #ffffff;
 }
 
 .bg-grid-dark {

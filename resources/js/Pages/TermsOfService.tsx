@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import { SITE_INFO } from '@/data/site';
 import { useRoutes } from '@/lib/utils';
 
@@ -25,17 +26,17 @@ export default function TermsOfService() {
       title="Terms of Service | AX Technologies Uganda"
       whatsappMessage="Hello AX Technologies Uganda, I have an inquiry regarding your Terms of Service."
     >
-      <section className="ax-page-hero overflow-x-clip">
-        <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-800">
+      <PageHero>
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="ax-hero-kicker">
             Institutional Master Service Agreement
           </span>
-          <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-slate-950">Terms of Service</h1>
-          <p className="mt-3 text-slate-700 text-xs sm:text-base">
+          <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white">Terms of Service</h1>
+          <p className="mt-3 text-blue-50 text-xs sm:text-base">
             Last Revised: October 2026 &bull; Governing Law: Republic of Uganda
           </p>
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-10 sm:py-16 bg-transparent overflow-x-clip">
         <div className="container">

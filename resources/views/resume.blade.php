@@ -858,18 +858,20 @@
     @media screen {
       html, body { background: #f6f8fb; }
       .toolbar {
-        background: #fff;
-        border: 1px solid #cbd5e1;
+        background: #172e70;
+        border: 1px solid #1a4093;
         border-radius: 12px;
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
       }
-      .toolbar-left, .btn-ghost, .btn-ghost:hover { color: #0f172a; }
-      .toolbar-sub, .print-tip { color: #475569; }
+      .toolbar-left, .btn-ghost, .btn-ghost:hover { color: #fff; }
+      .toolbar-sub { color: #e0eaff; }
+      .print-tip { color: #475569; }
       .btn { border-radius: 8px; }
-      .btn-primary { background: #1d4ed8; box-shadow: none; }
-      .btn-primary:hover { background: #1e40af; box-shadow: none; }
-      .btn-ghost { background: #fff; border-color: #94a3b8; }
-      .btn-ghost:hover { background: #eff6ff; }
+      .btn-primary { background: #fff; color: #172e70; box-shadow: none; }
+      .btn-primary:hover { background: #eff6ff; box-shadow: none; }
+      .btn-ghost { background: rgba(255, 255, 255, 0.1); border-color: #a8b9de; }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+      .toolbar :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { MainLayout } from '@/Layouts/MainLayout';
+import { PageHero } from '@/Components/PageHero';
 import {
   FadeInUp,
   ParallaxFloat,
@@ -16,22 +17,22 @@ export default function OpenBooks() {
 
   return (
     <MainLayout title="Open Books Uganda | Free Online Digital Library by AX Technologies">
-      <section className="ax-page-hero overflow-x-clip">
-        <div className="container text-center max-w-4xl mx-auto">
+      <PageHero>
+        <div className="text-center max-w-4xl mx-auto">
           <FadeInUp immediate yOffset={16}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 sm:px-4 py-1 text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-orange-800">
+            <span className="ax-hero-kicker">
               Free Digital Library &bull; Managed by AX Technologies
             </span>
           </FadeInUp>
 
           <FadeInUp immediate delay={0.08} blur>
-            <h1 className="mt-4 sm:mt-5 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-950">
-              Open Books <span className="text-orange-800">Uganda</span>
+            <h1 className="mt-4 sm:mt-5 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white">
+              Open Books <span className="text-sky-200">Uganda</span>
             </h1>
           </FadeInUp>
 
           <FadeInUp immediate delay={0.14}>
-            <p className="mt-3 sm:mt-4 text-slate-700 text-base sm:text-lg max-w-xl mx-auto">
+            <p className="mt-3 sm:mt-4 text-blue-50 text-base sm:text-lg max-w-xl mx-auto">
               Knowledge opens a world of possibilities — explore 400+ O-Level &amp; A-Level textbooks, read online freely, and download PDFs daily at ebooks.axtechnologies.net.
             </p>
           </FadeInUp>
@@ -42,20 +43,20 @@ export default function OpenBooks() {
                 href="https://ebooks.axtechnologies.net"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ax-button-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold"
+                className="ax-button-light inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold"
               >
                 Open Digital Library <ArrowUpRight className="h-4 w-4" />
               </a>
               <Link
                 href={routeUrl('/contact')}
-                className="ax-button-outline inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold"
+                className="ax-button-on-blue inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold"
               >
                 Partner or Contribute Books
               </Link>
             </div>
           </FadeInUp>
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-14 sm:py-20 bg-transparent border-b border-slate-200 overflow-x-clip">
         <div className="container">
