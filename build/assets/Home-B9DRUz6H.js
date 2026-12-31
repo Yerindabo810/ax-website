@@ -1,4 +1,4 @@
-import{j as e,L as a}from"./app-CA3BMMTt.js";import{c as m,u,M as j,F as s,G as b,S as y}from"./MainLayout-Ck-how6p.js";import{P as w}from"./PartnerMarquee-DfoKYuON.js";import{A as i}from"./arrow-up-right-BqKCfE4n.js";import{C as N}from"./clipboard-check-BzjaJ0fo.js";/**
+import{j as e,L as a}from"./app-CH31BKPS.js";import{c as m,u,M as j,F as s,G as b,S as y}from"./MainLayout-CpY7zpfP.js";import{P as w}from"./PartnerMarquee-DyUvD3s8.js";import{A as i}from"./arrow-up-right-DDFT7F7R.js";import{C as N}from"./clipboard-check-E-vNEqiN.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.
