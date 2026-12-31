@@ -6,7 +6,7 @@
   <title>AX Technologies Uganda &amp; SmartSchool.ug | Official Institutional Brochure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400..900&amp;display=swap" rel="stylesheet" />
   <style>
     @page {
       size: A4 landscape;
@@ -35,7 +35,7 @@
 
     html, body {
       background: #0F172A;
-      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Petrona', Georgia, serif;
       color: var(--text-main);
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
@@ -63,7 +63,7 @@
       gap: 8px;
       padding: 8px 18px;
       border-radius: 999px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
@@ -145,7 +145,7 @@
     }
 
     .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 11.5pt;
       font-weight: 900;
       letter-spacing: 0.25px;
@@ -170,7 +170,7 @@
     }
 
     .eyebrow {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 6.8pt;
       font-weight: 800;
       text-transform: uppercase;
@@ -180,7 +180,7 @@
     }
 
     .cover-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 14.2pt;
       font-weight: 900;
       line-height: 1.16;
@@ -213,7 +213,7 @@
     }
 
     .kpi-val {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 9.8pt;
       font-weight: 800;
       color: #FFFFFF;
@@ -257,7 +257,7 @@
 
     .img-caption {
       padding: 1.3mm 2.4mm;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 6.9pt;
       font-weight: 700;
       text-align: center;
@@ -282,7 +282,7 @@
     }
 
     .trust-head {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 7.4pt;
       font-weight: 800;
       text-transform: uppercase;
@@ -355,6 +355,11 @@
       flex: 1;
     }
 
+    .panel-middle .panel-inner {
+      padding-block: 3.4mm 3.8mm;
+      gap: 1.9mm;
+    }
+
     .ss-header {
       display: flex;
       align-items: center;
@@ -375,7 +380,7 @@
     }
 
     .ss-wordmark {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 13pt;
       font-weight: 900;
       line-height: 1.05;
@@ -413,7 +418,7 @@
     .mod-card.orange { border-left-color: var(--orange); }
 
     .mod-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 8pt;
       font-weight: 800;
       color: var(--navy-deep);
@@ -469,7 +474,7 @@
 
     .portrait-cap {
       padding: 1.2mm 1.8mm;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 6.7pt;
       font-weight: 700;
       text-align: center;
@@ -500,7 +505,7 @@
     .sec-bar.blue { background: var(--smart-blue); }
 
     .sec-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 8.6pt;
       font-weight: 800;
       text-transform: uppercase;
@@ -531,7 +536,7 @@
     .svc-card.orange { border-top-color: var(--orange); }
 
     .svc-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 7.7pt;
       font-weight: 800;
       color: var(--navy-deep);
@@ -561,7 +566,7 @@
     }
 
     .step-badge {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 6.8pt;
       font-weight: 900;
       color: #FFFFFF;
@@ -573,7 +578,7 @@
     }
 
     .step-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 7.4pt;
       font-weight: 800;
       color: var(--navy-deep);
@@ -597,7 +602,7 @@
     }
 
     .contact-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 9.8pt;
       font-weight: 900;
       color: #FFFFFF;

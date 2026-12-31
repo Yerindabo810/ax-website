@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-const siteFont = ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'];
+const siteFont = ['"Petrona"', 'Georgia', 'serif'];
 
 export default {
   content: [
@@ -19,7 +19,7 @@ export default {
       fontFamily: {
         sans: siteFont,
         display: siteFont,
-        editorial: ['"Newsreader"', 'Georgia', 'serif'],
+        editorial: siteFont,
       },
       colors: {
         ax: {

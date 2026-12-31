@@ -101,7 +101,7 @@ function SkillIcon({ id }: { id: string }) {
       return (
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#F59E0B" />
-          <text x="12" y="16.5" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#0F172A" fontFamily="system-ui, sans-serif">JS</text>
+          <text x="12" y="16.5" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#0F172A">JS</text>
         </svg>
       );
     case 'html':
@@ -133,7 +133,7 @@ function SkillIcon({ id }: { id: string }) {
       return (
         <svg className="h-4 w-4 shrink-0 text-orange-800" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="3.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
-          <text x="12" y="15" textAnchor="middle" fontSize="8.2" fontWeight="800" fill="currentColor" fontFamily="Georgia, serif">TeX</text>
+          <text x="12" y="15" textAnchor="middle" fontSize="8.2" fontWeight="800" fill="currentColor">TeX</text>
         </svg>
       );
     case 'office':

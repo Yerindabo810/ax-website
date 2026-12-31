@@ -6,7 +6,7 @@
   <title>Anthony Yerindabo | Executive Resume &amp; Curriculum Vitae</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400..900&amp;display=swap" rel="stylesheet" />
   <style>
     @page {
       size: A4 portrait;
@@ -38,7 +38,7 @@
 
     html, body {
       background: #0B1224;
-      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Petrona', Georgia, serif;
       color: var(--text-main);
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
@@ -113,7 +113,7 @@
       gap: 7px;
       border-radius: 9999px;
       padding: 8px 16px;
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
@@ -232,7 +232,7 @@
     }
 
     .sidebar-section-title {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 8.1pt;
       font-weight: 800;
       letter-spacing: 1.25px;
@@ -386,7 +386,7 @@
     }
 
     .sidebar-mini-name {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 10.2pt;
       font-weight: 800;
       color: #FFFFFF;
@@ -429,7 +429,7 @@
     }
 
     .name {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 21pt;
       font-weight: 800;
       letter-spacing: 0.7px;
@@ -439,7 +439,7 @@
     }
 
     .role-title {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 10pt;
       font-weight: 700;
       color: var(--accent);
@@ -458,7 +458,7 @@
       background: #FFF7ED;
       border: 0.8pt solid #FDBA74;
       color: #C2410C;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 7.4pt;
       font-weight: 800;
       text-transform: uppercase;
@@ -470,7 +470,7 @@
     }
 
     .section-heading {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 9.6pt;
       font-weight: 800;
       text-transform: uppercase;
@@ -527,7 +527,7 @@
     }
 
     .impact-val {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 9.8pt;
       font-weight: 800;
       color: var(--navy-dark);
@@ -559,7 +559,7 @@
     }
 
     .exp-org {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 9.3pt;
       font-weight: 800;
       color: var(--navy-dark);
@@ -627,7 +627,7 @@
     }
 
     .project-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-size: 8.8pt;
       font-weight: 800;
       color: var(--navy-dark);
@@ -688,7 +688,7 @@
     }
 
     .edu-degree {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 8.9pt;
       font-weight: 700;
       color: var(--navy-dark);
@@ -727,7 +727,7 @@
     }
 
     .ref-name {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-family: inherit;
       font-size: 8.5pt;
       font-weight: 700;
       color: var(--navy-dark);

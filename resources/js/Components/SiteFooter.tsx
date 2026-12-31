@@ -198,7 +198,7 @@ export function SiteFooter({ light = false }: { light?: boolean }) {
                 dominantBaseline="middle"
                 fill="url(#ax-footer-orange-dots)"
                 style={{
-                  fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+                  fontFamily: "'Petrona', Georgia, serif",
                   fontWeight: 900,
                   fontSize: '102px',
                   letterSpacing: '0.02em',
