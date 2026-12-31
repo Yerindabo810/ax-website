@@ -51,7 +51,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.tsx'])
     @inertiaHead
 </head>
-<body class="min-h-screen bg-[#050814] text-slate-100 font-sans antialiased selection:bg-sky-500/25 selection:text-sky-200 overflow-x-clip">
+<body class="min-h-screen bg-ax-canvas text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-clip">
     @inertia
 
     @if ($includeTurnstile)

@@ -20,6 +20,8 @@ export default {
       },
       colors: {
         ax: {
+          mist: '#eaf1f9',
+          canvas: '#f6f8fb',
           navy: '#0F172A',
           deep: '#0B1329',
           blue: '#0B4FB8',

@@ -3,9 +3,8 @@ import { Head, usePage } from '@inertiajs/react';
 import { MotionConfig } from 'framer-motion';
 import { SiteHeader } from '@/Components/SiteHeader';
 import { SiteFooter } from '@/Components/SiteFooter';
-import { DottedWaveBackground } from '@/Components/DottedWaveBackground';
 import { GlobalClickLoader } from '@/Components/GlobalClickLoader';
-import { PageTransition, ScrollProgressBar } from '@/Components/MotionPrimitives';
+import { PageTransition } from '@/Components/MotionPrimitives';
 import { SITE_INFO } from '@/data/site';
 import type { SharedPageProps } from '@/lib/utils';
 
@@ -13,16 +12,12 @@ interface MainLayoutProps {
   children: React.ReactNode;
   title?: string;
   whatsappMessage?: string;
-  showBackgroundMotion?: boolean;
-  lightNavigation?: boolean;
 }
 
 export function MainLayout({
   children,
   title,
   whatsappMessage = 'Hello AX Technologies Uganda, I would like to inquire about your software services.',
-  showBackgroundMotion = true,
-  lightNavigation = false,
 }: MainLayoutProps) {
   const page = usePage<SharedPageProps>();
   const resolvedTitle = title || page.props.seo?.title || 'AX Technologies Uganda';
@@ -30,12 +25,10 @@ export function MainLayout({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#050814] text-slate-100 relative">
+      <div className="relative flex min-h-screen flex-col bg-ax-canvas text-slate-900">
         <Head title={resolvedTitle} />
-        {showBackgroundMotion && <DottedWaveBackground />}
         <GlobalClickLoader />
-        {showBackgroundMotion && <ScrollProgressBar />}
-        <SiteHeader light={lightNavigation} />
+        <SiteHeader light />
 
         <main className="flex-1 relative z-10">
           <PageTransition pageKey={page.url || resolvedTitle}>
@@ -44,7 +37,7 @@ export function MainLayout({
         </main>
 
         <div className="relative z-10">
-          <SiteFooter />
+          <SiteFooter light />
         </div>
 
         {/* Floating WhatsApp Quick Connect */}

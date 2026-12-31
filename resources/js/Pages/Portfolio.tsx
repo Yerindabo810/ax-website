@@ -72,25 +72,25 @@ function SkillIcon({ id }: { id: string }) {
   switch (id) {
     case 'laravel':
       return (
-        <svg className="h-4 w-4 shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-orange-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 7.5 8 5l5 2.5v6L8 16l-5-2.5v-6Z" />
           <path d="M13 10.5 17.5 8 21 9.8v5.2L16.5 17.5 13 15.7" />
           <path d="M8 16v3.5l5 2.5 5-2.5V16" />
         </svg>
       );
     case 'mysql':
-      return <Database className="h-4 w-4 shrink-0 text-sky-400" />;
+      return <Database className="h-4 w-4 shrink-0 text-blue-700" />;
     case 'api':
-      return <Webhook className="h-4 w-4 shrink-0 text-blue-400" />;
+      return <Webhook className="h-4 w-4 shrink-0 text-blue-700" />;
     case 'payments':
-      return <MessageSquare className="h-4 w-4 shrink-0 text-[#F97316]" />;
+      return <MessageSquare className="h-4 w-4 shrink-0 text-orange-800" />;
     case 'security':
-      return <ShieldCheck className="h-4 w-4 shrink-0 text-amber-400" />;
+      return <ShieldCheck className="h-4 w-4 shrink-0 text-orange-800" />;
     case 'cloud':
-      return <Cloud className="h-4 w-4 shrink-0 text-sky-300" />;
+      return <Cloud className="h-4 w-4 shrink-0 text-blue-700" />;
     case 'react':
       return (
-        <svg className="h-4 w-4 shrink-0 text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
           <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
           <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
           <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
@@ -106,39 +106,39 @@ function SkillIcon({ id }: { id: string }) {
       );
     case 'html':
       return (
-        <svg className="h-4 w-4 shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-orange-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m4 3 1.5 16.5L12 21l6.5-1.5L20 3H4Z" />
           <path d="M16 8H8l.4 4H15.5l-.5 4.2-3 .8-3-.8-.2-2" />
         </svg>
       );
     case 'tailwind':
       return (
-        <svg className="h-4 w-4 shrink-0 text-[#38BDF8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-blue-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.39 10.84 14.53 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.16 14.47 6 12 6Zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.39 16.84 9.53 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.16 9.47 12 7 12Z" />
         </svg>
       );
     case 'android':
       return (
-        <svg className="h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-orange-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.122 8.95C15.59 8.244 13.85 7.84 12 7.84c-1.85 0-3.59.404-5.122 1.11L4.84 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.344-4.102-2.688-7.574-6.118-9.439Z" />
         </svg>
       );
     case 'responsive':
-      return <MonitorSmartphone className="h-4 w-4 shrink-0 text-sky-300" />;
+      return <MonitorSmartphone className="h-4 w-4 shrink-0 text-blue-700" />;
     case 'math':
-      return <Calculator className="h-4 w-4 shrink-0 text-orange-400" />;
+      return <Calculator className="h-4 w-4 shrink-0 text-orange-800" />;
     case 'physics':
-      return <Atom className="h-4 w-4 shrink-0 text-sky-400" />;
+      return <Atom className="h-4 w-4 shrink-0 text-blue-700" />;
     case 'latex':
       return (
-        <svg className="h-4 w-4 shrink-0 text-amber-300" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-orange-800" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="3.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
           <text x="12" y="15" textAnchor="middle" fontSize="8.2" fontWeight="800" fill="currentColor" fontFamily="Georgia, serif">TeX</text>
         </svg>
       );
     case 'office':
       return (
-        <svg className="h-4 w-4 shrink-0 text-[#FB923C]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg className="h-4 w-4 shrink-0 text-orange-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <rect x="3" y="3" width="8" height="8" rx="1.5" />
           <rect x="13" y="3" width="8" height="8" rx="1.5" opacity="0.8" />
           <rect x="3" y="13" width="8" height="8" rx="1.5" opacity="0.8" />
@@ -146,9 +146,9 @@ function SkillIcon({ id }: { id: string }) {
         </svg>
       );
     case 'curriculum':
-      return <ClipboardCheck className="h-4 w-4 shrink-0 text-amber-300" />;
+      return <ClipboardCheck className="h-4 w-4 shrink-0 text-orange-800" />;
     default:
-      return <Laptop className="h-4 w-4 shrink-0 text-sky-300" />;
+      return <Laptop className="h-4 w-4 shrink-0 text-blue-700" />;
   }
 }
 
@@ -156,9 +156,9 @@ const SKILL_GROUPS = [
   {
     title: 'Backend & Databases',
     icon: Server,
-    accent: 'text-sky-400',
-    iconBg: 'bg-sky-500/15 border-sky-400/30 text-sky-400',
-    badgeClass: 'bg-sky-500/10 border-sky-400/25 text-slate-100 hover:border-sky-400/50 hover:bg-sky-500/15',
+    accent: 'text-blue-700',
+    iconBg: 'bg-sky-500/15 border-sky-400/30 text-blue-700',
+    badgeClass: 'bg-sky-500/10 border-sky-400/25 text-slate-700 hover:border-sky-400/50 hover:bg-sky-500/15',
     skills: [
       { id: 'laravel', label: 'PHP & Laravel' },
       { id: 'mysql', label: 'MySQL & SQL' },
@@ -171,9 +171,9 @@ const SKILL_GROUPS = [
   {
     title: 'Web & Mobile Development',
     icon: Smartphone,
-    accent: 'text-blue-400',
-    iconBg: 'bg-blue-500/15 border-blue-400/30 text-blue-400',
-    badgeClass: 'bg-blue-500/10 border-blue-400/25 text-slate-100 hover:border-blue-400/50 hover:bg-blue-500/15',
+    accent: 'text-blue-700',
+    iconBg: 'bg-blue-500/15 border-blue-400/30 text-blue-700',
+    badgeClass: 'bg-blue-500/10 border-blue-400/25 text-slate-700 hover:border-blue-400/50 hover:bg-blue-500/15',
     skills: [
       { id: 'react', label: 'React & TypeScript' },
       { id: 'js', label: 'JavaScript (ES6+)' },
@@ -186,9 +186,9 @@ const SKILL_GROUPS = [
   {
     title: 'Teaching, Science & Tools',
     icon: GraduationCap,
-    accent: 'text-[#F97316]',
-    iconBg: 'bg-orange-500/15 border-orange-400/30 text-[#F97316]',
-    badgeClass: 'bg-orange-500/10 border-orange-400/25 text-slate-100 hover:border-orange-400/50 hover:bg-orange-500/15',
+    accent: 'text-orange-800',
+    iconBg: 'bg-orange-500/15 border-orange-400/30 text-orange-800',
+    badgeClass: 'bg-orange-500/10 border-orange-400/25 text-slate-700 hover:border-orange-400/50 hover:bg-orange-500/15',
     skills: [
       { id: 'math', label: 'Mathematics (O & A-Level)' },
       { id: 'physics', label: 'Physics (O & A-Level)' },
@@ -309,7 +309,7 @@ export default function Portfolio() {
   return (
     <MainLayout title="Mr. Anthony Yerindabo | Software Engineer & Educator Resume | AX Technologies Uganda">
       {/* HERO & EXECUTIVE HEADER */}
-      <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[148px] sm:pb-20 overflow-x-clip bg-transparent border-b border-white/10">
+      <section className="ax-page-hero relative overflow-x-clip">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full"
@@ -318,33 +318,33 @@ export default function Portfolio() {
         <div className="relative container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <FadeInUp immediate direction="right" className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3 sm:px-3.5 py-1 text-[11px] sm:text-xs font-bold text-sky-300">
-                <Sparkles className="h-3.5 w-3.5 text-[#F97316] shrink-0" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3 sm:px-3.5 py-1 text-[11px] sm:text-xs font-bold text-blue-700">
+                <Sparkles className="h-3.5 w-3.5 text-orange-800 shrink-0" />
                 Full-Stack Software Engineer &bull; Mathematics &amp; Physics Educator
               </span>
 
-              <h1 className="text-[32px] sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08]">
-                Mr. Anthony <span className="text-sky-400">Yerindabo</span>
+              <h1 className="text-[32px] sm:text-5xl lg:text-6xl font-extrabold text-slate-950 leading-[1.08]">
+                Mr. Anthony <span className="text-blue-700">Yerindabo</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Founder &amp; Lead Software Developer at <strong className="text-white">AX Technologies Uganda</strong> and Secondary School <strong className="text-white">Mathematics &amp; Physics Educator</strong> (B.Sc. with Education, Second Class Honours Upper Division, Muni University). Combining{' '}
-                <strong className="text-white"><AnimatedCounter to={3} suffix="+" /> years of full-stack software engineering</strong> with real classroom &amp; UNEB curriculum expertise to build reliable cloud ERPs, Android apps, and institutional platforms.
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+                Founder &amp; Lead Software Developer at <strong className="text-slate-950">AX Technologies Uganda</strong> and Secondary School <strong className="text-slate-950">Mathematics &amp; Physics Educator</strong> (B.Sc. with Education, Second Class Honours Upper Division, Muni University). Combining{' '}
+                <strong className="text-slate-950"><AnimatedCounter to={3} suffix="+" /> years of full-stack software engineering</strong> with real classroom &amp; UNEB curriculum expertise to build reliable cloud ERPs, Android apps, and institutional platforms.
               </p>
 
               {/* Quick Contact & Credential Chips */}
-              <div className="flex flex-wrap gap-2 text-xs text-slate-300">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-sky-400 shrink-0" /> Bushenyi / Kyegegwa, Uganda
+              <div className="flex flex-wrap gap-2 text-xs text-slate-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-blue-700 shrink-0" /> Bushenyi / Kyegegwa, Uganda
                 </span>
-                <a href={SITE_INFO.primaryTel} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 hover:border-sky-400/40 hover:text-white transition-colors">
-                  <Phone className="h-3.5 w-3.5 text-[#F97316] shrink-0" /> {SITE_INFO.primaryPhoneDisplay}
+                <a href={SITE_INFO.primaryTel} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 hover:border-sky-400/40 hover:text-slate-950 transition-colors">
+                  <Phone className="h-3.5 w-3.5 text-orange-800 shrink-0" /> {SITE_INFO.primaryPhoneDisplay}
                 </a>
-                <a href="mailto:anthonyerindabo01@gmail.com" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 hover:border-sky-400/40 hover:text-white transition-colors break-all sm:break-normal">
-                  <Mail className="h-3.5 w-3.5 text-[#F97316] shrink-0" /> anthonyerindabo01@gmail.com
+                <a href="mailto:anthonyerindabo01@gmail.com" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 hover:border-sky-400/40 hover:text-slate-950 transition-colors break-all sm:break-normal">
+                  <Mail className="h-3.5 w-3.5 text-orange-800 shrink-0" /> anthonyerindabo01@gmail.com
                 </a>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5">
-                  <IdCard className="h-3.5 w-3.5 text-sky-300 shrink-0" /> TMIS: 21021788440224
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+                  <IdCard className="h-3.5 w-3.5 text-blue-700 shrink-0" /> TMIS: 21021788440224
                 </span>
               </div>
 
@@ -353,7 +353,7 @@ export default function Portfolio() {
                 <a
                   href={routeUrl('/resume/download')}
                   download="Anthony_Yerindabo_Resume.pdf"
-                  className="ax-btn-sheen inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(249,115,22,0.35)] transition-all hover:scale-[1.03]"
+                  className="ax-button-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 text-sm font-bold"
                 >
                   <Download className="h-4 w-4" />
                   Download Resume (PDF)
@@ -362,14 +362,14 @@ export default function Portfolio() {
                   href={routeUrl('/resume')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/15 px-5 py-3 text-sm font-bold text-sky-200 hover:bg-sky-500/25 transition-colors"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/15 px-5 py-3 text-sm font-bold text-blue-700 hover:bg-sky-500/25 transition-colors"
                 >
                   <FileText className="h-4 w-4" />
                   View A4 Resume
                 </a>
                 <Link
                   href={routeUrl('/contact')}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+                  className="ax-button-outline inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 text-sm font-bold"
                 >
                   Discuss a Project <ArrowUpRight className="h-4 w-4" />
                 </Link>
@@ -377,14 +377,14 @@ export default function Portfolio() {
             </FadeInUp>
 
             <FadeInUp immediate direction="left" delay={0.12} className="lg:col-span-5 flex flex-col items-center">
-              <div className="ax-glass-card w-full max-w-[270px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3">
+              <div className="ax-panel w-full max-w-[270px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3">
                 <RevealImage
                   src={assetUrl('developer.jpg')}
                   alt="Mr. Anthony Yerindabo - Software Engineer & Educator"
-                  containerClassName="rounded-xl sm:rounded-2xl border border-white/10"
+                  containerClassName="rounded-xl sm:rounded-2xl border border-slate-200"
                   className="w-full aspect-[4/4.4] object-cover object-top"
                 />
-                <div className="mt-2.5 sm:mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#050814]/90 border border-white/10 px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-white text-center">
+                <div className="mt-2.5 sm:mt-3 flex items-center justify-center gap-2 rounded-xl bg-ax-mist border border-slate-200 px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-slate-950 text-center">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-[#F97316] animate-pulse" />
                   <span>Open for Software &amp; International Education Roles</span>
                 </div>
@@ -395,31 +395,31 @@ export default function Portfolio() {
           {/* Executive Key Highlights Strip */}
           <StaggerGrid className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" stagger={0.07}>
             <StaggerItem>
-              <div className="ax-glass-card rounded-2xl p-4 sm:p-5 h-full">
-                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-sky-400">
+              <div className="ax-panel rounded-2xl p-4 sm:p-5 h-full">
+                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-blue-700">
                   <AnimatedCounter to={3} suffix="+ Years" />
                 </strong>
-                <span className="mt-0.5 block text-xs text-slate-400">Production Software Engineering</span>
+                <span className="mt-0.5 block text-xs text-slate-700">Production Software Engineering</span>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="ax-glass-card rounded-2xl p-4 sm:p-5 h-full">
-                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-[#F97316]">
+              <div className="ax-panel rounded-2xl p-4 sm:p-5 h-full">
+                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-orange-800">
                   <AnimatedCounter to={15} suffix="+ Schools" />
                 </strong>
-                <span className="mt-0.5 block text-xs text-slate-400">Powered by SmartSchool.ug</span>
+                <span className="mt-0.5 block text-xs text-slate-700">Powered by SmartSchool.ug</span>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="ax-glass-card rounded-2xl p-4 sm:p-5 h-full">
-                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-amber-400">2nd Upper</strong>
-                <span className="mt-0.5 block text-xs text-slate-400">B.Sc. Ed (Physics &amp; Math)</span>
+              <div className="ax-panel rounded-2xl p-4 sm:p-5 h-full">
+                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-orange-800">2nd Upper</strong>
+                <span className="mt-0.5 block text-xs text-slate-700">B.Sc. Ed (Physics &amp; Math)</span>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="ax-glass-card rounded-2xl p-4 sm:p-5 h-full">
-                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-white">Full Stack</strong>
-                <span className="mt-0.5 block text-xs text-slate-400">Web, Android &amp; Desktop Systems</span>
+              <div className="ax-panel rounded-2xl p-4 sm:p-5 h-full">
+                <strong className="block font-display text-xl sm:text-2xl font-extrabold text-slate-950">Full Stack</strong>
+                <span className="mt-0.5 block text-xs text-slate-700">Web, Android &amp; Desktop Systems</span>
               </div>
             </StaggerItem>
           </StaggerGrid>
@@ -427,14 +427,14 @@ export default function Portfolio() {
       </section>
 
       {/* TECHNICAL SKILLS, COMPETENCIES & LANGUAGES */}
-      <section className="py-12 sm:py-20 bg-[#070C1B]/30 overflow-x-clip border-b border-white/10">
+      <section className="py-12 sm:py-20 bg-ax-mist overflow-x-clip border-b border-slate-200">
         <div className="container">
           <FadeInUp className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
               <Code2 className="h-3.5 w-3.5" /> Technical &amp; Professional Matrix
             </span>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-white">Core Skills, Tech Stack &amp; Languages</h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-400">
+            <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-slate-950">Core Skills, Tech Stack &amp; Languages</h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-700">
               End-to-end engineering capabilities paired with deep STEM education and scientific computing skills.
             </p>
           </FadeInUp>
@@ -444,7 +444,7 @@ export default function Portfolio() {
               const GroupIcon = group.icon;
               return (
                 <StaggerItem key={group.title}>
-                  <div className="ax-glass-card h-full rounded-2xl p-5 sm:p-6">
+                  <div className="ax-panel h-full rounded-2xl p-5 sm:p-6">
                     <div className="flex items-center gap-3">
                       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${group.iconBg}`}>
                         <GroupIcon className="h-4.5 w-4.5" />
@@ -471,18 +471,18 @@ export default function Portfolio() {
           {/* Languages & International Education Focus */}
           <div className="mt-5 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
             <FadeInUp direction="right" className="lg:col-span-5">
-              <div className="ax-glass-card h-full rounded-2xl p-5 sm:p-6">
-                <div className="flex items-center gap-2 text-sky-300 text-xs font-bold uppercase tracking-wider">
+              <div className="ax-panel h-full rounded-2xl p-5 sm:p-6">
+                <div className="flex items-center gap-2 text-blue-700 text-xs font-bold uppercase tracking-wider">
                   <Languages className="h-4 w-4" /> Spoken Languages
                 </div>
                 <div className="mt-4 space-y-3.5">
                   {LANGUAGES_LIST.map((lang) => (
                     <div key={lang.name}>
                       <div className="flex items-center justify-between text-xs sm:text-sm">
-                        <span className="font-bold text-white">{lang.name}</span>
-                        <span className="text-slate-400 font-semibold">{lang.level}</span>
+                        <span className="font-bold text-slate-950">{lang.name}</span>
+                        <span className="text-slate-700 font-semibold">{lang.level}</span>
                       </div>
-                      <div className="mt-1.5 h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div className="mt-1.5 h-2 w-full rounded-full bg-slate-50 overflow-hidden">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2563EB]"
                           style={{ width: `${lang.pct}%` }}
@@ -495,21 +495,21 @@ export default function Portfolio() {
             </FadeInUp>
 
             <FadeInUp direction="left" delay={0.08} className="lg:col-span-7">
-              <div className="ax-glass-card h-full rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <div className="ax-panel h-full rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-[#F97316] text-xs font-bold uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-orange-800 text-xs font-bold uppercase tracking-wider">
                     <Globe className="h-4 w-4" /> Educational Technology &amp; Global Readiness
                   </div>
-                  <h3 className="mt-2 text-lg sm:text-xl font-extrabold text-white">
+                  <h3 className="mt-2 text-lg sm:text-xl font-extrabold text-slate-950">
                     Bridging Classroom Rigor &amp; Modern Software Engineering
                   </h3>
-                  <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-slate-700 leading-relaxed">
                     Passionate about combining analytical Mathematics &amp; Physics instruction (ages 11–19, O-Level &amp; A-Level) with production educational technology to build data-driven assessment tools, inclusive digital learning workflows, and scalable institutional software systems.
                   </p>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {['Learner-Centred Pedagogy', 'Formative & Summative Analytics', 'ICT Problem Solving', 'Exam Preparation', 'Mentorship & Leadership'].map((tag) => (
-                    <span key={tag} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-slate-300">
+                    <span key={tag} className="rounded-full border border-slate-200 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-slate-700">
                       {tag}
                     </span>
                   ))}
@@ -521,14 +521,14 @@ export default function Portfolio() {
       </section>
 
       {/* PROFESSIONAL EXPERIENCE TIMELINE */}
-      <section className="py-12 sm:py-20 bg-transparent overflow-x-clip border-b border-white/10">
+      <section className="py-12 sm:py-20 bg-transparent overflow-x-clip border-b border-slate-200">
         <div className="container">
           <FadeInUp className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-800">
               <Briefcase className="h-3.5 w-3.5" /> Career Track Record
             </span>
-            <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-white">Professional Experience</h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-400">
+            <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-slate-950">Professional Experience</h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-700">
               Hands-on software engineering leadership alongside active secondary school Mathematics &amp; Physics teaching.
             </p>
           </FadeInUp>
@@ -537,23 +537,23 @@ export default function Portfolio() {
             {EXPERIENCE.map((item, idx) => (
               <FadeInUp key={`${item.org}-${item.period}`} delay={idx * 0.05} yOffset={24}>
                 <article
-                  className={`ax-glass-card rounded-2xl p-5 sm:p-7 border-l-4 ${
+                  className={`ax-panel rounded-2xl p-5 sm:p-7 border-l-4 ${
                     item.highlight ? 'border-l-[#F97316]' : 'border-l-sky-400'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-white">{item.org}</h3>
-                      <div className="text-sm font-bold text-sky-400 mt-0.5">{item.role}</div>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-slate-950">{item.org}</h3>
+                      <div className="text-sm font-bold text-blue-700 mt-0.5">{item.role}</div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <span className="inline-flex rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-200">
+                      <span className="inline-flex rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-bold text-blue-700">
                         {item.period}
                       </span>
-                      <span className="text-xs text-slate-400">{item.location}</span>
+                      <span className="text-xs text-slate-700">{item.location}</span>
                     </div>
                   </div>
-                  <ul className="mt-4 space-y-2 text-sm text-slate-300">
+                  <ul className="mt-4 space-y-2 text-sm text-slate-700">
                     {item.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5 leading-relaxed">
                         <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#F97316] shrink-0" />
@@ -569,19 +569,19 @@ export default function Portfolio() {
       </section>
 
       {/* FEATURED SYSTEMS & WHAT I BUILD */}
-      <section className="py-12 sm:py-20 bg-[#070C1B]/30 overflow-x-clip border-b border-white/10">
+      <section className="py-12 sm:py-20 bg-ax-mist overflow-x-clip border-b border-slate-200">
         <div className="container space-y-12">
           <div>
             <FadeInUp className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">Featured Production Systems</h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-400">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950">Featured Production Systems</h2>
+              <p className="mt-2 text-sm sm:text-base text-slate-700">
                 Real-world platforms architected, deployed, and maintained under AX Technologies Uganda.
               </p>
             </FadeInUp>
 
             <FadeInUp yOffset={24}>
-              <div className="ax-glass-card grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8">
-                <div className="lg:col-span-7 overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-[#050814]">
+              <div className="ax-panel grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center rounded-2xl sm:rounded-3xl p-4 sm:p-8">
+                <div className="lg:col-span-7 overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-ax-mist">
                   <RevealImage
                     src={assetUrl('images/smartschool-executive-dashboard.png')}
                     alt="SmartSchool executive dashboard showing attendance and school fee totals"
@@ -589,21 +589,21 @@ export default function Portfolio() {
                   />
                 </div>
                 <div className="lg:col-span-5 space-y-3.5 sm:space-y-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-sky-400">Flagship Multi-Tenant SaaS &amp; Android App</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-blue-700">Flagship Multi-Tenant SaaS &amp; Android App</span>
                   <h3 className="text-xl sm:text-2xl font-extrabold">
-                    <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span>
+                    <span className="text-blue-700">Smart</span><span className="text-red-700">School</span><span className="text-blue-700">.ug</span>
                   </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className="text-sm text-slate-700 leading-relaxed">
                     Complete cloud school management ERP for Primary &amp; Secondary schools featuring automated UNEB/CBC &amp; A-Level report cards, continuous assessment, bursar fees &amp; Mobile Money tracking, SMS alerts, and an offline-capable Android app.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {['Laravel 12', 'MySQL Multi-Tenant', 'React Native', 'PDF + QR Engine', 'SMS & Mobile Money'].map((tech) => (
-                      <span key={tech} className="rounded-md border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[11px] font-semibold text-slate-200">
+                      <span key={tech} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
                         {tech}
                       </span>
                     ))}
                   </div>
-                  <Link href={routeUrl('/systems/smartschool')} className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 transition-colors">
+                  <Link href={routeUrl('/systems/smartschool')} className="ax-button-outline inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold">
                     Explore SmartSchool.ug &rarr;
                   </Link>
                 </div>
@@ -614,8 +614,8 @@ export default function Portfolio() {
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {CAPABILITIES.map((cap, idx) => (
               <StaggerItem key={cap.title}>
-                <div className="ax-glass-card h-full overflow-hidden rounded-2xl">
-                  <div className={cap.contain ? 'bg-gradient-to-br from-[#0F172A]/40 to-[#050814]/40 h-[230px] sm:h-auto sm:aspect-video flex items-center justify-center p-3' : 'bg-[#070B18]'}>
+                <div className="ax-panel h-full overflow-hidden rounded-2xl">
+                  <div className={cap.contain ? 'bg-ax-mist h-[230px] sm:h-auto sm:aspect-video flex items-center justify-center p-3' : 'bg-ax-mist'}>
                     <RevealImage
                       src={assetUrl(cap.image)}
                       alt={cap.title}
@@ -632,11 +632,11 @@ export default function Portfolio() {
                     />
                   </div>
                   <div className="p-4 sm:p-5">
-                    <span className="inline-block rounded-full bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-bold text-sky-300 mb-2">
+                    <span className="inline-block rounded-full bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 mb-2">
                       {cap.badge}
                     </span>
-                    <h3 className="text-base font-extrabold text-white">{cap.title}</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-400">{cap.desc}</p>
+                    <h3 className="text-base font-extrabold text-slate-950">{cap.title}</h3>
+                    <p className="mt-1 text-xs sm:text-sm text-slate-700">{cap.desc}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -651,33 +651,33 @@ export default function Portfolio() {
           {/* Education & Leadership */}
           <div>
             <FadeInUp className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/25 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/25 bg-orange-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-800">
                 <GraduationCap className="h-3.5 w-3.5" /> Academic Foundation &amp; Leadership
               </span>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-white">Education &amp; Credentials</h2>
+              <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-slate-950">Education &amp; Credentials</h2>
             </FadeInUp>
 
             <div className="max-w-4xl mx-auto space-y-4">
               {EDUCATION.map((edu, idx) => (
                 <FadeInUp key={edu.degree} delay={idx * 0.06} yOffset={20}>
-                  <div className="ax-glass-card rounded-2xl p-5 sm:p-6">
+                  <div className="ax-panel rounded-2xl p-5 sm:p-6">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                      <h3 className="text-base sm:text-lg font-extrabold text-white">{edu.degree}</h3>
-                      <span className="inline-flex self-start sm:self-auto rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-slate-200 shrink-0">
+                      <h3 className="text-base sm:text-lg font-extrabold text-slate-950">{edu.degree}</h3>
+                      <span className="inline-flex self-start sm:self-auto rounded-full bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700 shrink-0">
                         {edu.period}
                       </span>
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-700">
                       <span>{edu.school}</span>
                       {edu.distinction && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/15 border border-orange-400/30 px-2.5 py-0.5 text-xs font-bold text-orange-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/15 border border-orange-400/30 px-2.5 py-0.5 text-xs font-bold text-orange-800">
                           <Award className="h-3.5 w-3.5" /> {edu.distinction}
                         </span>
                       )}
                     </div>
                     {edu.note && (
-                      <p className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <strong className="text-sky-300">Leadership:</strong> {edu.note}
+                      <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong className="text-blue-700">Leadership:</strong> {edu.note}
                       </p>
                     )}
                   </div>
@@ -689,23 +689,23 @@ export default function Portfolio() {
           {/* Referees */}
           <div>
             <FadeInUp className="text-center max-w-2xl mx-auto mb-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
                 <Users className="h-3.5 w-3.5" /> Professional References
               </span>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-white">Verified Referees</h2>
+              <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-slate-950">Verified Referees</h2>
             </FadeInUp>
 
             <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {REFEREES.map((ref) => (
                 <StaggerItem key={ref.name}>
-                  <div className="ax-glass-card h-full rounded-2xl p-5 flex flex-col justify-between gap-4">
+                  <div className="ax-panel h-full rounded-2xl p-5 flex flex-col justify-between gap-4">
                     <div>
-                      <h3 className="text-base font-extrabold text-white">{ref.name}</h3>
-                      <p className="mt-1 text-xs sm:text-sm text-slate-400 leading-snug">{ref.role}</p>
+                      <h3 className="text-base font-extrabold text-slate-950">{ref.name}</h3>
+                      <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-snug">{ref.role}</p>
                     </div>
                     <a
                       href={ref.tel}
-                      className="inline-flex self-start items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-xs font-bold text-sky-300 hover:bg-sky-500/20 transition-colors"
+                      className="inline-flex self-start items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-sky-500/20 transition-colors"
                     >
                       <Phone className="h-3.5 w-3.5" /> {ref.phoneDisplay}
                     </a>
@@ -716,16 +716,16 @@ export default function Portfolio() {
           </div>
 
           {/* Final Resume Download & Hire CTA */}
-          <FadeInUp direction="scale" className="rounded-2xl sm:rounded-3xl ax-dark-banner border border-white/10 p-6 sm:p-12 text-center text-white shadow-xl">
+          <FadeInUp direction="scale" className="rounded-2xl sm:rounded-3xl bg-ax-mist border border-slate-200 p-6 sm:p-12 text-center text-slate-950 shadow-sm">
             <h2 className="text-2xl sm:text-4xl font-extrabold">Download My Resume or Start a Conversation</h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+            <p className="mt-3 text-sm sm:text-base text-slate-700 max-w-2xl mx-auto">
               Grab a clean, print-ready A4 PDF copy of my complete Curriculum Vitae, or get in touch directly to discuss a software system, website, Android app, or educational partnership.
             </p>
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
               <a
                 href={routeUrl('/resume/download')}
                 download="Anthony_Yerindabo_Resume.pdf"
-                className="ax-btn-sheen inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.03]"
+                className="ax-button-primary inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 text-sm font-bold"
               >
                 <Download className="h-4 w-4" /> Download Resume (PDF)
               </a>
@@ -739,7 +739,7 @@ export default function Portfolio() {
                 href={`${SITE_INFO.whatsappBase}?text=Hello%20Mr.%20Anthony%20Yerindabo,%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20connect.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-orange-400/35 bg-orange-500/15 px-6 py-3 text-sm font-bold text-orange-300 hover:bg-orange-500/25 transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-orange-400/35 bg-orange-500/15 px-6 py-3 text-sm font-bold text-orange-800 hover:bg-orange-500/25 transition-colors"
               >
                 Chat on WhatsApp
               </a>

@@ -855,6 +855,28 @@
     }
 
     /* ================= EXACT A4 PRINT / PDF EXPORT ================= */
+    @media screen {
+      html, body { background: #f6f8fb; }
+      .toolbar {
+        background: #eaf1f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      }
+      .toolbar-left, .btn-ghost, .btn-ghost:hover { color: #0f172a; }
+      .toolbar-sub, .print-tip { color: #475569; }
+      .btn { border-radius: 8px; }
+      .btn-primary { background: #1d4ed8; box-shadow: none; }
+      .btn-primary:hover { background: #1e40af; box-shadow: none; }
+      .btn-ghost { background: #fff; border-color: #94a3b8; }
+      .btn-ghost:hover { background: #eff6ff; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn-primary:hover { transform: none; }
+    }
+
     @media print {
       html, body {
         width: 210mm;

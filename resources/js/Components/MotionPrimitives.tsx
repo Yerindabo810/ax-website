@@ -5,6 +5,7 @@ import {
   useSpring,
   useTransform,
   useInView,
+  useReducedMotion,
 } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -35,6 +36,9 @@ export function PageTransition({
   pageKey: string;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
+  if (reduceMotion) return <div key={pageKey} className={className}>{children}</div>;
+
   return (
     <motion.div
       key={pageKey}
@@ -70,6 +74,9 @@ export function FadeInUp({
   once = false,
   immediate = false,
 }: RevealProps) {
+  const reduceMotion = useReducedMotion();
+  if (reduceMotion) return <div className={className}>{children}</div>;
+
   const initialState: Record<string, number> = { opacity: 0 };
 
   if (direction === 'up') initialState.y = yOffset;
@@ -147,6 +154,9 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
+  if (reduceMotion) return <div className={className}>{children}</div>;
+
   return (
     <motion.div
       variants={{
@@ -194,6 +204,7 @@ export function RevealImage({
 }: RevealImageProps) {
   const imgRef = React.useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = React.useState(false);
+  const reduceMotion = useReducedMotion();
 
   React.useEffect(() => {
     setLoaded(false);
@@ -205,13 +216,13 @@ export function RevealImage({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once, amount: 0.14 }}
       transition={{ duration: 0.58, delay, ease: EASE_OUT_EXPO }}
       className={cn(
         'relative max-w-full overflow-hidden group/img will-change-transform',
-        !transparentBg && 'bg-[#0B1224]',
+        !transparentBg && 'bg-ax-mist',
         containerClassName
       )}
     >
@@ -232,11 +243,11 @@ export function RevealImage({
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
         className={cn(
-          'transition-all duration-500 ease-out will-change-transform',
+          'motion-safe:transition-all motion-safe:duration-500 ease-out will-change-transform',
           loaded
             ? 'opacity-100 scale-100'
-            : 'opacity-0 scale-[1.03]',
-          hoverZoom && 'group-hover/img:scale-[1.035]',
+            : 'opacity-0 motion-safe:scale-[1.03]',
+          hoverZoom && 'motion-safe:group-hover/img:scale-[1.035]',
           className
         )}
       />
@@ -257,6 +268,7 @@ export function ParallaxFloat({
   offset?: number;
 }) {
   const ref = React.useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -265,7 +277,7 @@ export function ParallaxFloat({
 
   return (
     <div ref={ref} className={cn(className)}>
-      <motion.div style={{ y }}>{children}</motion.div>
+      <motion.div style={reduceMotion ? undefined : { y }}>{children}</motion.div>
     </div>
   );
 }

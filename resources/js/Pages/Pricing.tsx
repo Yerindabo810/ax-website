@@ -4,15 +4,15 @@ import { PricingInteractive } from '@/Components/PricingInteractive';
 export default function Pricing() {
   return (
     <MainLayout title="SmartSchool.ug Pricing | AX Technologies Uganda">
-      <section className="relative -mt-[78px] pt-[108px] pb-12 sm:pt-[140px] sm:pb-18 overflow-x-clip ax-dark-banner border-b border-white/10">
+      <section className="ax-page-hero overflow-x-clip">
         <div className="container text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 sm:px-4 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-300">
+          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 sm:px-4 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-800">
             Transparent School Subscriptions
           </span>
-          <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-white">
-            <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span> <span className="text-white">Pricing</span>
+          <h1 className="mt-4 text-[30px] sm:text-5xl font-extrabold text-slate-950">
+            <span className="text-blue-700">Smart</span><span className="text-red-700">School</span><span className="text-blue-700">.ug</span> <span className="text-slate-950">Pricing</span>
           </h1>
-          <p className="mt-3 text-slate-200 text-base sm:text-lg">
+          <p className="mt-3 text-slate-700 text-base sm:text-lg">
             Affordable annual school management plans built for schools across Uganda.
           </p>
         </div>

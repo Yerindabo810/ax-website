@@ -73,7 +73,7 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
       <input type="text" name="ax_website_hp_trap" tabIndex={-1} autoComplete="off" className="hidden" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
+          <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
             Your Full Name *
           </label>
           <input
@@ -82,12 +82,12 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
             name="name"
             required
             placeholder="e.g. Alex Mugisha"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-950 placeholder:text-slate-500 focus:border-sky-400 focus:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
+          <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
             Email Address *
           </label>
           <input
@@ -96,12 +96,12 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
             name="email"
             required
             placeholder="e.g. alex@example.com"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-950 placeholder:text-slate-500 focus:border-sky-400 focus:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
+          <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
             Phone / WhatsApp Number
           </label>
           <input
@@ -109,31 +109,31 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
             id="phone"
             name="phone"
             placeholder="e.g. 0772 000 000"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-950 placeholder:text-slate-500 focus:border-sky-400 focus:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           />
         </div>
 
         <div>
-          <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
+          <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
             Select Inquiry Type
           </label>
           <select
             id="service"
             defaultValue={demo ? 'SmartSchool.ug Onboarding' : undefined}
             name="service"
-            className="w-full rounded-xl border border-white/15 bg-[#080F22] px-3.5 py-2.5 text-base text-white focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+            className="w-full rounded-xl border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-950 focus:border-sky-400 focus:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
           >
-            <option value="I Have An Idea - Put It Into Play" className="bg-[#080F22] text-white">I Have An Idea &bull; Put It Into Play</option>
-            <option value="Strategic Partnership Proposal" className="bg-[#080F22] text-white">Strategic Partnership Proposal</option>
-            <option value="SmartSchool.ug Onboarding" className="bg-[#080F22] text-white">SmartSchool.ug (School ERP)</option>
-            <option value="Custom Web App Development" className="bg-[#080F22] text-white">Custom Web Application Development</option>
-            <option value="General Inquiry" className="bg-[#080F22] text-white">General Inquiry</option>
+            <option value="I Have An Idea - Put It Into Play" className="bg-white text-slate-950">I Have An Idea &bull; Put It Into Play</option>
+            <option value="Strategic Partnership Proposal" className="bg-white text-slate-950">Strategic Partnership Proposal</option>
+            <option value="SmartSchool.ug Onboarding" className="bg-white text-slate-950">SmartSchool.ug (School ERP)</option>
+            <option value="Custom Web App Development" className="bg-white text-slate-950">Custom Web Application Development</option>
+            <option value="General Inquiry" className="bg-white text-slate-950">General Inquiry</option>
           </select>
         </div>
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wide text-slate-300 mb-1.5">
+        <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
           Message *
         </label>
         <textarea
@@ -143,14 +143,14 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
           rows={5}
           required
           placeholder="Tell us about your school, institution, or custom project requirements..."
-          className="w-full rounded-xl border border-white/15 bg-[#080F22]/85 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-sky-400 focus:bg-[#0B142C] focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
+          className="w-full rounded-xl border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-950 placeholder:text-slate-500 focus:border-sky-400 focus:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-sky-400/25 transition-colors"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg ax-button-primary disabled:opacity-60"
       >
         {submitting ? (
           <>
@@ -169,14 +169,14 @@ export function ContactForm({ demo = false }: { demo?: boolean }) {
           className={cn(
             'flex items-start gap-2.5 rounded-xl border p-4 text-sm',
             status.type === 'success'
-              ? 'border-blue-400/35 bg-blue-500/15 text-blue-100'
-              : 'border-orange-400/40 bg-orange-500/15 text-orange-200'
+              ? 'border-blue-400/35 bg-blue-500/15 text-blue-700'
+              : 'border-orange-400/40 bg-orange-500/15 text-orange-800'
           )}
         >
           {status.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 text-blue-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-5 w-5 text-blue-700 shrink-0 mt-0.5" />
           ) : (
-            <AlertCircle className="h-5 w-5 text-[#F97316] shrink-0 mt-0.5" />
+            <AlertCircle className="h-5 w-5 text-orange-800 shrink-0 mt-0.5" />
           )}
           <div>
             {status.type === 'success' ? (

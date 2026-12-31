@@ -56,7 +56,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
   const { currentPath, routeUrl, assetUrl } = useRoutes();
   const [openDropdown, setOpenDropdown] = React.useState<DropdownKey>(null);
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [mobileAccordion, setMobileAccordion] = React.useState<DropdownKey>('products');
+  const [mobileAccordion, setMobileAccordion] = React.useState<DropdownKey>(null);
   const [portalTarget, setPortalTarget] = React.useState<HTMLElement | null>(null);
   const headerRef = React.useRef<HTMLElement | null>(null);
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
@@ -124,7 +124,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
       <header
         ref={headerRef}
         data-theme={light ? 'light' : 'dark'}
-        className="site-navigation sticky top-0 z-50 border-b border-[color:var(--nav-border)] bg-[var(--nav-header)] pt-2 pb-[7px] backdrop-blur-md"
+        className="site-chrome sticky top-0 z-50 border-b border-[color:var(--site-border)] bg-[var(--site-header)] pt-2 pb-[7px] backdrop-blur-md"
       >
         <div className="container flex h-[58px] items-center justify-between gap-2 sm:h-[62px] sm:gap-4">
           {/* Brand */}
@@ -132,13 +132,13 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
             <img
               src={assetUrl('images/ax-logo-christmas.jpg')}
               alt="AX Technologies Uganda Logo"
-              className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full object-cover ring-1 ring-[color:var(--nav-border)] transition-transform duration-300 group-hover:scale-105"
+              className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full object-cover ring-1 ring-[color:var(--site-border)] transition-transform duration-300 group-hover:scale-105"
             />
             <div className="leading-none min-w-0">
-              <div className="font-display text-[13px] sm:text-base font-extrabold tracking-tight text-[color:var(--nav-text)] truncate">
-                AX <span className="text-[color:var(--nav-brand)]">TECHNOLOGIES</span>
+              <div className="font-display text-[13px] sm:text-base font-extrabold tracking-tight text-[color:var(--site-text)] truncate">
+                AX <span className="text-[color:var(--site-brand)]">TECHNOLOGIES</span>
               </div>
-              <div className="mt-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--nav-muted)]">
+              <div className="mt-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--site-muted)]">
                 Uganda
               </div>
             </div>
@@ -151,8 +151,8 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
               className={cn(
                 'px-3.5 py-2 rounded-full text-sm font-medium transition-all',
                 currentPath === '/'
-                  ? 'bg-[var(--nav-selected)] text-[color:var(--nav-text)]'
-                  : 'text-[color:var(--nav-muted)] hover:text-[color:var(--nav-text)] hover:bg-[var(--nav-hover)]'
+                  ? 'bg-[var(--site-selected)] text-[color:var(--site-text)]'
+                  : 'text-[color:var(--site-muted)] hover:text-[color:var(--site-text)] hover:bg-[var(--site-hover)]'
               )}
             >
               Home
@@ -169,12 +169,12 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                 className={cn(
                   'inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-medium transition-all',
                   isProductsActive || openDropdown === 'products'
-                    ? 'bg-[var(--nav-selected)] text-[color:var(--nav-text)]'
-                    : 'text-[color:var(--nav-muted)] hover:text-[color:var(--nav-text)] hover:bg-[var(--nav-hover)]'
+                    ? 'bg-[var(--site-selected)] text-[color:var(--site-text)]'
+                    : 'text-[color:var(--site-muted)] hover:text-[color:var(--site-text)] hover:bg-[var(--site-hover)]'
                 )}
               >
                 Products
-                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--nav-muted)] transition-transform duration-200', openDropdown === 'products' && 'rotate-180 text-[color:var(--nav-accent)]')} />
+                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--site-muted)] transition-transform duration-200', openDropdown === 'products' && 'rotate-180 text-[color:var(--site-accent)]')} />
               </button>
               <DropdownPanel
                 open={openDropdown === 'products'}
@@ -197,12 +197,12 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                 className={cn(
                   'inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-medium transition-all',
                   isServicesActive || openDropdown === 'services'
-                    ? 'bg-[var(--nav-selected)] text-[color:var(--nav-text)]'
-                    : 'text-[color:var(--nav-muted)] hover:text-[color:var(--nav-text)] hover:bg-[var(--nav-hover)]'
+                    ? 'bg-[var(--site-selected)] text-[color:var(--site-text)]'
+                    : 'text-[color:var(--site-muted)] hover:text-[color:var(--site-text)] hover:bg-[var(--site-hover)]'
                 )}
               >
                 Services
-                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--nav-muted)] transition-transform duration-200', openDropdown === 'services' && 'rotate-180 text-[color:var(--nav-accent)]')} />
+                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--site-muted)] transition-transform duration-200', openDropdown === 'services' && 'rotate-180 text-[color:var(--site-accent)]')} />
               </button>
               <DropdownPanel
                 open={openDropdown === 'services'}
@@ -225,12 +225,12 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                 className={cn(
                   'inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-medium transition-all',
                   isAboutActive || openDropdown === 'about'
-                    ? 'bg-[var(--nav-selected)] text-[color:var(--nav-text)]'
-                    : 'text-[color:var(--nav-muted)] hover:text-[color:var(--nav-text)] hover:bg-[var(--nav-hover)]'
+                    ? 'bg-[var(--site-selected)] text-[color:var(--site-text)]'
+                    : 'text-[color:var(--site-muted)] hover:text-[color:var(--site-text)] hover:bg-[var(--site-hover)]'
                 )}
               >
                 About
-                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--nav-muted)] transition-transform duration-200', openDropdown === 'about' && 'rotate-180 text-[color:var(--nav-accent)]')} />
+                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--site-muted)] transition-transform duration-200', openDropdown === 'about' && 'rotate-180 text-[color:var(--site-accent)]')} />
               </button>
               <DropdownPanel
                 open={openDropdown === 'about'}
@@ -252,10 +252,10 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                 type="button"
                 onClick={() => toggleMenu('portals')}
                 aria-expanded={openDropdown === 'portals'}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-[color:var(--nav-muted)] transition-colors hover:bg-[var(--nav-hover)] hover:text-[color:var(--nav-text)]"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-[color:var(--site-muted)] transition-colors hover:bg-[var(--site-hover)] hover:text-[color:var(--site-text)]"
               >
                 Client Portals
-                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--nav-muted)] transition-transform duration-200', openDropdown === 'portals' && 'rotate-180')} />
+                <ChevronDown className={cn('h-3.5 w-3.5 text-[color:var(--site-muted)] transition-transform duration-200', openDropdown === 'portals' && 'rotate-180')} />
               </button>
               <DropdownPanel
                 open={openDropdown === 'portals'}
@@ -270,7 +270,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
 
             <Link
               href={routeUrl('/contact')}
-              className="hidden min-h-10 items-center rounded-lg border border-[color:var(--nav-border)] px-4 text-sm font-semibold text-[color:var(--nav-text)] transition-colors hover:bg-[var(--nav-hover)] sm:inline-flex"
+              className="hidden min-h-10 items-center rounded-lg border border-[color:var(--site-border)] px-4 text-sm font-semibold text-[color:var(--site-text)] transition-colors hover:bg-[var(--site-hover)] sm:inline-flex"
             >
               Contact
             </Link>
@@ -282,7 +282,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
               aria-label="Open Navigation Menu"
               aria-expanded={mobileOpen}
               aria-haspopup="dialog"
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[color:var(--nav-border)] px-3 text-[color:var(--nav-text)] hover:bg-[var(--nav-hover)] lg:hidden"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--site-selected)] px-4 text-[color:var(--site-accent)] transition-colors hover:bg-[var(--site-hover)] lg:hidden"
             >
               <Menu className="h-4 w-4 shrink-0" />
               <span className="text-xs font-bold">Menu</span>
@@ -291,7 +291,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
         </div>
       </header>
 
-      {/* Mobile Drawer rendered via Portal outside backdrop-filter header */}
+      {/* Render above the sticky header and floating site actions. */}
       {portalTarget &&
         createPortal(
           <AnimatePresence>
@@ -302,7 +302,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setMobileOpen(false)}
-                  className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm lg:hidden"
+                  className="fixed inset-0 z-[100] bg-slate-950/35 lg:hidden"
                 />
                 <motion.aside
                   role="dialog"
@@ -323,37 +323,33 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                       first?.focus();
                     }
                   }}
-                  initial={{ x: '-100%' }}
-                  animate={{ x: 0 }}
-                  exit={{ x: '-100%' }}
-                  transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                  className="site-navigation fixed inset-y-0 left-0 z-[110] flex h-[100dvh] w-[86vw] max-w-[340px] flex-col bg-[var(--nav-panel)] border-r border-[color:var(--nav-border)] shadow-2xl lg:hidden"
+                  initial={{ opacity: 0, y: -12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.22 }}
+                  className="site-chrome fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[110] mx-auto flex max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-w-lg flex-col overflow-hidden rounded-2xl border border-[color:var(--site-border)] bg-[var(--site-panel)] shadow-xl lg:hidden"
                 >
-                  <div className="flex shrink-0 items-center justify-between border-b border-[color:var(--nav-border)] px-5 py-4">
-                    <Link href={routeUrl('/')} className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-                      <img src={assetUrl('images/ax-logo-christmas.jpg')} alt="AX Technologies Logo" className="h-10 w-10 rounded-full object-cover ring-1 ring-[color:var(--nav-border)]" />
-                      <span className="font-display font-extrabold text-[color:var(--nav-text)]">
-                        AX <span className="text-[color:var(--nav-brand)]">TECH</span>
-                      </span>
-                    </Link>
+                  <div className="flex shrink-0 items-center justify-between border-b border-[color:var(--site-border)] bg-[var(--site-inset)] px-5 py-3">
+                    <h2 className="text-lg font-bold text-[color:var(--site-text)]">Menu</h2>
                     <button
                       ref={closeMenuButtonRef}
                       type="button"
                       onClick={() => setMobileOpen(false)}
                       aria-label="Close Menu"
-                      className="flex h-11 w-11 items-center justify-center rounded-lg border border-[color:var(--nav-border)] text-[color:var(--nav-muted)] hover:bg-[var(--nav-hover)] hover:text-[color:var(--nav-text)]"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--site-panel)] text-[color:var(--site-text)] transition-colors hover:bg-[var(--site-hover)]"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
 
-                  <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-2">
+                  <nav aria-label="Mobile navigation" className="min-h-0 flex-1 divide-y divide-[color:var(--site-border)] overflow-y-auto overscroll-contain px-5 py-1">
                     <Link
                       href={routeUrl('/')}
+                      aria-current={currentPath === '/' ? 'page' : undefined}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold',
-                        currentPath === '/' ? 'bg-[var(--nav-selected)] text-[color:var(--nav-accent)]' : 'text-[color:var(--nav-muted)] hover:bg-[var(--nav-hover)]'
+                        'flex min-h-12 items-center py-2 text-base font-semibold',
+                        currentPath === '/' ? 'text-[color:var(--site-accent)]' : 'text-[color:var(--site-text)] hover:text-[color:var(--site-accent)]'
                       )}
                     >
                       Home
@@ -391,9 +387,9 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                       routeUrl={routeUrl}
                       onNavigate={() => setMobileOpen(false)}
                     />
-                  </div>
+                  </nav>
 
-                  <div className="shrink-0 border-t border-[color:var(--nav-border)] p-4 space-y-2.5 bg-[var(--nav-inset)]">
+                  <div className="shrink-0 space-y-2.5 border-t border-[color:var(--site-border)] bg-[var(--site-inset)] px-5 py-4">
                     <Link
                       href={routeUrl('/contact')}
                       onClick={() => setMobileOpen(false)}
@@ -404,15 +400,15 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                     <div className="grid grid-cols-2 gap-2">
                       <a
                         href={SITE_INFO.primaryTel}
-                        className="flex items-center justify-center gap-1.5 rounded-full border border-[color:var(--nav-border)] bg-[var(--nav-panel)] py-2 text-xs font-bold text-[color:var(--nav-muted)]"
+                        className="flex items-center justify-center gap-1.5 rounded-full border border-[color:var(--site-border)] bg-[var(--site-panel)] py-2 text-xs font-bold text-[color:var(--site-muted)]"
                       >
-                        <Phone className="h-3.5 w-3.5 text-[color:var(--nav-accent)]" /> {SITE_INFO.primaryPhoneDisplay}
+                        <Phone className="h-3.5 w-3.5 text-[color:var(--site-accent)]" /> {SITE_INFO.primaryPhoneDisplay}
                       </a>
                       <a
                         href={`${SITE_INFO.whatsappBase}?text=Hello%20AX%20Technologies%20Uganda`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1.5 rounded-full border border-[color:var(--nav-border)] bg-[var(--nav-warm-bg)] py-2 text-xs font-bold text-[color:var(--nav-warm)]"
+                        className="flex items-center justify-center gap-1.5 rounded-full border border-[color:var(--site-border)] bg-[var(--site-warm-bg)] py-2 text-xs font-bold text-[color:var(--site-warm)]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                       </a>
@@ -455,24 +451,24 @@ function DropdownPanel({
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           className={cn('absolute top-full pt-3 z-50', alignRight ? 'right-0' : 'left-0', widthClass)}
         >
-          <div className="rounded-2xl border border-[color:var(--nav-border)] bg-[var(--nav-panel)] p-1.5 shadow-xl backdrop-blur-2xl">
+          <div className="rounded-2xl border border-[color:var(--site-border)] bg-[var(--site-panel)] p-1.5 shadow-xl backdrop-blur-2xl">
             {items.map((item) => {
               const isActive = !item.external && currentPath === item.href;
               const content = (
                 <>
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--nav-selected)] text-[color:var(--nav-accent)] border border-[color:var(--nav-border)] transition-colors">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--site-selected)] text-[color:var(--site-accent)] border border-[color:var(--site-border)] transition-colors">
                     <NavIcon name={item.iconName} />
                   </div>
                   <div className="min-w-0 flex-1 flex items-center gap-2">
-                    <span className="font-display text-sm font-semibold text-[color:var(--nav-text)] group-hover:text-[color:var(--nav-accent)] transition-colors truncate">
+                    <span className="font-display text-sm font-semibold text-[color:var(--site-text)] group-hover:text-[color:var(--site-accent)] transition-colors truncate">
                       {item.label}
                     </span>
                     {item.badge && (
-                      <span className="rounded-full bg-[var(--nav-warm-bg)] border border-[color:var(--nav-border)] px-2 py-0.5 text-[10px] font-bold text-[color:var(--nav-warm)] shrink-0">
+                      <span className="rounded-full bg-[var(--site-warm-bg)] border border-[color:var(--site-border)] px-2 py-0.5 text-[10px] font-bold text-[color:var(--site-warm)] shrink-0">
                         {item.badge}
                       </span>
                     )}
-                    {item.external && <ExternalLink className="h-3.5 w-3.5 text-[color:var(--nav-muted)] ml-auto shrink-0" />}
+                    {item.external && <ExternalLink className="h-3.5 w-3.5 text-[color:var(--site-muted)] ml-auto shrink-0" />}
                   </div>
                 </>
               );
@@ -485,7 +481,7 @@ function DropdownPanel({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors group hover:bg-[var(--nav-hover)]"
+                    className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors group hover:bg-[var(--site-hover)]"
                   >
                     {content}
                   </a>
@@ -499,7 +495,7 @@ function DropdownPanel({
                   onClick={onClose}
                   className={cn(
                     'flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors group',
-                    isActive ? 'bg-[var(--nav-selected)]' : 'hover:bg-[var(--nav-hover)]'
+                    isActive ? 'bg-[var(--site-selected)]' : 'hover:bg-[var(--site-hover)]'
                   )}
                 >
                   {content}
@@ -529,18 +525,18 @@ function MobileGroup({
   onNavigate: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-[color:var(--nav-border)] bg-[var(--nav-panel)] overflow-hidden">
+    <div>
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={active}
-        className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-bold text-[color:var(--nav-text)]"
+        className="flex min-h-12 w-full items-center justify-between py-2 text-left text-base font-semibold text-[color:var(--site-text)] hover:text-[color:var(--site-accent)]"
       >
         <span>{title}</span>
-        <ChevronDown className={cn('h-4 w-4 text-[color:var(--nav-muted)] transition-transform', active && 'rotate-180 text-[color:var(--nav-accent)]')} />
+        <ChevronDown className={cn('h-4 w-4 text-[color:var(--site-muted)] transition-transform', active && 'rotate-180 text-[color:var(--site-accent)]')} />
       </button>
       {active && (
-        <div className="border-t border-[color:var(--nav-border)] bg-[var(--nav-inset)] px-2 py-2 space-y-1">
+        <div className="mb-2 space-y-1 rounded-lg bg-[var(--site-inset)] p-1.5">
           {items.map((item) =>
             item.external ? (
               <a
@@ -549,20 +545,20 @@ function MobileGroup({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onNavigate}
-                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-[color:var(--nav-muted)] hover:bg-[var(--nav-hover)] hover:text-[color:var(--nav-text)]"
+                className="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[color:var(--site-muted)] hover:bg-[var(--site-hover)] hover:text-[color:var(--site-text)]"
               >
-                <NavIcon name={item.iconName} className="text-[color:var(--nav-accent)] shrink-0" />
+                <NavIcon name={item.iconName} className="text-[color:var(--site-accent)] shrink-0" />
                 <span className="flex-1 truncate">{item.label}</span>
-                <ExternalLink className="h-3 w-3 text-[color:var(--nav-muted)]" />
+                <ExternalLink className="h-3 w-3 text-[color:var(--site-muted)]" />
               </a>
             ) : (
               <Link
                 key={item.href + item.label}
                 href={routeUrl(item.href)}
                 onClick={onNavigate}
-                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-[color:var(--nav-muted)] hover:bg-[var(--nav-hover)] hover:text-[color:var(--nav-text)]"
+                className="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[color:var(--site-muted)] hover:bg-[var(--site-hover)] hover:text-[color:var(--site-text)]"
               >
-                <NavIcon name={item.iconName} className="text-[color:var(--nav-accent)] shrink-0" />
+                <NavIcon name={item.iconName} className="text-[color:var(--site-accent)] shrink-0" />
                 <span className="flex-1 truncate">{item.label}</span>
               </Link>
             )

@@ -626,6 +626,22 @@
       font-weight: 700;
     }
 
+    @media screen {
+      html, body { background: #f6f8fb; }
+      .toolbar {
+        background: #eaf1f9;
+        border-bottom: 1px solid #cbd5e1;
+      }
+      .tb-btn { border-radius: 8px; }
+      .tb-primary, .tb-accent { background: #1d4ed8; color: #fff; }
+      .tb-ghost { background: #fff; border-color: #94a3b8; color: #0f172a; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tb-btn { transition: none; }
+      .tb-btn:hover { transform: none; }
+    }
+
     @media print {
       html, body {
         background: #FFFFFF;

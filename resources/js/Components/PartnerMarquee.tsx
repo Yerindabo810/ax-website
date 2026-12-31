@@ -1,36 +1,65 @@
+import { useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 import { PARTNER_LOGOS } from '@/data/site';
-import { useRoutes } from '@/lib/utils';
+import { cn, useRoutes } from '@/lib/utils';
 
-export function PartnerMarquee() {
+export function PartnerMarquee({ light = false }: { light?: boolean }) {
   const { assetUrl } = useRoutes();
+  const [paused, setPaused] = useState(false);
 
   return (
-    <section className="border-y border-white/10 bg-[#070C1B]/30 py-10 sm:py-14 overflow-hidden relative">
-      <div className="container text-center mb-6 sm:mb-9">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#F97316] animate-pulse" />
-          Trusted Production Network
-        </span>
-        <h2 className="mt-2.5 sm:mt-3 text-lg sm:text-2xl font-extrabold text-white tracking-tight">
-          Schools Powered by <span className="text-[#3B82F6]">Smart</span><span className="text-[#EF4444]">School</span><span className="text-[#3B82F6]">.ug</span> Across Uganda
+    <section className={cn(
+      'overflow-hidden border-y py-7 sm:py-8',
+      light ? 'border-slate-200 bg-white text-slate-700' : 'border-white/10 bg-[#070C1B]/30 text-slate-100',
+    )}>
+      <div className="container mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <h2 className="text-center text-base font-semibold">
+          {light ? 'Used by schools across Uganda' : (
+            <>Schools powered by <span className="text-blue-400">Smart<span className="text-red-400">School</span>.ug</span> across Uganda</>
+          )}
         </h2>
+        <button
+          type="button"
+          aria-label={paused ? 'Resume school logo animation' : 'Pause school logo animation'}
+          onClick={() => setPaused(!paused)}
+          className={cn(
+            'inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors motion-reduce:hidden',
+            light ? 'border-slate-300 text-slate-700 hover:bg-slate-100' : 'border-white/20 text-slate-200 hover:bg-white/10',
+          )}
+        >
+          {paused ? <Play aria-hidden="true" className="h-3.5 w-3.5" /> : <Pause aria-hidden="true" className="h-3.5 w-3.5" />}
+          {paused ? 'Resume' : 'Pause'}
+        </button>
       </div>
 
-      <div className="marquee-container relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <div className="marquee-track flex w-max items-center gap-3.5 pr-3.5 sm:gap-5 sm:pr-5 animate-marquee">
-          {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((logo, idx) => (
-            <div
-              aria-hidden={idx >= PARTNER_LOGOS.length}
-              key={`${logo.src}-${idx}`}
-              className="flex h-16 w-32 sm:h-20 sm:w-40 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl border border-white/10 bg-white/[0.94] p-2.5 sm:p-3 shadow-lg shadow-black/30 transition-all duration-300 hover:scale-105 hover:border-sky-400/50"
+      <div className="marquee-container mx-auto max-w-6xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:[mask-image:none]">
+        <div
+          className="marquee-track flex w-max animate-marquee motion-reduce:w-full motion-reduce:justify-center"
+          style={paused ? { animationPlayState: 'paused' } : undefined}
+        >
+          {[false, true].map((duplicate) => (
+            <ul
+              key={duplicate ? 'repeat' : 'logos'}
+              aria-hidden={duplicate || undefined}
+              className={cn(
+                'flex shrink-0 items-center gap-3 pr-3 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:px-5',
+                duplicate && 'motion-reduce:hidden',
+              )}
             >
-              <img
-                src={assetUrl(logo.src)}
-                alt={logo.alt}
-                className="max-h-10 sm:max-h-12 w-auto object-contain transition-all"
-                loading="lazy"
-              />
-            </div>
+              {PARTNER_LOGOS.map((logo) => (
+                <li key={logo.src} className={cn(
+                  'flex h-14 w-28 shrink-0 items-center justify-center rounded-lg border bg-white p-2 sm:h-16 sm:w-32',
+                  light ? 'border-slate-200' : 'border-white/15',
+                )}>
+                  <img
+                    src={assetUrl(logo.src)}
+                    alt={logo.alt}
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </li>
+              ))}
+            </ul>
           ))}
         </div>
       </div>
