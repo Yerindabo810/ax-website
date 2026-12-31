@@ -858,7 +858,7 @@
     @media screen {
       html, body { background: #f6f8fb; }
       .toolbar {
-        background: #eaf1f9;
+        background: #fff;
         border: 1px solid #cbd5e1;
         border-radius: 12px;
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);

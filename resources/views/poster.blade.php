@@ -629,7 +629,7 @@
     @media screen {
       html, body { background: #f6f8fb; }
       .toolbar {
-        background: #eaf1f9;
+        background: #fff;
         border-bottom: 1px solid #cbd5e1;
       }
       .tb-btn { border-radius: 8px; }

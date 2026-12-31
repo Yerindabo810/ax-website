@@ -10,10 +10,10 @@ export function PartnerMarquee({ light = false }: { light?: boolean }) {
   return (
     <section className={cn(
       'overflow-hidden border-y py-7 sm:py-8',
-      light ? 'border-slate-200 bg-white text-slate-700' : 'border-white/10 bg-[#070C1B]/30 text-slate-100',
+      light ? 'border-slate-200 bg-slate-50/50 text-slate-700' : 'border-white/10 bg-[#070C1B]/30 text-slate-100',
     )}>
       <div className="container mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <h2 className="text-center text-base font-semibold">
+        <h2 className="text-center font-display text-base font-semibold">
           {light ? 'Used by schools across Uganda' : (
             <>Schools powered by <span className="text-blue-400">Smart<span className="text-red-400">School</span>.ug</span> across Uganda</>
           )}

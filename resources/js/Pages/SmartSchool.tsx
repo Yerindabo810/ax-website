@@ -17,10 +17,10 @@ export default function SmartSchool() {
 
   return (
     <MainLayout title="SmartSchool.ug | Primary & Secondary School Management System Uganda">
-      <section className="border-b border-slate-200 bg-ax-mist py-12 sm:py-16 lg:py-20">
+      <section className="ax-page-hero">
         <div className="container mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold text-blue-700">For Ugandan primary and secondary schools</p>
-          <h1 className="mt-3 text-4xl font-bold text-blue-700 sm:text-6xl">
+          <h1 className="mt-3 font-display text-4xl font-bold text-blue-700 sm:text-6xl">
             Smart<span className="text-red-700">School</span>.ug
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">

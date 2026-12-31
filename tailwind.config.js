@@ -19,11 +19,12 @@ export default {
       fontFamily: {
         sans: siteFont,
         display: siteFont,
+        editorial: ['"Newsreader"', 'Georgia', 'serif'],
       },
       colors: {
         ax: {
-          mist: '#eaf1f9',
-          canvas: '#f6f8fb',
+          mist: '#f4f8ff',
+          canvas: '#ffffff',
           navy: '#0F172A',
           deep: '#0B1329',
           blue: '#0B4FB8',

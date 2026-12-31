@@ -330,7 +330,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
                   className="site-chrome fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[110] mx-auto flex max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-w-lg flex-col overflow-hidden rounded-2xl border border-[color:var(--site-border)] bg-[var(--site-panel)] shadow-xl lg:hidden"
                 >
                   <div className="flex shrink-0 items-center justify-between border-b border-[color:var(--site-border)] bg-[var(--site-inset)] px-5 py-3">
-                    <h2 className="text-lg font-bold text-[color:var(--site-text)]">Menu</h2>
+                    <h2 className="font-display text-lg font-bold text-[color:var(--site-text)]">Menu</h2>
                     <button
                       ref={closeMenuButtonRef}
                       type="button"

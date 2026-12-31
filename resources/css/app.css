@@ -5,7 +5,7 @@
 @layer base {
   html, body {
     scroll-behavior: smooth;
-    background-color: #f6f8fb;
+    background-color: #ffffff;
     color: #0f172a;
     overflow-x: clip;
   }
@@ -13,11 +13,15 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
   }
+
+  h1, h2 {
+    @apply font-editorial;
+  }
 }
 
 @layer components {
   .ax-page-hero {
-    @apply border-b border-slate-200 bg-ax-mist py-10 sm:py-16;
+    @apply border-b border-slate-200 bg-white py-10 sm:py-16;
   }
 
   .ax-panel {
@@ -62,15 +66,15 @@
 }
 
 .site-chrome[data-theme="light"] {
-  --site-header: #eaf1f9;
-  --site-footer: #eaf1f9;
+  --site-header: #ffffff;
+  --site-footer: #ffffff;
   --site-panel: #ffffff;
-  --site-inset: #f6f8fb;
+  --site-inset: #f8fafc;
   --site-text: #0f172a;
   --site-muted: #334155;
-  --site-border: #cbd5e1;
-  --site-hover: #e2e8f0;
-  --site-selected: #dbeafe;
+  --site-border: #e2e8f0;
+  --site-hover: #f1f5f9;
+  --site-selected: #eff6ff;
   --site-accent: #1d4ed8;
   --site-brand: #9a3412;
   --site-warm: #9a3412;

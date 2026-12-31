@@ -8,9 +8,9 @@ export default function Contact() {
   const demo = new URLSearchParams(url.split('?')[1]).get('demo') === 'smartschool';
   return (
     <MainLayout title={demo ? 'Request a SmartSchool demo | AX Technologies Uganda' : 'Contact AX Technologies Uganda | Bushenyi, Uganda'}>
-      <section className="border-b border-slate-200 bg-ax-mist py-9 sm:py-12">
+      <section className="border-b border-slate-200 bg-white py-9 sm:py-12">
         <div className="container">
-          <h1 className="text-3xl font-bold leading-tight text-slate-950 sm:text-5xl">
+          <h1 className="text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl">
             {demo ? 'Request a SmartSchool demo' : 'Contact AX Technologies'}
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
