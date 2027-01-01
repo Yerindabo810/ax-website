@@ -1,1 +1,0 @@
-import{j as e}from"./app-DJj7zHUI.js";function o({children:s}){return e.jsx("section",{className:"container py-4 sm:py-6",children:e.jsx("div",{className:"ax-blue-surface overflow-hidden rounded-2xl px-5 py-9 text-white sm:rounded-3xl sm:px-9 sm:py-12",children:s})})}export{o as P};

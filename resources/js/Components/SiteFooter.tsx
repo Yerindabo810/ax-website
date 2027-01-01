@@ -4,6 +4,10 @@ import { useRoutes } from '@/lib/utils';
 
 export function SiteFooter({ light = false }: { light?: boolean }) {
   const { routeUrl, assetUrl } = useRoutes();
+  const copyrightYear = new Intl.DateTimeFormat('en-UG', {
+    year: 'numeric',
+    timeZone: 'Africa/Kampala',
+  }).format(new Date());
 
   return (
     <footer data-theme={light ? 'light' : 'dark'} className="site-chrome relative mt-auto overflow-hidden border-t border-[color:var(--site-border)] bg-[var(--site-footer)] text-[color:var(--site-muted)]">
@@ -143,7 +147,7 @@ export function SiteFooter({ light = false }: { light?: boolean }) {
         </div>
 
         <div className="mt-8 sm:mt-12 pt-6 border-t border-[color:var(--site-border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[color:var(--site-muted)] text-center sm:text-left">
-          <div>&copy; 2026 {SITE_INFO.company}. All rights reserved.</div>
+          <div>&copy; {copyrightYear} {SITE_INFO.company}. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <Link href={routeUrl('/privacy-policy')} className="hover:text-[color:var(--site-text)] underline underline-offset-4 transition-colors">
               Privacy Policy
